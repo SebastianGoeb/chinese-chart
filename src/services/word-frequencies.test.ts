@@ -6,7 +6,8 @@ import {
 
 describe("parseWordFrequenciesTsv", () => {
   it("should parse word and numeric frequency, ignoring extra columns", () => {
-    const tsv = "的\t1682530\t50155.13\n我\t1682285\t50147.83";
+    const tsv = `的\t1682530\t50155.13
+我\t1682285\t50147.83`;
     expect(parseWordFrequenciesTsv(tsv)).toEqual([
       { word: "的", frequency: 1682530 },
       { word: "我", frequency: 1682285 },

@@ -3,14 +3,16 @@ import { groupWordsByLevel, wordsTsvToJson } from "./hsk";
 
 describe("wordsTsvToJson", () => {
   it("should skip the header and parse rows", () => {
-    const tsv = "Level\tNo\tChinese\tPinyin\tEnglish\n1\t1\t爱\tài\tlove";
+    const tsv = `Level\tNo\tChinese\tPinyin\tEnglish
+1\t1\t爱\tài\tlove`;
     expect(wordsTsvToJson(tsv)).toEqual([
       { level: 1, no: 1, chinese: "爱", pinyin: "ài", english: "love" },
     ]);
   });
 
   it("should convert level and no to numbers", () => {
-    const tsv = "header\n3\t42\t好\thǎo\tgood";
+    const tsv = `header
+3\t42\t好\thǎo\tgood`;
     const [word] = wordsTsvToJson(tsv);
     expect(word.level).toBe(3);
     expect(word.no).toBe(42);

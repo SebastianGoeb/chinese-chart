@@ -15,6 +15,15 @@ export default defineConfig({
     serviceWorkers: "block",
     viewport: { width: 1280, height: 800 },
     deviceScaleFactor: 1,
+    launchOptions: {
+      // Reduce OS/GPU-dependent text rendering differences.
+      args: [
+        "--font-render-hinting=none",
+        "--disable-lcd-text",
+        "--disable-gpu",
+        "--force-color-profile=srgb",
+      ],
+    },
   },
   webServer: {
     command: "npm run build && npx vite preview --port 4173 --strictPort",

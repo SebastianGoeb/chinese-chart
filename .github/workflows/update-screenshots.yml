@@ -1,0 +1,49 @@
+name: Update Screenshots
+
+# Run manually on a branch (Actions tab -> Update Screenshots -> Run workflow)
+# to regenerate the screenshot baselines in the same container the PR check uses.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+    env:
+      HOME: /root
+    steps:
+      - name: Install Git LFS
+        run: apt-get update && apt-get install -y git-lfs
+
+      - name: Checkout Repo
+        uses: actions/checkout@v7
+        with:
+          lfs: true
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+
+      - name: Install NPM Dependencies
+        run: npm ci
+
+      - name: Update Screenshots
+        run: npm run test:e2e:update
+
+      - name: Commit Screenshots
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add e2e/__screenshots__
+          if git diff --cached --quiet; then
+            echo "Screenshots are up to date"
+          else
+            git commit -m "Update screenshot baselines"
+            git push
+          fi

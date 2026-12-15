@@ -10,7 +10,11 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
-    "test": "vitest"
+    "test": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:update": "playwright test --update-snapshots",
+    "test:e2e:docker": "docker run --rm --ipc=host -v \"$PWD\":/work -v /work/node_modules -w /work mcr.microsoft.com/playwright:v1.63.0-noble sh -c \"npm ci && npx playwright test\"",
+    "test:e2e:docker:update": "docker run --rm --ipc=host -v \"$PWD\":/work -v /work/node_modules -w /work mcr.microsoft.com/playwright:v1.63.0-noble sh -c \"npm ci && npx playwright test --update-snapshots\""
   },
   "dependencies": {
     "@solidjs/router": "^1.0.0",
@@ -19,6 +23,7 @@
     "solid-js": "^1.8.5"
   },
   "devDependencies": {
+    "@playwright/test": "^1.63.0",
     "@solidjs/testing-library": "^0.8.5",
     "@tailwindcss/forms": "^0.5.7",
     "@tailwindcss/typography": "^0.5.10",

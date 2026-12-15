@@ -24,5 +24,6 @@ dist-ssr
 *.sw?
 
 # Vite PWA
-dev-distplaywright-report
+dev-dist
+playwright-report
 test-results

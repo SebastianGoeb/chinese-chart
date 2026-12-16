@@ -21,6 +21,7 @@
     "@solidjs/router": "^1.0.0",
     "heroicons": "^2.0.18",
     "lodash": "^4.17.21",
+    "lxgw-wenkai-webfont": "^1.7.0",
     "solid-js": "^1.8.5"
   },
   "devDependencies": {

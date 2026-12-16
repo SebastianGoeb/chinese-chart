@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-// Block third-party requests (e.g. the STKaiti web font in index.css) so the
+// Block third-party requests (e.g. a font CDN) so the
 // screenshots never depend on an external host being reachable.
 test.beforeEach(async ({ page }) => {
   await page.route(

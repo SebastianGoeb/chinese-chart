@@ -17,7 +17,8 @@ module.exports = {
       // rendering doesn't depend on a CDN or on the fonts installed on a machine.
       sans: ['"Nunito Variable"', "sans-serif"],
       nunito: ['"Nunito Variable"', "sans-serif"],
-      kaiti: ["STKaiti"],
+      // LXGW WenKai: open-source regular-script (kaiti) font, self-hosted from npm.
+      kaiti: ['"LXGW WenKai"', "serif"],
     },
   },
   plugins: [require("@tailwindcss/forms"), require("@tailwindcss/typography")],

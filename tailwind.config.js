@@ -13,7 +13,10 @@ module.exports = {
       },
     },
     fontFamily: {
-      nunito: ["Nunito", "sans-serif"],
+      // Nunito is self-hosted from npm (@fontsource-variable/nunito), so
+      // rendering doesn't depend on a CDN or on the fonts installed on a machine.
+      sans: ['"Nunito Variable"', "sans-serif"],
+      nunito: ['"Nunito Variable"', "sans-serif"],
       kaiti: ["STKaiti"],
     },
   },

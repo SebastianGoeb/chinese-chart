@@ -25,3 +25,5 @@ dist-ssr
 
 # Vite PWA
 dev-dist
+playwright-report
+test-results

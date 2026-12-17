@@ -145,6 +145,7 @@ function Compare() {
         </select>
 
         <button
+          aria-label="Swap datasets"
           onClick={() => swapDatasets()}
           class="rounded-full bg-lime-300 p-3 shadow-md hover:bg-lime-200 active:shadow-xl"
         >

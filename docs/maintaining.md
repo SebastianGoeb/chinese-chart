@@ -1,0 +1,66 @@
+# Maintaining the handbook
+
+Docs that describe a UI go out of date as soon as the UI changes. To prevent
+that, every screenshot in this handbook is produced by a test and compared on
+every run. If the app and the handbook disagree, a test fails.
+
+## How it fits together
+
+- `e2e/handbook.e2e.ts` is the source of the screenshots. Each test is one
+  section of the handbook: it drives the app through a flow, asserts on roles
+  and text, then takes a screenshot.
+- The screenshots are the test baselines: `e2e/__screenshots__/<device>/<name>.png`,
+  one set each for `desktop`, `tablet` and `mobile`. They are stored in Git LFS.
+- The pages in `docs/` embed those files. Nothing is copied.
+- `docs/handbook.test.ts` (part of `npm test`) fails when a link in the docs is
+  broken, a screenshot is missing for one of the devices, or a baseline is not
+  shown in any page.
+
+## Change something in the UI
+
+1. Change the app.
+2. Re-render the baselines in the same container CI uses, so fonts and
+   anti-aliasing are identical everywhere:
+
+   ```bash
+   npm run test:e2e:docker:update
+   ```
+
+   (`npm run test:e2e:update` also works, but rendering on a different OS can
+   differ by a few pixels; treat those baselines as provisional until CI
+   passes.)
+
+3. Review the changed images as diffs in the pull request on github.com.
+4. Update the prose next to them if the behaviour changed.
+
+## Add a screen or flow
+
+1. Add a test to `e2e/handbook.e2e.ts`: assert something readable
+   (`getByRole`, `getByText`), then call `shot(page, "my-screenshot")`.
+2. Run `npm run test:e2e:docker:update` to create the three baselines.
+3. Show it on the right page with this pattern (desktop full width; tablet and
+   phone next to each other underneath):
+
+   ```markdown
+   ![Description, desktop](../e2e/__screenshots__/desktop/my-screenshot.png)
+
+   | Tablet                                                                  | Mobile                                                                  |
+   | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+   | ![Description, tablet](../e2e/__screenshots__/tablet/my-screenshot.png) | ![Description, mobile](../e2e/__screenshots__/mobile/my-screenshot.png) |
+   ```
+
+4. Run `npm test`. It tells you if a link or screenshot is missing.
+
+## Run the checks
+
+```bash
+npm test               # unit tests and the docs checks
+npm run test:e2e       # screenshot tests against the baselines
+```
+
+CI runs the screenshot tests for every pull request inside
+`mcr.microsoft.com/playwright`, pinned to the Playwright version in
+`package.json`. Keep the two versions in sync when upgrading Playwright.
+
+Run `git lfs pull` after cloning if the screenshots show up as small text
+files instead of images.

@@ -17,7 +17,8 @@ const devices = ["desktop", "tablet", "mobile"];
 
 const pages = [
   join(root, "README.md"),
-  ...readdirSync(join(root, "docs"))
+  ...readdirSync(join(root, "docs"), { recursive: true })
+    .map(String)
     .filter((file) => file.endsWith(".md"))
     .map((file) => join(root, "docs", file)),
 ];

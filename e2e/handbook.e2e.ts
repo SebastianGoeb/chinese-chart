@@ -1,7 +1,7 @@
 // Every test here is a section of the handbook (docs/). The screenshots it
 // takes are the baselines the handbook embeds, so the docs can't drift from
 // the app: if the UI changes, these tests fail until the baselines (and the
-// prose around them) are updated. See docs/maintaining.md.
+// prose around them) are updated. See docs/development/maintaining.md.
 //
 // Each test asserts on roles and text first, and only then takes the
 // screenshot. The assertions are what gate behaviour; the screenshot

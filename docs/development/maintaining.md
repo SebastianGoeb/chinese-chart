@@ -1,5 +1,7 @@
 # Maintaining the handbook
 
+For people working on the app. The [handbook](../README.md) itself is written for its users.
+
 Docs that describe a UI go out of date as soon as the UI changes. To prevent
 that, every screenshot in this handbook is produced by a test and compared on
 every run. If the app and the handbook disagree, a test fails.

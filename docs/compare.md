@@ -1,61 +1,61 @@
-# Compare screen
+# Compare
 
-`/compare`: how much do two word lists overlap? For example: how many of the
-level 1 words are among the 300 most frequent words in film subtitles?
+The third tab shows how much two word lists overlap. For example: how many of
+the Level 1 words are among the 300 most common words in film subtitles?
 
-![Comparing New HSK with itself, desktop](../e2e/__screenshots__/desktop/compare.png)
+![Comparing the New HSK list with itself, computer](../e2e/__screenshots__/desktop/compare.png)
 
-| Tablet                                                                              | Mobile                                                                              |
-| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| ![Comparing New HSK with itself, tablet](../e2e/__screenshots__/tablet/compare.png) | ![Comparing New HSK with itself, mobile](../e2e/__screenshots__/mobile/compare.png) |
+| Tablet                                                                                       | Phone                                                                                       |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| ![Comparing the New HSK list with itself, tablet](../e2e/__screenshots__/tablet/compare.png) | ![Comparing the New HSK list with itself, phone](../e2e/__screenshots__/mobile/compare.png) |
 
 ## Choose two lists
 
-Two drop-downs at the top choose the lists. Each list is split into groups:
+Two drop-down menus at the top choose the lists to compare:
 
-| List    | Groups                                                         |
-| ------- | -------------------------------------------------------------- |
-| New HSK | The six levels (`1` … `6`).                                    |
-| Subtlex | Frequency ranks (word frequencies from film and TV subtitles). |
-| 活着    | Frequency ranks (word frequencies from the text 活着).         |
+| List    | What it is                                        |
+| ------- | ------------------------------------------------- |
+| New HSK | The six levels of the new HSK list.               |
+| Subtlex | How common each word is in film and TV subtitles. |
+| 活着    | How common each word is in the text 活着.         |
 
-Frequency lists are grouped by rank: `300` means the 300 most frequent words,
-`1000` the words ranked 301–1000, then `3000`, `10000`, `30000` and `100000`
-in the same way.
+The lists of common words are split by rank. `300` is the 300 most common words.
+`1000` is the words from the 301st to the 1000th most common, and `3000`,
+`10000`, `30000` and `100000` continue the same way.
 
-## Read the table
+## Reading the table
 
-The left list gives the rows, the right list the columns. **Each cell is the
-number of distinct words that are in both the row's group and the column's
-group.**
+The list on the left gives the rows and the list on the right gives the columns.
+**Each number is how many words are in both that row's group and that column's
+group.** A word that is in both is counted once.
 
-![New HSK (rows) against Subtlex (columns), desktop](../e2e/__screenshots__/desktop/compare-subtlex.png)
+![New HSK (rows) compared with Subtlex (columns), computer](../e2e/__screenshots__/desktop/compare-subtlex.png)
 
-| Tablet                                                                                                 | Mobile                                                                                                 |
-| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| ![New HSK (rows) against Subtlex (columns), tablet](../e2e/__screenshots__/tablet/compare-subtlex.png) | ![New HSK (rows) against Subtlex (columns), mobile](../e2e/__screenshots__/mobile/compare-subtlex.png) |
+| Tablet                                                                                                       | Phone                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| ![New HSK (rows) compared with Subtlex (columns), tablet](../e2e/__screenshots__/tablet/compare-subtlex.png) | ![New HSK (rows) compared with Subtlex (columns), phone](../e2e/__screenshots__/mobile/compare-subtlex.png) |
 
-For example, row `1`, column `300` is 147: of the New HSK level 1 words, 147
-are among the 300 most frequent Subtlex words. Row `6`, column `100000` is 67:
-level 6 words ranked between 30,001 and 100,000.
+For example, in row `1`, column `300` the number is 147: 147 of the Level 1 words
+are among the 300 most common words in subtitles. Row `6`, column `100000` is 67:
+67 of the Level 6 words rank between 30,001 and 100,000.
 
-The **n/a** column and row hold the words that are missing from the other
-list: row `1`, column `n/a` (43) counts level 1 words that are not in Subtlex
-at all, and row `n/a`, column `300` (52) counts top-300 Subtlex words that are
-in no HSK level.
+The **n/a** column and row count words that are missing from the other list.
+Row `1`, column `n/a` is 43: 43 Level 1 words don't appear in Subtlex at all.
+Row `n/a`, column `300` is 52: 52 of the 300 most common subtitle words are in no
+HSK level.
 
-Comparing a list with itself (the starting point, see the first screenshot)
-is a quick way to see its structure: the diagonal is the number of distinct
-words per level, and the small numbers off the diagonal are words that are
-listed under more than one level, such as 还 in level 1.
+When you open the tab it compares New HSK with itself. That is a quick way to
+see how big each level is: the numbers from top left to bottom right are the
+level sizes. The small numbers elsewhere are words that are listed under more
+than one level, like 还 in Level 1.
 
 ## Swap
 
-The round button between the drop-downs exchanges the two lists, which turns
-the table around: rows become columns.
+The round button between the menus swaps the two lists. Rows become columns and
+columns become rows.
 
-![The same comparison, swapped, desktop](../e2e/__screenshots__/desktop/compare-swapped.png)
+![The same comparison, swapped, computer](../e2e/__screenshots__/desktop/compare-swapped.png)
 
-| Tablet                                                                                     | Mobile                                                                                     |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| ![The same comparison, swapped, tablet](../e2e/__screenshots__/tablet/compare-swapped.png) | ![The same comparison, swapped, mobile](../e2e/__screenshots__/mobile/compare-swapped.png) |
+| Tablet                                                                                     | Phone                                                                                     |
+| ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| ![The same comparison, swapped, tablet](../e2e/__screenshots__/tablet/compare-swapped.png) | ![The same comparison, swapped, phone](../e2e/__screenshots__/mobile/compare-swapped.png) |

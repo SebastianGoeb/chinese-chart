@@ -1,46 +1,43 @@
-# HSK Chart handbook
+# HSK Chart
 
-HSK Chart (中文) is a small web app for studying Mandarin vocabulary. It shows
-every word of the HSK exam levels, how many of them you already know, and how
-the HSK lists compare with real-world word frequency.
+HSK Chart (中文) helps you study Mandarin vocabulary. It lays out every word of
+the HSK exam levels, shows which ones you already know, lets you look any word
+up, and compares the HSK lists with lists of the most common words in real
+Chinese.
 
-It runs entirely in the browser: no account, no server. The word lists are
-static files that ship with the app (see [Data](data.md)).
+It runs in any browser on a computer, tablet or phone. There is nothing to
+install and no account to create.
 
-This handbook shows every screen and flow of the app. Each screenshot is a
-baseline of an automated test, so it always matches what the app really looks
-like (see [Maintaining the handbook](maintaining.md)).
+## Getting started
 
-## The three screens
+When you open the app you see **HSK**: six large tiles, one for each level.
+Tap a tile to see that level's words.
 
-| Screen                | Path          | What it is for                                                             |
-| --------------------- | ------------- | -------------------------------------------------------------------------- |
-| [HSK](hsk-page.md)    | `/words`      | Pick one of the six levels.                                                |
-| [Levels](levels.md)   | `/levels/1`…6 | Browse every word, see your progress, look words up, filter, switch lists. |
-| [Compare](compare.md) | `/compare`    | See how two word lists overlap.                                            |
+![The HSK tab, computer](../e2e/__screenshots__/desktop/words.png)
 
-The top bar switches between them. The current screen is underlined in red.
-**Levels** always opens at level 1; opening `/chinese-chart/` redirects to
-**HSK**. (The app is served under `/chinese-chart/`; paths above are relative
-to that.)
+| Tablet                                                          | Phone                                                          |
+| --------------------------------------------------------------- | -------------------------------------------------------------- |
+| ![The HSK tab, tablet](../e2e/__screenshots__/tablet/words.png) | ![The HSK tab, phone](../e2e/__screenshots__/mobile/words.png) |
 
-![The HSK screen with the top bar, desktop](../e2e/__screenshots__/desktop/words.png)
+The bar at the top has three tabs. The tab you are on is underlined in red.
 
-| Tablet                                                                              | Mobile                                                                              |
-| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| ![The HSK screen with the top bar, tablet](../e2e/__screenshots__/tablet/words.png) | ![The HSK screen with the top bar, mobile](../e2e/__screenshots__/mobile/words.png) |
+| Tab                   | Use it to                                                                                                      |
+| --------------------- | -------------------------------------------------------------------------------------------------------------- |
+| [HSK](hsk.md)         | Pick a level.                                                                                                  |
+| [Levels](levels.md)   | Browse every word, see how many you know, look words up, search, and switch between the old and new HSK lists. |
+| [Compare](compare.md) | See how two word lists overlap, for example HSK levels against the most common words in film subtitles.        |
 
-## Works on every screen size
+## On a computer, tablet or phone
 
-Every figure in this handbook shows three devices: a desktop window
-(1280 × 800), a tablet (820 × 1180) and a phone (390 × 844). The layout adapts:
+Every picture in this handbook is shown three times: on a computer (wide),
+a tablet and a phone. Everything works the same way on all three; only the
+layout adapts. For example, a word's details appear right next to it on a
+computer and in a panel at the bottom on a tablet or phone.
 
-- The word grid has 8 columns on desktop, 6 on tablet and 4 on phone.
-- A word's details open as a popover on desktop and as a bottom sheet on
-  tablet and phone.
+## For developers
 
-## More
+How the app gets its data and how this handbook is kept up to date is written
+down separately:
 
-- [Data](data.md): where the word lists and your progress come from.
-- [Maintaining the handbook](maintaining.md): how the screenshots are made and
-  how to keep the docs current.
+- [Data](development/data.md)
+- [Maintaining the app and the handbook](development/maintaining.md)

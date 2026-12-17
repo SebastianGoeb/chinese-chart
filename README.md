@@ -4,8 +4,8 @@ A web app for studying Mandarin vocabulary: browse every HSK word level by
 level, see how many you already know, look words up, and compare the HSK lists
 with word-frequency lists.
 
-**[Read the handbook](docs/README.md)**: every screen and flow, with
-screenshots for desktop, tablet and phone.
+**[Read the handbook](docs/README.md)**: how to use the app, with screenshots
+for computer, tablet and phone.
 
 ## Run it
 
@@ -35,7 +35,7 @@ UI change, re-render them in the same container CI uses:
 npm run test:e2e:docker:update
 ```
 
-Details in [Maintaining the handbook](docs/maintaining.md).
+Details in [Maintaining the handbook](docs/development/maintaining.md).
 
 ## Deployment
 

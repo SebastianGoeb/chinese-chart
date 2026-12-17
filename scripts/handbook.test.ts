@@ -1,7 +1,7 @@
 // @vitest-environment node
 
 // Guards the handbook itself (the screenshots' content is guarded by the
-// Playwright tests in e2e/, see docs/maintaining.md):
+// Playwright tests in e2e/, see docs/development/maintaining.md):
 //  - every relative link and image in the docs resolves to a real file,
 //  - every screenshot is shown in the handbook for all three devices,
 //  - no baseline is left behind that no page shows.

@@ -14,7 +14,7 @@ every run. If the app and the handbook disagree, a test fails.
 - The screenshots are the test baselines: `e2e/__screenshots__/<device>/<name>.png`,
   one set each for `desktop`, `tablet` and `mobile`. They are stored in Git LFS.
 - The pages in `docs/` embed those files. Nothing is copied.
-- `docs/handbook.test.ts` (part of `npm test`) fails when a link in the docs is
+- `scripts/handbook.test.ts` (part of `npm test`) fails when a link in the docs is
   broken, a screenshot is missing for one of the devices, or a baseline is not
   shown in any page.
 

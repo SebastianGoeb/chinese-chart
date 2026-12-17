@@ -37,7 +37,14 @@ UI change, re-render them in the same container CI uses:
 npm run test:e2e:docker:update
 ```
 
-Details in [Maintaining the handbook](docs/development/maintaining.md).
+Details in [Maintaining the app and the handbook](docs/development/maintaining.md).
+
+## Developer docs
+
+- [Data](docs/development/data.md): where the word lists and progress come from,
+  and how to refresh the Anki export.
+- [Maintaining the app and the handbook](docs/development/maintaining.md): how
+  the screenshots are made and how to keep the docs current.
 
 ## Deployment
 

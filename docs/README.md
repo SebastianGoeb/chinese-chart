@@ -10,8 +10,9 @@ install and no account to create.
 
 ## Getting started
 
-When you open the app you see **HSK**: six large tiles, one for each level.
-Tap a tile to see that level's words.
+Open the app at <https://sebastiangoeb.github.io/chinese-chart/>. You land on
+**HSK**: six large tiles, one for each level. Tap a tile to see that level's
+words.
 
 ![The HSK tab, computer](../e2e/__screenshots__/desktop/words.png)
 

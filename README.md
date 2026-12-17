@@ -4,6 +4,8 @@ A web app for studying Mandarin vocabulary: browse every HSK word level by
 level, see how many you already know, look words up, and compare the HSK lists
 with word-frequency lists.
 
+Open the app: <https://sebastiangoeb.github.io/chinese-chart/>
+
 **[Read the handbook](docs/README.md)**: how to use the app, with screenshots
 for computer, tablet and phone.
 

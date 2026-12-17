@@ -3,8 +3,8 @@
 For people working on the app. The [handbook](../README.md) itself is written for its users.
 
 The app has no backend. It reads plain tab-separated files that are served
-next to it from the `public/` folder. The app is also installable as a
-progressive web app and updates itself when a new version is deployed.
+next to it from the `public/` folder. A service worker updates the app
+automatically when a new version is deployed.
 
 | File                           | Used by         | Content                                                      |
 | ------------------------------ | --------------- | ------------------------------------------------------------ |

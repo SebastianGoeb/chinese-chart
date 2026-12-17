@@ -18,7 +18,7 @@ words, which is 54%. The title stays at the top while you scroll through the
 level.
 
 **The words.** A dark, outlined tile is a word you know. A light tile is one
-you haven't learned yet. Long words are shown smaller so they fit.
+you haven't learned yet.
 
 **What counts as known.** Words you have studied in Anki (your flashcards) count
 as known. For now, every word in levels 1–4 of the old HSK list also counts as
@@ -26,7 +26,7 @@ known, as a stand-in for progress in Pleco, which can't be imported yet.
 
 **The order.** Words appear in a fixed, shuffled order, not in the order of the
 official list, so a word's position says nothing about how hard it is. The order
-is the same every time and on every device.
+is the same every time.
 
 **Jumping to a level.** Tapping a level on the [HSK tab](hsk.md#open-a-level)
 opens this tab at that level.
@@ -45,7 +45,6 @@ Tap a word to see its pinyin and its English meaning.
   they appear in a panel at the bottom.
 - The rest of the page is dimmed. Tap the dimmed area, or the word again, to
   close the details.
-- Only one word is open at a time.
 
 ## Filter
 

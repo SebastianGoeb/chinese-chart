@@ -20,7 +20,7 @@ words.
 | --------------------------------------------------------------- | -------------------------------------------------------------- |
 | ![The HSK tab, tablet](../e2e/__screenshots__/tablet/words.png) | ![The HSK tab, phone](../e2e/__screenshots__/mobile/words.png) |
 
-The bar at the top has three tabs. The tab you are on is underlined in red.
+The bar at the top has three tabs:
 
 | Tab                   | Use it to                                                                                                      |
 | --------------------- | -------------------------------------------------------------------------------------------------------------- |

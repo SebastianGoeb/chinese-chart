@@ -125,6 +125,16 @@ test.describe("Levels page", () => {
     await page.getByRole("button", { name: "Filter" }).click();
     await expect(page.getByRole("heading", { name: "Filter" })).toBeHidden();
     await expect(page.getByText("衣服", { exact: true })).toBeHidden();
+
+    // Known limitation (documented in docs/levels.md): reopening the panel
+    // shows an empty box although the filter is still applied. Typing
+    // something and deleting it clears the filter.
+    await page.getByRole("button", { name: "Filter" }).click();
+    await expect(page.getByRole("textbox")).toHaveValue("");
+    await expect(page.getByText("衣服", { exact: true })).toBeHidden();
+    await page.getByRole("textbox").fill("a");
+    await page.getByRole("textbox").fill("");
+    await expect(page.getByText("衣服", { exact: true })).toBeVisible();
   });
 
   test("settings switch between the old and the new HSK word lists", async ({

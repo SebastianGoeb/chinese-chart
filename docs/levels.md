@@ -77,6 +77,10 @@ which levels contain matches. The progress numbers in the headings always
 count the whole level, not just the matches. The filter stays applied when you
 close the panel.
 
+> **Known limitation:** when you reopen the panel the box is empty even though
+> the filter is still applied. To clear the filter, type any character and
+> delete it.
+
 ## Settings: old or new HSK
 
 Tap Settings to open the settings panel. **HSK** chooses the word list:

@@ -25,5 +25,5 @@ The bar at the top has three tabs:
 | Tab                   | Use it to                                                                                                      |
 | --------------------- | -------------------------------------------------------------------------------------------------------------- |
 | [HSK](hsk.md)         | Pick a level.                                                                                                  |
-| [Levels](levels.md)   | Browse every word, see how many you know, look words up, search, and switch between the old and new HSK lists. |
+| [Levels](levels.md)   | Browse every word, see how many you know, look words up, filter, and switch between the old and new HSK lists. |
 | [Compare](compare.md) | See how two word lists overlap, for example HSK levels against the most common words in film subtitles.        |

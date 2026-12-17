@@ -62,7 +62,8 @@ function Levels() {
         <For each={levels()}>
           {(level) => {
             const div = (
-              <div>
+              // scroll-mt: keep the level box below the fixed top bar when jumping here
+              <div id={`level-${level.level}`} class="scroll-mt-14">
                 <Level level={level} intervals={intervals()}></Level>
               </div>
             );

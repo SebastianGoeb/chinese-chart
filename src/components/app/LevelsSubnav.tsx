@@ -70,6 +70,7 @@ function LevelsSubnav() {
         <div class="flex w-full items-center justify-around">
           <button
             class="px-8 py-2"
+            aria-label="Filter"
             onClick={() =>
               setOpenMenu(openMenu() !== Menu.FILTER ? Menu.FILTER : undefined)
             }
@@ -92,6 +93,7 @@ function LevelsSubnav() {
 
           <button
             class="px-8 py-2"
+            aria-label="Settings"
             onClick={() =>
               setOpenMenu(
                 openMenu() !== Menu.SETTINGS ? Menu.SETTINGS : undefined,

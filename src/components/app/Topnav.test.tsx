@@ -1,10 +1,10 @@
-import { Route } from "@solidjs/router";
-import { render, screen } from "@solidjs/testing-library";
+import { screen } from "@solidjs/testing-library";
 import { describe, expect, it } from "vitest";
+import { renderAt as renderRoutesAt } from "../../test/router";
 import Topnav from "./Topnav";
 
 const renderAt = async (location: string) => {
-  render(() => <Route path="*" component={Topnav} />, { location });
+  renderRoutesAt(location, [{ path: "*", component: Topnav }]);
   await screen.findByRole("link", { name: "HSK" });
 };
 

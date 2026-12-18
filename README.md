@@ -18,14 +18,15 @@ npm run dev     # http://localhost:5173/chinese-chart/
 
 ## Scripts
 
-| Command            | What it does                                 |
-| ------------------ | -------------------------------------------- |
-| `npm run dev`      | Dev server with hot reload.                  |
-| `npm run build`    | Type-check and build to `dist/`.             |
-| `npm test`         | Unit tests and the handbook checks (Vitest). |
-| `npm run test:e2e` | Screenshot tests (Playwright); see below.    |
-| `npm run lint`     | ESLint.                                      |
-| `npm run format`   | Prettier.                                    |
+| Command                 | What it does                                           |
+| ----------------------- | ------------------------------------------------------ |
+| `npm run dev`           | Dev server with hot reload.                            |
+| `npm run build`         | Type-check and build to `dist/`.                       |
+| `npm test`              | Unit tests and the handbook checks (Vitest).           |
+| `npm run test:coverage` | The same, failing below 100% line and branch coverage. |
+| `npm run test:e2e`      | Screenshot tests (Playwright); see below.              |
+| `npm run lint`          | ESLint.                                                |
+| `npm run format`        | Prettier.                                              |
 
 ## Screenshot tests and the handbook
 

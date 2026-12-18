@@ -27,3 +27,6 @@ dist-ssr
 dev-dist
 playwright-report
 test-results
+
+# Test coverage report
+coverage

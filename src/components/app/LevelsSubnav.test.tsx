@@ -1,0 +1,60 @@
+import { render } from "@solidjs/testing-library";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it } from "vitest";
+import { Revision } from "../../services/hsk";
+import { revision } from "../../state/config";
+import { query } from "../../state/search";
+import { resetState } from "../../test/reset-state";
+import LevelsSubnav from "./LevelsSubnav";
+
+beforeEach(resetState);
+
+const heading = (name: string) => ({ level: 2, name });
+
+describe("LevelsSubnav", () => {
+  it("starts with both panels closed", () => {
+    const { queryByRole } = render(() => <LevelsSubnav />);
+    expect(queryByRole("heading", heading("Filter"))).toBeNull();
+    expect(queryByRole("heading", heading("Settings"))).toBeNull();
+  });
+
+  it("the filter button opens and closes the filter panel", async () => {
+    const { getByRole, queryByRole } = render(() => <LevelsSubnav />);
+    await userEvent.click(getByRole("button", { name: "Filter" }));
+    expect(getByRole("heading", heading("Filter"))).toBeInTheDocument();
+    await userEvent.click(getByRole("button", { name: "Filter" }));
+    expect(queryByRole("heading", heading("Filter"))).toBeNull();
+  });
+
+  it("the settings button opens and closes the settings panel", async () => {
+    const { getByRole, queryByRole } = render(() => <LevelsSubnav />);
+    await userEvent.click(getByRole("button", { name: "Settings" }));
+    expect(getByRole("heading", heading("Settings"))).toBeInTheDocument();
+    await userEvent.click(getByRole("button", { name: "Settings" }));
+    expect(queryByRole("heading", heading("Settings"))).toBeNull();
+  });
+
+  it("opening one panel replaces the other", async () => {
+    const { getByRole, queryByRole } = render(() => <LevelsSubnav />);
+    await userEvent.click(getByRole("button", { name: "Filter" }));
+    await userEvent.click(getByRole("button", { name: "Settings" }));
+    expect(queryByRole("heading", heading("Filter"))).toBeNull();
+    expect(getByRole("heading", heading("Settings"))).toBeInTheDocument();
+  });
+
+  it("typing in the filter sets the search query", async () => {
+    const { getByRole } = render(() => <LevelsSubnav />);
+    await userEvent.click(getByRole("button", { name: "Filter" }));
+    await userEvent.type(getByRole("textbox"), "hobby");
+    expect(query()).toBe("hobby");
+  });
+
+  it("the settings switch between the old and the new HSK list", async () => {
+    const { getByRole } = render(() => <LevelsSubnav />);
+    await userEvent.click(getByRole("button", { name: "Settings" }));
+    await userEvent.click(getByRole("button", { name: "Old" }));
+    expect(revision()).toBe(Revision.OLD);
+    await userEvent.click(getByRole("button", { name: "New" }));
+    expect(revision()).toBe(Revision.NEW);
+  });
+});

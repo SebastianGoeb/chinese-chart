@@ -56,9 +56,16 @@ every run. If the app and the handbook disagree, a test fails.
 ## Run the checks
 
 ```bash
-npm test               # unit tests and the docs checks
+npm test               # unit tests and the docs checks (watch mode)
+npm run test:coverage  # the same, once; fails below 100% line/branch coverage
 npm run test:e2e       # screenshot tests against the baselines
 ```
+
+Every line and branch of `src/` must run in a unit or component test; the
+threshold is set in `vite.config.ts` and enforced by CI. Services are tested
+with input/output tables, components with Testing Library against a stubbed
+`fetch` (`src/test/fetch.ts`). The Playwright tests above cover the documented
+scenarios in a real browser.
 
 CI runs the screenshot tests for every pull request inside
 `mcr.microsoft.com/playwright`, pinned to the Playwright version in

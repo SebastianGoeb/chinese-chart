@@ -1,5 +1,29 @@
-import { describe, expect, it } from "vitest";
-import { groupWordsByLevel, wordsTsvToJson } from "./hsk";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { stubFetch } from "../test/fetch";
+import {
+  Revision,
+  getWordsTsv,
+  groupWordsByLevel,
+  wordsTsvToJson,
+} from "./hsk";
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe("getWordsTsv", () => {
+  const header = "Level\tNo\tChinese\tPinyin\tEnglish";
+  const files = {
+    "/chinese-chart/new_hsk.tsv": `${header}\n1\t1\t新\txīn\tnew`,
+    "/chinese-chart/old_hsk.tsv": `${header}\n1\t1\t旧\tjiù\told`,
+  };
+
+  it.each([
+    [Revision.NEW, "新"],
+    [Revision.OLD, "旧"],
+  ])("loads the list of revision %s", async (revision, chinese) => {
+    stubFetch(files);
+    expect((await getWordsTsv(revision))[0].chinese).toBe(chinese);
+  });
+});
 
 describe("wordsTsvToJson", () => {
   it("should skip the header and parse rows", () => {

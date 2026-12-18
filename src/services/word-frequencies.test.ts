@@ -1,8 +1,21 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { stubFetch } from "../test/fetch";
 import {
   bucketWordsByFrequency,
+  getWordFrequencies,
   parseWordFrequenciesTsv,
 } from "./word-frequencies";
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe("getWordFrequencies", () => {
+  it("loads the dataset's file", async () => {
+    stubFetch({ "/chinese-chart/word-frequencies/subtlex.tsv": "的\t7" });
+    expect(await getWordFrequencies("subtlex")).toEqual([
+      { word: "的", frequency: 7 },
+    ]);
+  });
+});
 
 describe("parseWordFrequenciesTsv", () => {
   it("should parse word and numeric frequency, ignoring extra columns", () => {

@@ -107,12 +107,9 @@ function Compare() {
   );
 
   // data
-  const datasetA = createMemo<WordGroup[]>(
-    () => datasets.get(optionA())?.() ?? [],
-  );
-  const datasetB = createMemo<WordGroup[]>(
-    () => datasets.get(optionB())?.() ?? [],
-  );
+  // the selectors only offer datasets that are registered above
+  const datasetA = createMemo<WordGroup[]>(() => datasets.get(optionA())!());
+  const datasetB = createMemo<WordGroup[]>(() => datasets.get(optionB())!());
   const crossProduct = createMemo<Map<string, string[]>>(() => {
     return outerJoinWordGroup(datasetA(), datasetB());
   });

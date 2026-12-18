@@ -19,11 +19,11 @@
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",
-    "@solidjs/router": "^1.0.0",
+    "@solidjs/router": "^2.0.0",
     "heroicons": "^2.0.18",
     "lodash": "^4.17.21",
     "lxgw-wenkai-webfont": "^1.7.0",
-    "solid-js": "^1.8.5"
+    "solid-js": "^2.0.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

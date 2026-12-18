@@ -29,7 +29,7 @@ function Zoomer() {
       <input
         type="number"
         class="w-20 border-l-0"
-        onchange={(e) => setZoom(Number(e.target.value))}
+        onChange={(e) => setZoom(Number(e.target.value))}
         value={zoom()}
       ></input>
     </div>

@@ -15,15 +15,12 @@ function Multibutton<T>(props: {
       <For each={props.options}>
         {(option) => (
           <button
-            class="px-4 py-2"
-            classList={{
-              // on
-              "bg-rose-500": props.value == option.value,
-              "text-white": props.value == option.value,
-              // off
-              "bg-white": props.value != option.value,
-              "text-black": props.value != option.value,
-            }}
+            class={[
+              "px-4 py-2",
+              props.value == option.value
+                ? "bg-rose-500 text-white" // on
+                : "bg-white text-black", // off
+            ]}
             onClick={() => props.onChange(option.value)}
           >
             {option.displayName}

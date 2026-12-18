@@ -3,7 +3,7 @@
 import { defineConfig } from "vite";
 import { configDefaults } from "vitest/config";
 import { VitePWA } from "vite-plugin-pwa";
-import solid from "vite-plugin-solid";
+import solid from "@solidjs/vite-plugin";
 
 export default defineConfig({
   base: "/chinese-chart/",

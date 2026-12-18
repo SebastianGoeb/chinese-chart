@@ -1,11 +1,11 @@
-import { Route } from "@solidjs/router";
-import { render, screen } from "@solidjs/testing-library";
+import { screen } from "@solidjs/testing-library";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Revision } from "../../services/hsk";
 import { setRevision } from "../../state/config";
 import { stubFetch } from "../../test/fetch";
 import { resetState } from "../../test/reset-state";
+import { renderAt } from "../../test/router";
 import Levels from "./Levels";
 
 const header = "Level\tNo\tChinese\tPinyin\tEnglish";
@@ -35,9 +35,7 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 const renderLevels = (level = 2) =>
-  render(() => <Route path="/levels/:level" component={Levels} />, {
-    location: `/levels/${level}`,
-  });
+  renderAt(`/levels/${level}`, [{ path: "/levels/:level", component: Levels }]);
 
 describe("Levels", () => {
   it("shows a box per level, counting the words seen in Anki", async () => {

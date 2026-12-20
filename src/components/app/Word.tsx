@@ -42,7 +42,7 @@ function Word(props: { word: HskWord; intervals: Map<string, number> }) {
           "font-size": fontSize(),
         }}
         class={[
-          "flex h-16 w-full shrink-0 cursor-pointer items-center justify-center truncate rounded border p-2 font-kaiti 2xl:py-4",
+          "flex h-16 w-full shrink-0 cursor-pointer items-center justify-center truncate rounded-sm border p-2 font-kaiti 2xl:py-4",
           seen()
             ? "border-slate-500 bg-slate-200"
             : "border-slate-200 bg-slate-100",
@@ -56,7 +56,7 @@ function Word(props: { word: HskWord; intervals: Map<string, number> }) {
 
       {/* popup */}
       <Show when={isOpen()}>
-        <div class="fixed bottom-0 left-0 right-0 z-20 mt-2 h-48 items-stretch border border-stone-300 bg-white shadow-lg shadow-stone-500 lg:absolute lg:inset-auto lg:top-full">
+        <div class="fixed right-0 bottom-0 left-0 z-20 mt-2 h-48 items-stretch border border-stone-300 bg-white shadow-lg shadow-stone-500 lg:absolute lg:inset-auto lg:top-full">
           <svg
             viewBox="-40 0 40 10"
             xmlns="http://www.w3.org/2000/svg"

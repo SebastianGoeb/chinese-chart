@@ -24,7 +24,7 @@ enum Menu {
 function LevelsSubnav() {
   const [openMenu, setOpenMenu] = createSignal<Menu | undefined>(undefined);
   return (
-    <div class="fixed bottom-0 left-0 right-0 z-20">
+    <div class="fixed right-0 bottom-0 left-0 z-20">
       <Show when={openMenu() === Menu.FILTER}>
         <div class="border-t border-stone-500 bg-white">
           <div class="flex flex-col items-stretch gap-4 px-4 py-4 md:px-16 lg:px-32 xl:px-64 2xl:px-64">

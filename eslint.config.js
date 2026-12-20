@@ -3,8 +3,8 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    // Build output, the coverage report, and the CommonJS-style Tailwind config.
-    ignores: ["coverage", "dist", "dev-dist", "tailwind.config.js"],
+    // Build output and the coverage report.
+    ignores: ["coverage", "dist", "dev-dist"],
   },
   js.configs.recommended,
   tseslint.configs.recommended,

@@ -81,6 +81,38 @@ describe("Compare", () => {
     expect(table()[0]).toEqual(["0", "1", "0"]);
   });
 
+  it("shows a chosen dataset right away, and swapping before it has loaded still swaps", async () => {
+    // Subtlex stays loading until we say so.
+    let finishSubtlex = () => {};
+    const subtlexLoaded = new Promise<void>((resolve) => {
+      finishSubtlex = resolve;
+    });
+    const fetchFast = fetch;
+    vi.stubGlobal("fetch", async (url: string) => {
+      if (url.endsWith("subtlex.tsv")) {
+        await subtlexLoaded;
+      }
+      return fetchFast(url);
+    });
+
+    render(() => <Compare />);
+    await waitFor(() => expect(headers()).toEqual(["", "1", "2", "n/a"]));
+
+    await userEvent.selectOptions(selects()[1], "subtlex");
+    expect(selects()[1]).toHaveValue("subtlex");
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Swap datasets" }),
+    );
+    expect(selects()[0]).toHaveValue("subtlex");
+    expect(selects()[1]).toHaveValue("new_hsk");
+
+    finishSubtlex();
+    await waitFor(() => expect(table()[0]).toEqual(["2", "0", "1"]));
+    expect(selects()[0]).toHaveValue("subtlex");
+    expect(selects()[1]).toHaveValue("new_hsk");
+  });
+
   it("the swap button exchanges the two sides", async () => {
     render(() => <Compare />);
     await userEvent.selectOptions(selects()[1], "subtlex");

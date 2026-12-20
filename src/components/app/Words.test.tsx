@@ -1,12 +1,10 @@
-import { Route } from "@solidjs/router";
-import { render, screen } from "@solidjs/testing-library";
+import { screen } from "@solidjs/testing-library";
 import { expect, it } from "vitest";
+import { renderAt } from "../../test/router";
 import Words from "./Words";
 
 it("shows a tile for each of the six levels, linking to its words", async () => {
-  render(() => <Route path="/words" component={Words} />, {
-    location: "/words",
-  });
+  renderAt("/words", [{ path: "/words", component: Words }]);
   expect(
     await screen.findByRole("heading", { name: "New HSK" }),
   ).toBeInTheDocument();

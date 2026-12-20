@@ -41,16 +41,14 @@ function Word(props: { word: HskWord; intervals: Map<string, number> }) {
         style={{
           "font-size": fontSize(),
         }}
-        class="flex h-16 w-full shrink-0 cursor-pointer items-center justify-center truncate rounded border p-2 font-kaiti 2xl:py-4"
-        classList={{
-          "border-slate-200": !seen(),
-          "bg-slate-100": !seen(),
-          "bg-slate-200": seen(),
-          "border-slate-500": seen(),
-          "hover:bg-slate-200": !seen() && !isOpen(),
-          "hover:bg-slate-300": seen() && !isOpen(),
-          "z-20": isOpen(),
-        }}
+        class={[
+          "flex h-16 w-full shrink-0 cursor-pointer items-center justify-center truncate rounded border p-2 font-kaiti 2xl:py-4",
+          seen()
+            ? "border-slate-500 bg-slate-200"
+            : "border-slate-200 bg-slate-100",
+          !isOpen() && (seen() ? "hover:bg-slate-300" : "hover:bg-slate-200"),
+          isOpen() && "z-20",
+        ]}
         onClick={togglePopup}
       >
         {props.word.chinese}

@@ -1,6 +1,6 @@
 import ArrowPath from "heroicons/24/outline/arrow-path.svg";
 import { difference, intersection } from "lodash";
-import { For, batch, createMemo, createResource, createSignal } from "solid-js";
+import { For, Loading, createMemo, createSignal } from "solid-js";
 import {
   HskLevel,
   Revision,
@@ -75,18 +75,14 @@ function Compare() {
 
   datasetDescriptors.map((dataset) => {
     if (dataset.type === "hsk") {
-      const [hskWords] = createResource(Revision.NEW, getWordsTsv, {
-        initialValue: [],
-      });
+      const hskWords = createMemo(() => getWordsTsv(Revision.NEW));
       datasets.set(dataset.name, () => {
         const groupedWords = groupWordsByLevel(hskWords());
         return groupedWords.map(hskLevelToWordGroup);
       });
     } else {
-      const [wordFrequencies] = createResource(
-        dataset.name,
-        getWordFrequencies,
-        { initialValue: [] },
+      const wordFrequencies = createMemo(() =>
+        getWordFrequencies(dataset.name),
       );
       datasets.set(dataset.name, () => {
         const bucketedWords = bucketWordsByFrequency(
@@ -115,11 +111,9 @@ function Compare() {
   });
 
   const swapDatasets = () => {
-    batch(() => {
-      const a = optionA();
-      setOptionA(optionB());
-      setOptionB(a);
-    });
+    const a = optionA();
+    setOptionA(optionB());
+    setOptionB(a);
   };
 
   return (
@@ -163,37 +157,39 @@ function Compare() {
       </div>
 
       {/* table */}
-      <table class="mt-4 w-full border border-stone-500 text-right">
-        <thead>
-          <tr>
-            <th></th>
-            <For each={[...datasetB().map((group) => group.name), undefined]}>
-              {(aGroupName) => (
-                <th class="p-2 lg:p-4 2xl:p-8">{aGroupName ?? "n/a"}</th>
+      <Loading>
+        <table class="mt-4 w-full border border-stone-500 text-right">
+          <thead>
+            <tr>
+              <th></th>
+              <For each={[...datasetB().map((group) => group.name), undefined]}>
+                {(aGroupName) => (
+                  <th class="p-2 lg:p-4 2xl:p-8">{aGroupName ?? "n/a"}</th>
+                )}
+              </For>
+            </tr>
+          </thead>
+          <tbody>
+            <For each={[...datasetA(), undefined]}>
+              {(aGroup) => (
+                <tr>
+                  <th class="p-2 lg:p-4 2xl:p-8">{aGroup?.name ?? "n/a"}</th>
+                  <For each={[...datasetB(), undefined]}>
+                    {(bGroup) => (
+                      <td class="border border-stone-500 p-2 lg:p-4 2xl:p-8">
+                        {
+                          crossProduct().get(aGroup?.name + "-" + bGroup?.name)
+                            ?.length
+                        }
+                      </td>
+                    )}
+                  </For>
+                </tr>
               )}
             </For>
-          </tr>
-        </thead>
-        <tbody>
-          <For each={[...datasetA(), undefined]}>
-            {(aGroup) => (
-              <tr>
-                <th class="p-2 lg:p-4 2xl:p-8">{aGroup?.name ?? "n/a"}</th>
-                <For each={[...datasetB(), undefined]}>
-                  {(bGroup) => (
-                    <td class="border border-stone-500 p-2 lg:p-4 2xl:p-8">
-                      {
-                        crossProduct().get(aGroup?.name + "-" + bGroup?.name)
-                          ?.length
-                      }
-                    </td>
-                  )}
-                </For>
-              </tr>
-            )}
-          </For>
-        </tbody>
-      </table>
+          </tbody>
+        </table>
+      </Loading>
     </div>
   );
 }

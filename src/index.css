@@ -1,7 +1,40 @@
-@import "lxgw-wenkai-webfont/lxgwwenkai-regular.css";
-@import "lxgw-wenkai-webfont/lxgwwenkai-bold.css";
-@import "@fontsource-variable/nunito";
+@import "lxgw-wenkai-webfont/lxgwwenkai-regular.css" layer(base);
+@import "lxgw-wenkai-webfont/lxgwwenkai-bold.css" layer(base);
+@import "@fontsource-variable/nunito" layer(base);
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-*: initial;
+  --font-sans: "Nunito Variable", sans-serif;
+  --font-nunito: "Nunito Variable", sans-serif;
+  --font-kaiti: "LXGW WenKai", serif;
+
+  --color-burgundy: #93032e;
+  --color-buff: #c69f89;
+  --color-moss-green-0: #fffded;
+  --color-moss-green-light: #a6a15e;
+  --color-moss-green: #84894a;
+  --color-brunswick-green: #034c3c;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}

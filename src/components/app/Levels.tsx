@@ -66,7 +66,7 @@ function Levels() {
       <Show when={openWord() !== undefined}>
         <div
           onClick={() => setOpenWord(undefined)}
-          class="fixed bottom-0 left-0 right-0 top-0 z-10 cursor-pointer bg-stone-500 opacity-50"
+          class="fixed top-0 right-0 bottom-0 left-0 z-10 cursor-pointer bg-stone-500 opacity-50"
         ></div>
       </Show>
     </>

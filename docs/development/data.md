@@ -6,6 +6,19 @@ The app has no backend. It reads plain tab-separated files that are served
 next to it from the `public/` folder. A service worker updates the app
 automatically when a new version is deployed.
 
+## Installable and offline
+
+The app is a PWA, configured in `vite.config.ts`:
+
+- The icons (192, 512, maskable, Apple touch, favicon) are generated at build
+  time from `public/icon.svg` (see `pwa-assets.config.ts`); don't commit PNGs.
+- The service worker saves the app shell and the HSK/Anki files on install. The
+  Subtlex list and the font subsets are large, so they are saved on first use
+  (the `on-demand` cache). A new data file in `public/` is saved on install
+  only if `globPatterns` lists it.
+- `scripts/pwa.test.ts` builds the app and checks the manifest, icons and what
+  is saved; it backs [Install the app](../install.md).
+
 | File                           | Used by         | Content                                                      |
 | ------------------------------ | --------------- | ------------------------------------------------------------ |
 | `new_hsk.tsv`                  | Levels, Compare | New HSK list: `Level`, `No`, `Chinese`, `Pinyin`, `English`. |

@@ -1,13 +1,5 @@
 import { useParams } from "@solidjs/router";
-import {
-  For,
-  JSX,
-  Show,
-  createEffect,
-  createMemo,
-  createResource,
-  createSignal,
-} from "solid-js";
+import { For, Loading, Show, createMemo, onSettled } from "solid-js";
 import { getWordIntervals } from "../../services/anki";
 import { getWordsTsv, groupWordsByLevel } from "../../services/hsk";
 import { getFakeWordIntervals } from "../../services/pleco";
@@ -31,46 +23,41 @@ function mergeLevels(intervalMaps: Map<string, number>[]): Map<string, number> {
   return result;
 }
 
+// Jumps to the level from the URL once, after the levels are first shown.
+// It sits inside the Loading boundary, so it only settles with the levels.
+function ScrollToLevel() {
+  const params = useParams();
+  onSettled(() => {
+    document.querySelector(`#level-${params.level}`)?.scrollIntoView();
+  });
+  return null;
+}
+
 function Levels() {
-  const [words] = createResource(revision, getWordsTsv, { initialValue: [] });
-  const [ankiIntervals] = createResource(revision, getWordIntervals, {
-    initialValue: new Map(),
-  });
-  const [plecoIntervals] = createResource(revision, getFakeWordIntervals, {
-    initialValue: new Map(),
-  });
+  // async memos: the page keeps showing the current list while a changed one loads
+  const words = createMemo(() => getWordsTsv(revision()));
+  const ankiIntervals = createMemo(() => getWordIntervals(revision()));
+  const plecoIntervals = createMemo(() => getFakeWordIntervals(revision()));
   const intervals = createMemo(() =>
     mergeLevels([ankiIntervals(), plecoIntervals()]),
   );
 
   const levels = createMemo(() => groupWordsByLevel(words()));
 
-  // initial scroll logic
-  const levelElements = new Map<number, JSX.Element>();
-  const params = useParams();
-  const [initialScrollComplete, setInitialScrollComplete] = createSignal(false);
-  createEffect(() => {
-    if (words().length > 0 && !initialScrollComplete()) {
-      document.querySelector(`#level-${params.level}`)?.scrollIntoView();
-      setInitialScrollComplete(true);
-    }
-  });
-
   return (
     <>
       <div class="mb-32 px-4 md:px-16 lg:px-32 xl:px-64 2xl:px-64">
-        <For each={levels()}>
-          {(level) => {
-            const div = (
+        <Loading>
+          <For each={levels()}>
+            {(level) => (
               // scroll-mt: keep the level box below the fixed top bar when jumping here
               <div id={`level-${level.level}`} class="scroll-mt-14">
                 <Level level={level} intervals={intervals()}></Level>
               </div>
-            );
-            levelElements.set(level.level, div);
-            return div;
-          }}
-        </For>
+            )}
+          </For>
+          <ScrollToLevel />
+        </Loading>
       </div>
 
       <LevelsSubnav />

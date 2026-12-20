@@ -1,6 +1,6 @@
 import ArrowPath from "heroicons/24/outline/arrow-path.svg";
 import { difference, intersection } from "lodash";
-import { For, Loading, createMemo, createSignal } from "solid-js";
+import { For, Loading, createMemo, createSignal, latest } from "solid-js";
 import {
   HskLevel,
   Revision,
@@ -111,8 +111,10 @@ function Compare() {
   });
 
   const swapDatasets = () => {
-    const a = optionA();
-    setOptionA(optionB());
+    // Read what the user chose, not the last loaded dataset: a chosen
+    // dataset that is still loading is only "in flight".
+    const a = latest(optionA);
+    setOptionA(latest(optionB));
     setOptionB(a);
   };
 
@@ -126,7 +128,7 @@ function Compare() {
         <select
           class="grow"
           onChange={(e) => setOptionA(e.target.value)}
-          value={optionA()}
+          value={latest(optionA)}
         >
           <For each={datasetDescriptors}>
             {(dataset) => (
@@ -146,7 +148,7 @@ function Compare() {
         <select
           class="grow"
           onChange={(e) => setOptionB(e.target.value)}
-          value={optionB()}
+          value={latest(optionB)}
         >
           <For each={datasetDescriptors}>
             {(dataset) => (

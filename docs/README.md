@@ -6,7 +6,8 @@ up, and compares the HSK lists with lists of the most common words in real
 Chinese.
 
 It runs in any browser on a computer, tablet or phone. There is nothing to
-install and no account to create.
+install and no account to create. You can also [install it](install.md) as an
+app, which makes it work offline.
 
 ## Getting started
 

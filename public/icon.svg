@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- 中 drawn as strokes, so the icon renders the same without any font. -->
+  <rect width="512" height="512" fill="#f43f5e" />
+  <g fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="124" y="180" width="264" height="152" />
+    <path d="M256 92V420" />
+  </g>
+</svg>

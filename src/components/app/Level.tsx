@@ -14,12 +14,11 @@ function removeAccents(str: string) {
 function Level(props: { level: HskLevel }) {
   const numWordsKnown = createMemo(
     () =>
-      props.level.words.filter((word) => knownWords()?.has(word.chinese))
-        .length,
+      props.level.words.filter((word) => knownWords()?.has(word.key)).length,
   );
   const totalWords = createMemo(() => props.level.words.length);
   const wordsShuffled = createMemo(() =>
-    sortBy(props.level.words, (w) => murmur.x64.hash128(w.chinese)),
+    sortBy(props.level.words, (w) => murmur.x64.hash128(w.key)),
   );
   const wordsFiltered = () => {
     const queryNormalized = removeAccents(query().trim()).toLowerCase();

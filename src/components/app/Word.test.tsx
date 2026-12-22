@@ -13,10 +13,12 @@ import Word from "./Word";
 
 beforeEach(resetState);
 
-const word = (chinese: string, no = 1): HskWord => ({
+const word = (chinese: string, no = 1, sense = ""): HskWord => ({
   level: 1,
   no,
   chinese,
+  sense,
+  key: sense === "" ? chinese : `${chinese}-${sense}`,
   pinyin: "yīfu",
   english: "clothes",
 });
@@ -101,6 +103,36 @@ describe("Word", () => {
     await userEvent.click(getByRole("checkbox"));
     expect(knownWords()).toEqual(new Set());
     expect(getByText("衣服")).toHaveClass("bg-slate-100");
+  });
+
+  it("keeps the senses of one headword apart", async () => {
+    const { getAllByText, getByRole } = render(() => (
+      <div>
+        <Word word={word("点", 1, "measure word")} />
+        <Word word={word("点", 2, "verb")} />
+      </div>
+    ));
+    const [first, second] = getAllByText("点");
+
+    await userEvent.click(first);
+    await userEvent.click(getByRole("checkbox"));
+    expect(knownWords()).toEqual(new Set(["点-measure word"]));
+    expect(first).toHaveClass("bg-slate-200");
+    expect(second).toHaveClass("bg-slate-100");
+  });
+
+  it("shows the sense next to the pinyin, unless the sense is the pinyin", async () => {
+    const { getByText, queryByText } = render(() => (
+      <div>
+        <Word word={word("点", 1, "measure word")} />
+        <Word word={word("还", 2, "yīfu")} />
+      </div>
+    ));
+    await userEvent.click(getByText("点"));
+    expect(getByText(/· measure word/)).toBeInTheDocument();
+
+    await userEvent.click(getByText("还"));
+    expect(queryByText(/·/)).not.toBeInTheDocument();
   });
 
   it("treats every word as unknown before the first setup", () => {

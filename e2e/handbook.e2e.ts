@@ -19,15 +19,20 @@ const hskWords = readFileSync("public/new_hsk.tsv", "utf8")
   .slice(1)
   .filter((line) => line !== "")
   .map((line) => line.split("\t"))
-  .map(([level, , chinese]) => ({ level: Number(level), chinese }));
+  .map(([level, , chinese, sense, pinyin]) => ({
+    level: Number(level),
+    chinese,
+    sense,
+    pinyin,
+    key: sense === "" ? chinese : `${chinese}-${sense}`,
+  }));
 
 /** How many rows of `level` are words someone who knows up to `known` has met. */
 const knownRows = (level: number, known: number) => {
   const words = new Set(
-    hskWords.filter((w) => w.level <= known).map((w) => w.chinese),
+    hskWords.filter((w) => w.level <= known).map((w) => w.key),
   );
-  return hskWords.filter((w) => w.level === level && words.has(w.chinese))
-    .length;
+  return hskWords.filter((w) => w.level === level && words.has(w.key)).length;
 };
 
 /** The saved words of someone who knows HSK levels 1 up to `level`. */
@@ -35,7 +40,7 @@ const knownUpTo = (level: number) =>
   JSON.stringify({
     format: "chinese-chart-known-words",
     version: 1,
-    words: hskWords.filter((w) => w.level <= level).map((w) => w.chinese),
+    words: hskWords.filter((w) => w.level <= level).map((w) => w.key),
   });
 
 // Everyone but a first-time visitor has said what they know, so most tests
@@ -187,6 +192,37 @@ test.describe("Levels page", () => {
     await page.getByText(word, { exact: true }).click();
     await page.getByRole("checkbox", { name: "I know this word" }).uncheck();
     await expect(levelHeading(page, 2)).toContainText(` ${before} / `);
+  });
+
+  test("words that share a headword are known one by one", async ({ page }) => {
+    // 点 is a measure word in Level 1 and a verb in Level 2: two words.
+    const second = hskWords.find(
+      (w) =>
+        w.level === 2 &&
+        w.sense !== "" &&
+        w.sense !== w.pinyin &&
+        hskWords.some(
+          (x) => x.level === 1 && x.chinese === w.chinese && x.sense !== "",
+        ),
+    )!;
+    await page.goto(`${BASE}/levels/2`);
+    const before = knownRows(2, 1);
+    await expect(levelHeading(page, 2)).toContainText(` ${before} / `);
+
+    // Level 1 is all known, and that includes its 点, but this one is not.
+    const tile = levelHeading(page, 2)
+      .locator("xpath=..")
+      .getByText(second.chinese, { exact: true });
+    await tile.click();
+    await expect(page.getByText(`· ${second.sense}`)).toBeVisible();
+    await expect(
+      page.getByRole("checkbox", { name: "I know this word" }),
+    ).not.toBeChecked();
+    await shot(page, "word-sense");
+
+    await page.getByRole("checkbox", { name: "I know this word" }).check();
+    await expect(levelHeading(page, 2)).toContainText(` ${before + 1} / `);
+    await expect(levelHeading(page, 1)).toContainText("300 / 300");
   });
 
   test("the filter narrows the words by Chinese, pinyin or English", async ({

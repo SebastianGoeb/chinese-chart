@@ -5,8 +5,11 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import {
+  alignSenses,
+  assertUniqueKeys,
+  assignSenses,
   parseDictionary,
-  parseOldList,
+  parseOldWords,
   parseSyllabus,
   toTsv,
 } from "./hsk-data.ts";
@@ -18,11 +21,16 @@ if (!syllabusPath || !dictionaryPath) {
 }
 
 const dictionary = parseDictionary(readFileSync(dictionaryPath, "utf8"));
-writeFileSync(
-  "public/new_hsk.tsv",
-  toTsv(parseSyllabus(readFileSync(syllabusPath, "utf8")), dictionary),
+const newWords = assignSenses(
+  parseSyllabus(readFileSync(syllabusPath, "utf8")),
 );
-writeFileSync(
-  "public/old_hsk.tsv",
-  toTsv(parseOldList(readFileSync("public/old_hsk.tsv", "utf8")), dictionary),
+const oldWords = alignSenses(
+  parseOldWords(
+    readFileSync(new URL("hsk-2.0-words.tsv", import.meta.url), "utf8"),
+  ),
+  newWords,
 );
+assertUniqueKeys(newWords);
+assertUniqueKeys(oldWords);
+writeFileSync("public/new_hsk.tsv", toTsv(newWords, dictionary));
+writeFileSync("public/old_hsk.tsv", toTsv(oldWords, dictionary));

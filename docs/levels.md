@@ -60,6 +60,25 @@ pinyin.
 
 Your choice is remembered the next time you open the app.
 
+### Words that share a headword
+
+Some words are written the same but are different words: 点 is a measure word
+at Level 1 and a verb at Level 2, and 还 is read _hái_ or _huán_. The lists
+keep them apart, and so do your known words: ticking one does not tick the
+other. The panel tells them apart with a label after the pinyin, such as
+`diǎn · verb`. The label is the pinyin when that is what differs, else the part
+of speech, else both, else a number, so it is short and says what the word is.
+
+![The panel of the verb 点 at Level 2, computer](../e2e/__screenshots__/desktop/word-sense.png)
+
+| Tablet                                                                                       | Phone                                                                                       |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| ![The panel of the verb 点 at Level 2, tablet](../e2e/__screenshots__/tablet/word-sense.png) | ![The panel of the verb 点 at Level 2, phone](../e2e/__screenshots__/mobile/word-sense.png) |
+
+> **Known limitation:** the English meaning comes from a dictionary that does not
+> give a part of speech, so two words with the same headword and pinyin show the
+> same meaning.
+
 ## Filter
 
 The bar at the bottom has two buttons: **Filter** (magnifying glass) and
@@ -118,8 +137,11 @@ words in HSK 3.0 and 150 in HSK 2.0.
 | ![HSK 2.0 selected, tablet](../e2e/__screenshots__/tablet/settings-old-hsk.png) | ![HSK 2.0 selected, phone](../e2e/__screenshots__/mobile/settings-old-hsk.png) |
 
 The choice is not remembered: when you reload the page it is back on **HSK 3.0**.
-Your known words are the same for both lists, because a word is the same word in
-either.
+Your known words are shared by both lists: a word counts as known in either list
+when it is the same word, with the same Chinese and the same label. That is so
+for 4,850 of HSK 2.0's 5,000 words. 148 words are only in HSK 2.0 and are not
+in HSK 3.0, and two repeated words (过 and 对) are labelled differently, so
+those few stay unticked in the other list.
 
 Settings also links to [Known words](known-words.md), where you set your level
 and back up your words.

@@ -2,7 +2,7 @@ import { screen } from "@solidjs/testing-library";
 import { expect, it, vi } from "vitest";
 import { stubFetch } from "./test/fetch";
 
-const header = "Level\tNo\tChinese\tPinyin\tEnglish";
+const header = "Level\tNo\tChinese\tSense\tPinyin\tEnglish";
 
 it("redirects the app's root URL to the HSK page", async () => {
   stubFetch({

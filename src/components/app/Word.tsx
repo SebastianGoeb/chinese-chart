@@ -5,9 +5,7 @@ import { openWord, setOpenWord } from "../../state/levels";
 
 function Word(props: { word: HskWord }) {
   const chars = createMemo(() => props.word.chinese.length);
-  const known = createMemo(
-    () => knownWords()?.has(props.word.chinese) ?? false,
-  );
+  const known = createMemo(() => knownWords()?.has(props.word.key) ?? false);
 
   function isOpen() {
     const { level, no } = props.word;
@@ -68,6 +66,14 @@ function Word(props: { word: HskWord }) {
 
           <div class="w-full border-b border-stone-300 p-2 font-semibold">
             {props.word.pinyin}
+            <Show
+              when={props.word.sense && props.word.sense !== props.word.pinyin}
+            >
+              <span class="font-normal text-stone-500">
+                {" "}
+                · {props.word.sense}
+              </span>
+            </Show>
           </div>
           <div class="p-2">{props.word.english}</div>
 
@@ -78,7 +84,7 @@ function Word(props: { word: HskWord }) {
               class="h-8 w-8 cursor-pointer rounded-sm text-rose-500"
               checked={known()}
               onChange={(e) =>
-                setWordKnown(props.word.chinese, e.currentTarget.checked)
+                setWordKnown(props.word.key, e.currentTarget.checked)
               }
             />
             I know this word

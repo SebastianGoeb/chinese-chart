@@ -1,6 +1,6 @@
 import { render } from "@solidjs/testing-library";
 import { beforeEach, describe, expect, it } from "vitest";
-import { HskLevel } from "../../services/hsk";
+import { HskLevel, HskWord } from "../../services/hsk";
 import { setKnownWords } from "../../state/known";
 import { setQuery } from "../../state/search";
 import { resetState } from "../../test/reset-state";
@@ -11,13 +11,30 @@ beforeEach(() => {
   setKnownWords(new Set(["爱好"]));
 });
 
+const word = (
+  level: number,
+  no: number,
+  chinese: string,
+  pinyin: string,
+  english: string,
+  sense = "",
+): HskWord => ({
+  level,
+  no,
+  chinese,
+  sense,
+  key: sense === "" ? chinese : `${chinese}-${sense}`,
+  pinyin,
+  english,
+});
+
 const level: HskLevel = {
   level: 3,
   words: [
-    { level: 3, no: 1, chinese: "爱好", pinyin: "àihào", english: "hobby" },
-    { level: 3, no: 2, chinese: "衣服", pinyin: "yīfu", english: "clothes" },
-    { level: 3, no: 3, chinese: "安排", pinyin: "ānpái", english: "arrange" },
-    { level: 3, no: 4, chinese: "爱", pinyin: "ài", english: "love" },
+    word(3, 1, "爱好", "àihào", "hobby"),
+    word(3, 2, "衣服", "yīfu", "clothes"),
+    word(3, 3, "安排", "ānpái", "arrange"),
+    word(3, 4, "爱", "ài", "love"),
   ],
 };
 
@@ -53,12 +70,25 @@ describe("Level", () => {
     expect(shown.sort()).toEqual([...expected].sort());
   });
 
+  it("counts the senses of a word one by one", () => {
+    setKnownWords(new Set(["点-verb"]));
+    const senses: HskLevel = {
+      level: 2,
+      words: [
+        word(2, 1, "点", "diǎn", "point", "measure word"),
+        word(2, 2, "点", "diǎn", "to order", "verb"),
+      ],
+    };
+    const { getByRole } = render(() => <Level level={senses} />);
+    expect(getByRole("heading", { level: 2 })).toHaveTextContent(
+      "Level 2 - 1 / 2 -50%",
+    );
+  });
+
   it("calls levels 7 to 9, which are one list, Level 7–9", () => {
     const advanced: HskLevel = {
       level: 7,
-      words: [
-        { level: 7, no: 1, chinese: "哎呀", pinyin: "āiyā", english: "oh" },
-      ],
+      words: [word(7, 1, "哎呀", "āiyā", "oh")],
     };
     const { getByRole } = render(() => <Level level={advanced} />);
     expect(getByRole("heading", { level: 2 })).toHaveTextContent(

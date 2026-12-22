@@ -2,6 +2,13 @@ export interface HskWord {
   level: number;
   no: number;
   chinese: string;
+  /**
+   * Tells apart words that share a headword (a measure word and a verb, say),
+   * such as "hái" or "measure word"; empty for a headword that is unique.
+   */
+  sense: string;
+  /** How the word is known: the headword, then `-` and the sense if any. */
+  key: string;
   pinyin: string;
   english: string;
 }
@@ -42,8 +49,16 @@ export function wordsTsvToJson(wordsTsv: string): HskWord[] {
     .slice(1)
     .filter((line) => line !== "");
   return dataLines.map((line) => {
-    const [level, no, chinese, pinyin, english] = line.split("\t");
-    return { level: Number(level), no: Number(no), chinese, pinyin, english };
+    const [level, no, chinese, sense, pinyin, english] = line.split("\t");
+    return {
+      level: Number(level),
+      no: Number(no),
+      chinese,
+      sense,
+      key: sense === "" ? chinese : `${chinese}-${sense}`,
+      pinyin,
+      english,
+    };
   });
 }
 

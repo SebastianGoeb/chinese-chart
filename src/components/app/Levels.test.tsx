@@ -9,15 +9,17 @@ import { resetState } from "../../test/reset-state";
 import { renderAt } from "../../test/router";
 import Levels from "./Levels";
 
-const header = "Level\tNo\tChinese\tPinyin\tEnglish";
+const header = "Level\tNo\tChinese\tSense\tPinyin\tEnglish";
 const newHsk = [
   header,
-  "1\t1\t爱好\tàihào\thobby",
-  "2\t1\t衣服\tyīfu\tclothes",
+  "1\t1\t爱好\t\tàihào\thobby",
+  "2\t1\t衣服\t\tyīfu\tclothes",
 ].join("\n");
-const oldHsk = [header, "1\t1\t爱\tài\tlove", "5\t1\t爱护\tàihù\tcherish"].join(
-  "\n",
-);
+const oldHsk = [
+  header,
+  "1\t1\t爱\t\tài\tlove",
+  "5\t1\t爱护\t\tàihù\tcherish",
+].join("\n");
 
 const scrollIntoView = vi.fn();
 

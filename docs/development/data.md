@@ -21,13 +21,14 @@ The app is a PWA, configured in `vite.config.ts`:
 
 ## Files
 
-| File                           | Used by         | Content                                                                                 |
-| ------------------------------ | --------------- | --------------------------------------------------------------------------------------- |
-| `new_hsk.tsv`                  | Levels, Compare | HSK 3.0 (2025 syllabus): `Level`, `No`, `Chinese`, `Pinyin`, `English`. Level 7 is 7–9. |
-| `old_hsk.tsv`                  | Levels          | HSK 2.0 list, same columns.                                                             |
-| `word-frequencies/subtlex.tsv` | Compare         | Subtlex word frequencies, most frequent first.                                          |
-| `word-frequencies/活着.tsv`    | Compare         | Word frequencies of the text 活着, most frequent first.                                 |
-| `data-licenses.txt`            | (served)        | Credit and licence for the English meanings; see [Credits](../credits.md).              |
+| File                           | Used by         | Content                                                                                          |
+| ------------------------------ | --------------- | ------------------------------------------------------------------------------------------------ |
+| `new_hsk.tsv`                  | Levels, Compare | HSK 3.0 (2025 syllabus): `Level`, `No`, `Chinese`, `Sense`, `Pinyin`, `English`. Level 7 is 7–9. |
+| `old_hsk.tsv`                  | Levels          | HSK 2.0 list, same columns.                                                                      |
+| `scripts/hsk-2.0-words.tsv`    | (the generator) | The HSK 2.0 words (`Level`, `Chinese`, `Pinyin`), which are the source of `old_hsk.tsv`.         |
+| `word-frequencies/subtlex.tsv` | Compare         | Subtlex word frequencies, most frequent first.                                                   |
+| `word-frequencies/活着.tsv`    | Compare         | Word frequencies of the text 活着, most frequent first.                                          |
+| `data-licenses.txt`            | (served)        | Credit and licence for the English meanings; see [Credits](../credits.md).                       |
 
 ## Regenerating the HSK lists
 
@@ -44,12 +45,30 @@ node scripts/build-hsk-data.ts hsk/词汇.csv complete-hsk-vocabulary/complete.j
   1600 / 1800 new words in levels 1–6 and 5,600 in levels 7–9, which the
   syllabus does not split (the app calls that band level 7). A word that comes
   back at a later level for another meaning counts at its first level.
-  Homographs are numbered in the syllabus (`两1`, `两2`); the numbers are dropped.
-- **HSK 2.0** keeps the words, order and pinyin already in `old_hsk.tsv`; only
-  the English is replaced.
+  Homographs are numbered in the syllabus (`两1`, `两2`); the numbers are dropped
+  and replaced by the sense (below).
+- **HSK 2.0** is `scripts/hsk-2.0-words.tsv`: its words, order and pinyin, with
+  the English added. A note on a headword is read as a part of speech
+  (`花（动词）`) or dropped (`这 (这儿)`).
+- **Senses.** A headword that appears more than once in a list gets a `Sense`
+  that tells its rows apart, and the app knows each row as `Chinese-Sense`
+  (`点-verb`). The sense is the pinyin if that tells all the rows apart, else the
+  part of speech in English, else both (`wéi, verb`), else the rows' numbers.
+  The 99 repeated HSK 3.0 headwords have 203 rows: 118 are told apart by pinyin,
+  70 by part of speech, 9 by both and 6 by number (乘, 称 and 粉丝). The sense is a
+  free label, not a fixed scheme, so it can be edited when a better one is found.
+- **HSK 2.0 takes the senses of HSK 3.0** (`alignSenses`): a row gets the sense of
+  the unclaimed HSK 3.0 row with the same headword and pinyin, rows with a part of
+  speech first. A word then has the same key in both lists, which is what lets
+  known words carry over when the list is switched. A repeated word that finds no
+  match is numbered, and `assertUniqueKeys` fails the build when two rows of a
+  list would share a key.
 - **English** comes from `complete.json` (CC-CEDICT): the senses of the entry
-  with the same pinyin, as many as fit in 90 characters. The column is empty for
-  words the dictionary doesn't have; filling those is open work.
+  with the same pinyin, as many as fit in 90 characters. Entries that only name a
+  surname, a variant or another word are used only when there is no other. The
+  column is empty for words the dictionary doesn't have; filling those is open
+  work. The dictionary has no part of speech, so rows that share a headword and
+  pinyin get the same English.
 - The output ends with a newline; readers skip blank lines.
 
 Both source repositories are only read; check a new version of the syllabus
@@ -65,6 +84,8 @@ the Export button writes (`src/services/known-words.ts`):
 { "format": "chinese-chart-known-words", "version": 1, "words": ["爱", "衣服"] }
 ```
 
-Words are the Chinese strings, so one entry covers a word in the old and the new
-list and in every level it appears in. A missing or unreadable value means the
+Words are keys: the headword, plus `-` and the sense for a headword the list
+repeats (`"点-verb"`). The same word in the old and the new list has the same key
+(see Senses above), and a headword that appears once keeps the bare headword as
+its key. A missing or unreadable value means the
 user hasn't set up yet, which sends them to the Known words page first.

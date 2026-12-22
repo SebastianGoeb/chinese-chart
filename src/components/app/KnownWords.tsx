@@ -1,6 +1,12 @@
 import { useNavigate } from "@solidjs/router";
 import { For, Show, createSignal } from "solid-js";
-import { advancedLevel, getWordsTsv, levelName } from "../../services/hsk";
+import {
+  Revision,
+  advancedLevel,
+  getWordsTsv,
+  levelName,
+  revisionNames,
+} from "../../services/hsk";
 import {
   Combine,
   combineKnownWords,
@@ -17,10 +23,20 @@ const combineOptions: MultibuttonOption<Combine>[] = [
   { displayName: "Replace", value: Combine.REPLACE },
 ];
 
-const levels = [0, 1, 2, 3, 4, 5, 6, advancedLevel];
+/** The lists to start from, with the one most people want first. */
+const lists = [Revision.NEW, Revision.OLD];
+
+/** 0 is "none yet"; only HSK 3.0 has the advanced levels 7 to 9. */
+const levelsOf = (list: Revision) =>
+  list === Revision.NEW
+    ? [0, 1, 2, 3, 4, 5, 6, advancedLevel]
+    : [0, 1, 2, 3, 4, 5, 6];
 
 function KnownWords() {
   const navigate = useNavigate();
+  // Which list the level is in: HSK 2.0 and 3.0 levels are not the same words.
+  // It starts as the list being read, and does not change that one.
+  const [list, setList] = createSignal(revision());
   const [level, setLevel] = createSignal(0);
   const [combine, setCombine] = createSignal(Combine.MERGE);
   const [backupError, setBackupError] = createSignal(false);
@@ -30,8 +46,13 @@ function KnownWords() {
   const hasWords = () => (knownWords()?.size ?? 0) > 0;
   const how = () => (hasWords() ? combine() : Combine.REPLACE);
 
+  function changeList(next: Revision) {
+    setList(next);
+    setLevel(Math.min(level(), Math.max(...levelsOf(next))));
+  }
+
   async function applyLevel() {
-    const words = await getWordsTsv(revision());
+    const words = await getWordsTsv(list());
     setKnownWords(
       combineKnownWords(
         knownWords() ?? new Set(),
@@ -87,15 +108,26 @@ function KnownWords() {
       <section class="flex flex-col items-start gap-4">
         <h2 class="text-lg font-semibold">My level</h2>
         <label class="flex items-center gap-4">
+          Start from
+          <select
+            value={list()}
+            onChange={(e) => changeList(Number(e.target.value))}
+          >
+            <For each={lists}>
+              {(l) => <option value={l}>{revisionNames[l]}</option>}
+            </For>
+          </select>
+        </label>
+        <label class="flex items-center gap-4">
           I know every word up to
           <select
             value={level()}
             onChange={(e) => setLevel(Number(e.target.value))}
           >
-            <For each={levels}>
+            <For each={levelsOf(list())}>
               {(l) => (
                 <option value={l}>
-                  {l === 0 ? "none yet" : `HSK ${levelName(l)}`}
+                  {l === 0 ? "none yet" : `Level ${levelName(l)}`}
                 </option>
               )}
             </For>

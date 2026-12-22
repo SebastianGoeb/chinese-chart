@@ -14,18 +14,22 @@ const BASE = "/chinese-chart";
 
 const storageKey = "chinese-chart:known-words";
 
-const hskWords = readFileSync("public/new_hsk.tsv", "utf8")
-  .split("\n")
-  .slice(1)
-  .filter((line) => line !== "")
-  .map((line) => line.split("\t"))
-  .map(([level, , chinese, sense, pinyin]) => ({
-    level: Number(level),
-    chinese,
-    sense,
-    pinyin,
-    key: sense === "" ? chinese : `${chinese}-${sense}`,
-  }));
+const readWords = (file: string) =>
+  readFileSync(file, "utf8")
+    .split("\n")
+    .slice(1)
+    .filter((line) => line !== "")
+    .map((line) => line.split("\t"))
+    .map(([level, , chinese, sense, pinyin]) => ({
+      level: Number(level),
+      chinese,
+      sense,
+      pinyin,
+      key: sense === "" ? chinese : `${chinese}-${sense}`,
+    }));
+
+const hskWords = readWords("public/new_hsk.tsv");
+const oldHskWords = readWords("public/old_hsk.tsv");
 
 /** How many rows of `level` are words someone who knows up to `known` has met. */
 const knownRows = (level: number, known: number) => {
@@ -283,7 +287,9 @@ test.describe("Known words page", () => {
   const apply = (page: Page) =>
     page.getByRole("button", { name: "Apply" }).click();
   const level = (page: Page, name: string) =>
-    page.getByRole("combobox").selectOption(name);
+    page.getByRole("combobox", { name: /every word up to/ }).selectOption(name);
+  const startFrom = (page: Page, name: string) =>
+    page.getByRole("combobox", { name: /Start from/ }).selectOption(name);
 
   test.describe("on the first visit", () => {
     test.use({ visitor: "first-time" });
@@ -295,7 +301,7 @@ test.describe("Known words page", () => {
       await expect(page).toHaveURL(`${BASE}/known`);
       await expect(page.getByText("Welcome!")).toBeVisible();
       await expect(page.getByRole("button", { name: "Merge" })).toBeHidden();
-      await level(page, "HSK 2");
+      await level(page, "Level 2");
       await shot(page, "known-words-first-visit");
 
       await apply(page);
@@ -306,6 +312,40 @@ test.describe("Known words page", () => {
       // Words that are in several levels count in each of them.
       await expect(levelHeading(page, 3)).toContainText(
         ` ${knownRows(3, 2)} / `,
+      );
+    });
+
+    test("the list you start from decides what the level means", async ({
+      page,
+    }) => {
+      // HSK 2.0 level 4 is not HSK 3.0 level 4, and the page is told which.
+      await page.goto(`${BASE}/known`);
+      await expect(
+        page.getByRole("combobox", { name: /Start from/ }),
+      ).toHaveValue("1");
+      await startFrom(page, "HSK 2.0");
+      await level(page, "Level 4");
+      await apply(page);
+
+      // The Levels tab still shows HSK 3.0, with what the old levels 1-4 cover.
+      const known = new Set(
+        oldHskWords.filter((w) => w.level <= 4).map((w) => w.key),
+      );
+      await expect(levelHeading(page, 5)).toContainText(
+        ` ${hskWords.filter((w) => w.level === 5 && known.has(w.key)).length} / `,
+      );
+      await expect(levelHeading(page, 1)).toContainText(
+        ` ${hskWords.filter((w) => w.level === 1 && known.has(w.key)).length} / 300`,
+      );
+
+      // Levels 7 to 9 exist only in HSK 3.0.
+      await page.goto(`${BASE}/known`);
+      await expect(
+        page.getByRole("option", { name: "Level 7–9" }),
+      ).toBeAttached();
+      await startFrom(page, "HSK 2.0");
+      await expect(page.getByRole("option", { name: "Level 7–9" })).toHaveCount(
+        0,
       );
     });
 
@@ -324,7 +364,7 @@ test.describe("Known words page", () => {
     await expect(page.getByText(/You know/)).toBeVisible();
     await shot(page, "known-words");
 
-    await level(page, "HSK 2");
+    await level(page, "Level 2");
     await page.getByRole("button", { name: "Merge" }).click();
     await apply(page);
     await expect(levelHeading(page, 1)).toContainText("300 / 300");
@@ -382,7 +422,7 @@ test.describe("Compare page", () => {
   const select = (page: Page, which: typeof left | typeof right) =>
     page.getByRole("combobox").nth(which === left ? 0 : 1);
 
-  test("starts by comparing New HSK with itself", async ({ page }) => {
+  test("starts by comparing HSK 3.0 with itself", async ({ page }) => {
     await page.goto(`${BASE}/compare`);
     await expect(select(page, left)).toHaveValue("new_hsk");
     await expect(select(page, right)).toHaveValue("new_hsk");
@@ -397,7 +437,7 @@ test.describe("Compare page", () => {
     await shot(page, "compare");
   });
 
-  test("compares New HSK levels with word-frequency ranks", async ({
+  test("compares HSK 3.0 levels with word-frequency ranks", async ({
     page,
   }) => {
     await page.goto(`${BASE}/compare`);

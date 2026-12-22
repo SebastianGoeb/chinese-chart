@@ -4,7 +4,7 @@ A web app for studying Mandarin vocabulary: browse every HSK word level by
 level, see how many you already know, look words up, and compare the HSK lists
 with word-frequency lists.
 
-Open the app: <https://sebastiangoeb.github.io/chinese-chart/>
+Open the app: <https://chinese-chart.goeb.info/>
 
 **[Read the handbook](docs/README.md)**: how to use the app, with screenshots
 for computer, tablet and phone.
@@ -13,7 +13,7 @@ for computer, tablet and phone.
 
 ```bash
 npm install
-npm run dev     # http://localhost:5173/chinese-chart/
+npm run dev     # http://localhost:5173/
 ```
 
 ## Scripts
@@ -49,8 +49,7 @@ Details in [Maintaining the app and the handbook](docs/development/maintaining.m
 
 ## Deployment
 
-Pushes to `main` run the tests, build the app and publish `dist/` to GitHub
-Pages (see `.github/workflows/cicd.yml`). The app is served under
-`/chinese-chart/`.
+Vercel hosts the app and gives every pull request a preview you can try before
+merging. See [Deployment](docs/development/deployment.md).
 
 Built with [SolidJS](https://solidjs.com), Vite and Tailwind CSS.

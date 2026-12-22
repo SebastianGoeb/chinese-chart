@@ -6,7 +6,7 @@ import { VitePWA } from "vite-plugin-pwa";
 import solid from "@solidjs/vite-plugin";
 
 export default defineConfig({
-  base: "/chinese-chart/",
+  base: "/",
   server: {
     host: "0.0.0.0",
   },
@@ -18,7 +18,7 @@ export default defineConfig({
       // pwa-assets.config.ts.
       pwaAssets: { config: true },
       manifest: {
-        id: "/chinese-chart/",
+        id: "/",
         name: "HSK Chart 中文",
         short_name: "HSK Chart",
         description:
@@ -27,8 +27,8 @@ export default defineConfig({
         theme_color: "#f7fee7",
         background_color: "#f7fee7",
         display: "standalone",
-        start_url: "/chinese-chart/",
-        scope: "/chinese-chart/",
+        start_url: "/",
+        scope: "/",
       },
       workbox: {
         // The app shell and the HSK lists are saved on install, so the app

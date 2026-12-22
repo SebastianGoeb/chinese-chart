@@ -21,7 +21,7 @@ function Words() {
                 // The advanced band is one big list: give it a whole row.
                 level === advancedLevel && "col-span-full",
               ]}
-              href={`/chinese-chart/levels/${level}`}
+              href={`/levels/${level}`}
             >
               {levelName(level)}
             </a>

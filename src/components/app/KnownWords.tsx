@@ -60,7 +60,7 @@ function KnownWords() {
         how(),
       ),
     );
-    navigate("/chinese-chart/levels/1");
+    navigate("/levels/1");
   }
 
   function exportWords() {
@@ -82,7 +82,7 @@ function KnownWords() {
       setKnownWords(
         combineKnownWords(knownWords() ?? new Set(), imported, how()),
       );
-      navigate("/chinese-chart/levels/1");
+      navigate("/levels/1");
     }
   }
 

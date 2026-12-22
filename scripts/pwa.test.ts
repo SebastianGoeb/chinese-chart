@@ -16,7 +16,7 @@ interface Icon {
   purpose?: string;
 }
 
-const base = "/chinese-chart/";
+const base = "/";
 let out: string;
 let manifest: Record<string, unknown> & { icons: Icon[] };
 let html: string;

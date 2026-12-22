@@ -29,8 +29,8 @@ beforeEach(() => {
   setKnownWords(new Set(["爱好"]));
   Element.prototype.scrollIntoView = scrollIntoView;
   stubFetch({
-    "/chinese-chart/new_hsk.tsv": newHsk,
-    "/chinese-chart/old_hsk.tsv": oldHsk,
+    "/new_hsk.tsv": newHsk,
+    "/old_hsk.tsv": oldHsk,
   });
 });
 afterEach(() => vi.unstubAllGlobals());

@@ -16,22 +16,22 @@ function Topnav() {
       <h1 class="font-kaiti text-4xl font-semibold text-stone-700">中文</h1>
       <div class="flex gap-4">
         <a
-          href="/chinese-chart/words"
-          class={linkClass(isActive("/chinese-chart/words"))}
+          href="/words"
+          class={linkClass(isActive("/words"))}
           style={{ "margin-bottom": "-4px" }}
         >
           HSK
         </a>
         <a
-          href="/chinese-chart/levels/1"
-          class={linkClass(isActive("/chinese-chart/levels"))}
+          href="/levels/1"
+          class={linkClass(isActive("/levels"))}
           style={{ "margin-bottom": "-4px" }}
         >
           Levels
         </a>
         <a
-          href="/chinese-chart/compare"
-          class={linkClass(isActive("/chinese-chart/compare"))}
+          href="/compare"
+          class={linkClass(isActive("/compare"))}
           style={{ "margin-bottom": "-4px" }}
         >
           Compare

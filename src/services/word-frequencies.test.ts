@@ -10,7 +10,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe("getWordFrequencies", () => {
   it("loads the dataset's file", async () => {
-    stubFetch({ "/chinese-chart/word-frequencies/subtlex.tsv": "的\t7" });
+    stubFetch({ "/word-frequencies/subtlex.tsv": "的\t7" });
     expect(await getWordFrequencies("subtlex")).toEqual([
       { word: "的", frequency: 7 },
     ]);

@@ -6,8 +6,8 @@ const header = "Level\tNo\tChinese\tSense\tPinyin\tEnglish";
 
 it("redirects the app's root URL to the HSK page", async () => {
   stubFetch({
-    "/chinese-chart/new_hsk.tsv": header,
-    "/chinese-chart/old_hsk.tsv": header,
+    "/new_hsk.tsv": header,
+    "/old_hsk.tsv": header,
   });
   // A returning visitor: the first visit would go to the setup page.
   localStorage.setItem(
@@ -15,13 +15,13 @@ it("redirects the app's root URL to the HSK page", async () => {
     '{"format":"chinese-chart-known-words","version":1,"words":[]}',
   );
   document.body.innerHTML = '<div id="root"></div>';
-  window.history.pushState({}, "", "/chinese-chart");
+  window.history.pushState({}, "", "/");
 
   await import("./index");
 
   expect(
     await screen.findByRole("heading", { name: "HSK 3.0" }),
   ).toBeInTheDocument();
-  expect(window.location.pathname).toBe("/chinese-chart/words");
+  expect(window.location.pathname).toBe("/words");
   vi.unstubAllGlobals();
 });

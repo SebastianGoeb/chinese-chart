@@ -14,8 +14,8 @@ afterEach(() => vi.unstubAllGlobals());
 describe("getWordsTsv", () => {
   const header = "Level\tNo\tChinese\tSense\tPinyin\tEnglish";
   const files = {
-    "/chinese-chart/new_hsk.tsv": `${header}\n1\t1\t新\t\txīn\tnew`,
-    "/chinese-chart/old_hsk.tsv": `${header}\n1\t1\t旧\t\tjiù\told`,
+    "/new_hsk.tsv": `${header}\n1\t1\t新\t\txīn\tnew`,
+    "/old_hsk.tsv": `${header}\n1\t1\t旧\t\tjiù\told`,
   };
 
   it.each([

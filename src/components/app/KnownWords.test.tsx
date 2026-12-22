@@ -33,8 +33,8 @@ const backup = (words: string[]) =>
 beforeEach(() => {
   resetState();
   stubFetch({
-    "/chinese-chart/new_hsk.tsv": newHsk,
-    "/chinese-chart/old_hsk.tsv": oldHsk,
+    "/new_hsk.tsv": newHsk,
+    "/old_hsk.tsv": oldHsk,
   });
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -42,7 +42,7 @@ afterEach(() => vi.unstubAllGlobals());
 const renderPage = () =>
   renderAt("/known", [
     { path: "/known", component: KnownWords },
-    { path: "/chinese-chart/levels/1", component: () => <p>levels page</p> },
+    { path: "/levels/1", component: () => <p>levels page</p> },
   ]);
 
 const levelSelect = () =>

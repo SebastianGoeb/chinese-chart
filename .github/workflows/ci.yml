@@ -1,7 +1,10 @@
-name: PR
+name: CI
 
 on:
   pull_request:
+  push:
+    branches:
+      - main
 
 jobs:
   test:
@@ -29,12 +32,6 @@ jobs:
 
       - name: Build
         run: npm run build
-
-      - name: Dry-Run GitHub Pages
-        uses: JamesIves/github-pages-deploy-action@v4.9.0
-        with:
-          folder: dist
-          dry-run: true
 
   # Screenshots are rendered inside Playwright's official image so fonts and
   # sub-pixel rendering are identical on every run, regardless of the host OS.

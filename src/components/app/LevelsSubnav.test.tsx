@@ -63,7 +63,7 @@ describe("LevelsSubnav", () => {
     await userEvent.click(getByRole("button", { name: "Settings" }));
     expect(getByRole("link", { name: /Known words/ })).toHaveAttribute(
       "href",
-      "/chinese-chart/known",
+      "/known",
     );
   });
 });

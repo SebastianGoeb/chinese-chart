@@ -9,7 +9,7 @@ beforeEach(resetState);
 
 const routes = [
   {
-    path: "/chinese-chart",
+    path: "/",
     component: App,
     children: [
       { path: "/words", component: () => <p>page content</p> },
@@ -20,7 +20,7 @@ const routes = [
 
 describe("App", () => {
   it("shows the top bar above the current page", async () => {
-    renderAt("/chinese-chart/words", routes);
+    renderAt("/words", routes);
     expect(
       await screen.findByRole("link", { name: "HSK" }),
     ).toBeInTheDocument();
@@ -29,14 +29,14 @@ describe("App", () => {
 
   it("sends a first-time visitor to the known words page", async () => {
     setKnownWordsSignal(undefined);
-    renderAt("/chinese-chart/words", routes);
+    renderAt("/words", routes);
     expect(await screen.findByText("setup page")).toBeInTheDocument();
     expect(screen.queryByText("page content")).toBeNull();
   });
 
   it("leaves a first-time visitor on the known words page", async () => {
     setKnownWordsSignal(undefined);
-    renderAt("/chinese-chart/known", routes);
+    renderAt("/known", routes);
     expect(await screen.findByText("setup page")).toBeInTheDocument();
   });
 });

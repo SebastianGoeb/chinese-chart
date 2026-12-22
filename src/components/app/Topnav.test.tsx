@@ -13,26 +13,26 @@ const active = (name: string) =>
 
 describe("Topnav", () => {
   it("links to the three screens", async () => {
-    await renderAt("/chinese-chart/words");
+    await renderAt("/words");
     expect(screen.getByRole("link", { name: "HSK" })).toHaveAttribute(
       "href",
-      "/chinese-chart/words",
+      "/words",
     );
     expect(screen.getByRole("link", { name: "Levels" })).toHaveAttribute(
       "href",
-      "/chinese-chart/levels/1",
+      "/levels/1",
     );
     expect(screen.getByRole("link", { name: "Compare" })).toHaveAttribute(
       "href",
-      "/chinese-chart/compare",
+      "/compare",
     );
   });
 
   it.each([
-    ["/chinese-chart/words", "HSK"],
-    ["/chinese-chart/levels/1", "Levels"],
-    ["/chinese-chart/levels/4", "Levels"],
-    ["/chinese-chart/compare", "Compare"],
+    ["/words", "HSK"],
+    ["/levels/1", "Levels"],
+    ["/levels/4", "Levels"],
+    ["/compare", "Compare"],
   ])("at %s only %s is underlined", async (location, current) => {
     await renderAt(location);
     const underlined = ["HSK", "Levels", "Compare"].filter(active);

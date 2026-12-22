@@ -6,13 +6,13 @@ import Levels from "./components/app/Levels";
 import Words from "./components/app/Words";
 
 function RedirectToWords() {
-  useNavigate()("/chinese-chart/words", { replace: true });
+  useNavigate()("/words", { replace: true });
   return null;
 }
 
 export const routes = defineRoutes([
   {
-    path: "/chinese-chart",
+    path: "/",
     component: App,
     children: [
       { path: "/", component: RedirectToWords },

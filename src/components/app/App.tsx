@@ -3,7 +3,7 @@ import { ParentComponent, Show } from "solid-js";
 import { knownWords } from "../../state/known";
 import Topnav from "./Topnav";
 
-export const knownWordsPath = "/chinese-chart/known";
+export const knownWordsPath = "/known";
 
 function RedirectToSetup() {
   useNavigate()(knownWordsPath, { replace: true });

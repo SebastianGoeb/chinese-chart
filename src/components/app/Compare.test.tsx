@@ -8,15 +8,15 @@ const header = "Level\tNo\tChinese\tSense\tPinyin\tEnglish";
 
 beforeEach(() => {
   stubFetch({
-    "/chinese-chart/new_hsk.tsv": [
+    "/new_hsk.tsv": [
       header,
       "1\t1\t的\t\tde\tof",
       "1\t2\t我\t\twǒ\tI",
       "2\t1\t爱\t\tài\tlove",
     ].join("\n"),
     // frequency rank: 的 #1, 我 #2, 你 #3
-    "/chinese-chart/word-frequencies/subtlex.tsv": "的\t9\n我\t8\n你\t7",
-    "/chinese-chart/word-frequencies/活着.tsv": "爱\t5",
+    "/word-frequencies/subtlex.tsv": "的\t9\n我\t8\n你\t7",
+    "/word-frequencies/活着.tsv": "爱\t5",
   });
 });
 afterEach(() => vi.unstubAllGlobals());

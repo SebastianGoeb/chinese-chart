@@ -4,6 +4,8 @@ import {
   Revision,
   getWordsTsv,
   groupWordsByLevel,
+  levelName,
+  revisionNames,
   wordsTsvToJson,
 } from "./hsk";
 
@@ -25,6 +27,25 @@ describe("getWordsTsv", () => {
   });
 });
 
+describe("levelName", () => {
+  it.each([
+    [1, "1"],
+    [6, "6"],
+    [7, "7–9"],
+  ])("calls level %s %s", (level, name) => {
+    expect(levelName(level)).toBe(name);
+  });
+});
+
+describe("revisionNames", () => {
+  it("calls the old list HSK 2.0 and the new one HSK 3.0", () => {
+    expect(revisionNames).toEqual({
+      [Revision.OLD]: "HSK 2.0",
+      [Revision.NEW]: "HSK 3.0",
+    });
+  });
+});
+
 describe("wordsTsvToJson", () => {
   it("should skip the header and parse rows", () => {
     const tsv = `Level\tNo\tChinese\tPinyin\tEnglish
@@ -40,6 +61,16 @@ describe("wordsTsvToJson", () => {
     const [word] = wordsTsvToJson(tsv);
     expect(word.level).toBe(3);
     expect(word.no).toBe(42);
+  });
+
+  it("should ignore blank lines, such as the one a file ends with", () => {
+    const tsv = `Level\tNo\tChinese\tPinyin\tEnglish
+1\t1\t爱\tài\tlove
+
+`;
+    expect(wordsTsvToJson(tsv)).toEqual([
+      { level: 1, no: 1, chinese: "爱", pinyin: "ài", english: "love" },
+    ]);
   });
 
   it("should return an empty list for header-only input", () => {

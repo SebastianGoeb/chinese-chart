@@ -13,8 +13,8 @@ will spend most of your time.
 
 Each level is a box with a title and a grid of words.
 
-**The title.** `Level 1 - 268 / 500 -54%` means you know 268 of the level's 500
-words, which is 54%. The title stays at the top while you scroll through the
+**The title.** `Level 1 - 300 / 300 -100%` means you know all 300 of the level's
+300 words, which is 100%. Levels 7 to 9 are one list, titled `Level 7–9`. The title stays at the top while you scroll through the
 level.
 
 **The words.** A dark, outlined tile is a word you know. A light tile is one
@@ -35,7 +35,8 @@ opens this tab at that level.
 ## Look up a word
 
 Tap a word to see its pinyin and its English meaning, and to say whether you
-know it.
+know it. A few words have no English meaning yet; their panel shows only the
+pinyin.
 
 ![The pinyin and meaning of 衣服 (clothes), computer](../e2e/__screenshots__/desktop/word-popup.png)
 
@@ -92,30 +93,31 @@ level, not just the matches. The filter stays on when you close the box.
 > **Known limitation:** when you reopen the box it is empty even though the
 > filter is still on. To clear the filter, type any character and delete it.
 
-## Settings: old or new HSK
+## Settings: HSK 2.0 or HSK 3.0
 
 Tap Settings to open the settings panel. **HSK** chooses which word list you
 see:
 
-- **New** (the default): the revised list, 5,456 words in six levels.
-- **Old**: the original list, 5,000 words in six levels.
+- **HSK 3.0** (the default): the current list, from the 2025 syllabus that the
+  exam follows. It has 11,000 words: levels 1–6 and one list for levels 7–9.
+- **HSK 2.0**: the previous list, 5,000 words in six levels.
 
-![The settings panel with the New list selected, computer](../e2e/__screenshots__/desktop/settings-open.png)
+![The settings panel with HSK 3.0 selected, computer](../e2e/__screenshots__/desktop/settings-open.png)
 
-| Tablet                                                                                                    | Phone                                                                                                    |
-| --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| ![The settings panel with the New list selected, tablet](../e2e/__screenshots__/tablet/settings-open.png) | ![The settings panel with the New list selected, phone](../e2e/__screenshots__/mobile/settings-open.png) |
+| Tablet                                                                                               | Phone                                                                                               |
+| ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| ![The settings panel with HSK 3.0 selected, tablet](../e2e/__screenshots__/tablet/settings-open.png) | ![The settings panel with HSK 3.0 selected, phone](../e2e/__screenshots__/mobile/settings-open.png) |
 
-The words change right away. The levels are different sizes too: Level 1 has 500
-words in the new list and 150 in the old one.
+The words change right away. The levels are different sizes too: Level 1 has 300
+words in HSK 3.0 and 150 in HSK 2.0.
 
-![The old list selected, computer](../e2e/__screenshots__/desktop/settings-old-hsk.png)
+![HSK 2.0 selected, computer](../e2e/__screenshots__/desktop/settings-old-hsk.png)
 
-| Tablet                                                                               | Phone                                                                               |
-| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| ![The old list selected, tablet](../e2e/__screenshots__/tablet/settings-old-hsk.png) | ![The old list selected, phone](../e2e/__screenshots__/mobile/settings-old-hsk.png) |
+| Tablet                                                                          | Phone                                                                          |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| ![HSK 2.0 selected, tablet](../e2e/__screenshots__/tablet/settings-old-hsk.png) | ![HSK 2.0 selected, phone](../e2e/__screenshots__/mobile/settings-old-hsk.png) |
 
-The choice is not remembered: when you reload the page it is back on **New**.
+The choice is not remembered: when you reload the page it is back on **HSK 3.0**.
 Your known words are the same for both lists, because a word is the same word in
 either.
 

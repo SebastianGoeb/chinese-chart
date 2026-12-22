@@ -52,4 +52,17 @@ describe("Level", () => {
       .filter((chinese) => queryByText(chinese, { exact: true }));
     expect(shown.sort()).toEqual([...expected].sort());
   });
+
+  it("calls levels 7 to 9, which are one list, Level 7–9", () => {
+    const advanced: HskLevel = {
+      level: 7,
+      words: [
+        { level: 7, no: 1, chinese: "哎呀", pinyin: "āiyā", english: "oh" },
+      ],
+    };
+    const { getByRole } = render(() => <Level level={advanced} />);
+    expect(getByRole("heading", { level: 2 })).toHaveTextContent(
+      "Level 7–9 - 0 / 1 -0%",
+    );
+  });
 });

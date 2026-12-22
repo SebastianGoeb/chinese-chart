@@ -1,17 +1,17 @@
 import magnifyingGlass from "heroicons/24/outline/magnifying-glass.svg";
 import { Show, createSignal } from "solid-js";
-import { Revision } from "../../services/hsk";
+import { Revision, revisionNames } from "../../services/hsk";
 import { revision, setRevision } from "../../state/config";
 import { setQuery } from "../../state/search";
 import Multibutton, { MultibuttonOption } from "../library/Multibutton";
 
 const revisionOptions: MultibuttonOption<Revision>[] = [
   {
-    displayName: "Old",
+    displayName: revisionNames[Revision.OLD],
     value: Revision.OLD,
   },
   {
-    displayName: "New",
+    displayName: revisionNames[Revision.NEW],
     value: Revision.NEW,
   },
 ];

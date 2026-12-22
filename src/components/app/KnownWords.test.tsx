@@ -17,7 +17,8 @@ const header = "Level\tNo\tChinese\tPinyin\tEnglish";
 const newHsk = `${header}
 1\t1\t爱\tài\tlove
 2\t1\t衣服\tyīfu\tclothes
-3\t1\t安排\tānpái\tarrange`;
+3\t1\t安排\tānpái\tarrange
+7\t1\t哎呀\tāiyā\toh`;
 const oldHsk = `${header}
 1\t1\t旧\tjiù\told
 2\t1\t二\ter\ttwo`;
@@ -63,6 +64,15 @@ describe("Known words page, first visit", () => {
 
     expect(await screen.findByText("levels page")).toBeInTheDocument();
     expect(knownWords()).toEqual(new Set(["爱", "衣服"]));
+  });
+
+  it("offers levels 7 to 9 as one choice, which marks every word", async () => {
+    renderPage();
+    await chooseLevel("HSK 7–9");
+    await userEvent.click(screen.getByRole("button", { name: "Apply" }));
+
+    await screen.findByText("levels page");
+    expect(knownWords()).toEqual(new Set(["爱", "衣服", "安排", "哎呀"]));
   });
 
   it("starting with no level known is a valid answer", async () => {

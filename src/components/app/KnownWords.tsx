@@ -1,6 +1,6 @@
 import { useNavigate } from "@solidjs/router";
 import { For, Show, createSignal } from "solid-js";
-import { getWordsTsv } from "../../services/hsk";
+import { advancedLevel, getWordsTsv, levelName } from "../../services/hsk";
 import {
   Combine,
   combineKnownWords,
@@ -17,7 +17,7 @@ const combineOptions: MultibuttonOption<Combine>[] = [
   { displayName: "Replace", value: Combine.REPLACE },
 ];
 
-const levels = [0, 1, 2, 3, 4, 5, 6];
+const levels = [0, 1, 2, 3, 4, 5, 6, advancedLevel];
 
 function KnownWords() {
   const navigate = useNavigate();
@@ -94,7 +94,9 @@ function KnownWords() {
           >
             <For each={levels}>
               {(l) => (
-                <option value={l}>{l === 0 ? "none yet" : `HSK ${l}`}</option>
+                <option value={l}>
+                  {l === 0 ? "none yet" : `HSK ${levelName(l)}`}
+                </option>
               )}
             </For>
           </select>

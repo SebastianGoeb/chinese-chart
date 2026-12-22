@@ -17,16 +17,22 @@ const storageKey = "chinese-chart:known-words";
 const hskWords = readFileSync("public/new_hsk.tsv", "utf8")
   .split("\n")
   .slice(1)
+  .filter((line) => line !== "")
   .map((line) => line.split("\t"))
-  .map(([level, , chinese]) => ({ level: Number(level), chinese }));
+  .map(([level, , chinese, sense, pinyin]) => ({
+    level: Number(level),
+    chinese,
+    sense,
+    pinyin,
+    key: sense === "" ? chinese : `${chinese}-${sense}`,
+  }));
 
 /** How many rows of `level` are words someone who knows up to `known` has met. */
 const knownRows = (level: number, known: number) => {
   const words = new Set(
-    hskWords.filter((w) => w.level <= known).map((w) => w.chinese),
+    hskWords.filter((w) => w.level <= known).map((w) => w.key),
   );
-  return hskWords.filter((w) => w.level === level && words.has(w.chinese))
-    .length;
+  return hskWords.filter((w) => w.level === level && words.has(w.key)).length;
 };
 
 /** The saved words of someone who knows HSK levels 1 up to `level`. */
@@ -34,7 +40,7 @@ const knownUpTo = (level: number) =>
   JSON.stringify({
     format: "chinese-chart-known-words",
     version: 1,
-    words: hskWords.filter((w) => w.level <= level).map((w) => w.chinese),
+    words: hskWords.filter((w) => w.level <= level).map((w) => w.key),
   });
 
 // Everyone but a first-time visitor has said what they know, so most tests
@@ -69,7 +75,7 @@ test.beforeEach(async ({ page }) => {
 const shot = (page: Page, name: string) =>
   expect(page).toHaveScreenshot(`${name}.png`);
 
-const levelHeading = (page: Page, level: number) =>
+const levelHeading = (page: Page, level: number | string) =>
   page.getByRole("heading", { level: 2, name: new RegExp(`^Level ${level} `) });
 
 // ---------------------------------------------------------------------------
@@ -101,13 +107,11 @@ test.describe("navigation", () => {
 // ---------------------------------------------------------------------------
 
 test.describe("HSK page", () => {
-  test("lists the six levels", async ({ page }) => {
+  test("lists the levels, with levels 7 to 9 as one tile", async ({ page }) => {
     await page.goto(`${BASE}/words`);
-    await expect(page.getByRole("heading", { name: "New HSK" })).toBeVisible();
-    for (let level = 1; level <= 6; level++) {
-      await expect(
-        page.getByRole("link", { name: String(level), exact: true }),
-      ).toBeVisible();
+    await expect(page.getByRole("heading", { name: "HSK 3.0" })).toBeVisible();
+    for (const name of ["1", "2", "3", "4", "5", "6", "7–9"]) {
+      await expect(page.getByRole("link", { name, exact: true })).toBeVisible();
     }
     await shot(page, "words");
   });
@@ -121,6 +125,16 @@ test.describe("HSK page", () => {
     await expect(levelHeading(page, 4)).toBeInViewport();
     await shot(page, "level-4");
   });
+
+  test("the 7–9 tile opens the advanced levels, which are one list", async ({
+    page,
+  }) => {
+    await page.goto(`${BASE}/words`);
+    await page.getByRole("link", { name: "7–9", exact: true }).click();
+    await expect(page).toHaveURL(`${BASE}/levels/7`);
+    await expect(levelHeading(page, "7–9")).toBeInViewport();
+    await expect(levelHeading(page, "7–9")).toContainText("/ 5600");
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -132,7 +146,7 @@ test.describe("Levels page", () => {
     page,
   }) => {
     await page.goto(`${BASE}/levels/1`);
-    await expect(levelHeading(page, 1)).toContainText("/ 500");
+    await expect(levelHeading(page, 1)).toContainText("/ 300");
     await expect(page.getByText("爱好", { exact: true })).toBeAttached();
     await shot(page, "level-1");
   });
@@ -180,6 +194,37 @@ test.describe("Levels page", () => {
     await expect(levelHeading(page, 2)).toContainText(` ${before} / `);
   });
 
+  test("words that share a headword are known one by one", async ({ page }) => {
+    // 点 is a measure word in Level 1 and a verb in Level 2: two words.
+    const second = hskWords.find(
+      (w) =>
+        w.level === 2 &&
+        w.sense !== "" &&
+        w.sense !== w.pinyin &&
+        hskWords.some(
+          (x) => x.level === 1 && x.chinese === w.chinese && x.sense !== "",
+        ),
+    )!;
+    await page.goto(`${BASE}/levels/2`);
+    const before = knownRows(2, 1);
+    await expect(levelHeading(page, 2)).toContainText(` ${before} / `);
+
+    // Level 1 is all known, and that includes its 点, but this one is not.
+    const tile = levelHeading(page, 2)
+      .locator("xpath=..")
+      .getByText(second.chinese, { exact: true });
+    await tile.click();
+    await expect(page.getByText(`· ${second.sense}`)).toBeVisible();
+    await expect(
+      page.getByRole("checkbox", { name: "I know this word" }),
+    ).not.toBeChecked();
+    await shot(page, "word-sense");
+
+    await page.getByRole("checkbox", { name: "I know this word" }).check();
+    await expect(levelHeading(page, 2)).toContainText(` ${before + 1} / `);
+    await expect(levelHeading(page, 1)).toContainText("300 / 300");
+  });
+
   test("the filter narrows the words by Chinese, pinyin or English", async ({
     page,
   }) => {
@@ -215,18 +260,18 @@ test.describe("Levels page", () => {
     page,
   }) => {
     await page.goto(`${BASE}/levels/1`);
-    await expect(levelHeading(page, 1)).toContainText("/ 500");
+    await expect(levelHeading(page, 1)).toContainText("/ 300");
 
     await page.getByRole("button", { name: "Settings" }).click();
     await expect(page.getByRole("heading", { name: "Settings" })).toBeVisible();
     await shot(page, "settings-open");
 
-    await page.getByRole("button", { name: "Old", exact: true }).click();
+    await page.getByRole("button", { name: "HSK 2.0", exact: true }).click();
     await expect(levelHeading(page, 1)).toContainText("/ 150");
     await shot(page, "settings-old-hsk");
 
-    await page.getByRole("button", { name: "New", exact: true }).click();
-    await expect(levelHeading(page, 1)).toContainText("/ 500");
+    await page.getByRole("button", { name: "HSK 3.0", exact: true }).click();
+    await expect(levelHeading(page, 1)).toContainText("/ 300");
   });
 });
 
@@ -255,8 +300,8 @@ test.describe("Known words page", () => {
 
       await apply(page);
       await expect(page).toHaveURL(`${BASE}/levels/1`);
-      await expect(levelHeading(page, 1)).toContainText("500 / 500");
-      await expect(levelHeading(page, 2)).toContainText("/ 772");
+      await expect(levelHeading(page, 1)).toContainText("300 / 300");
+      await expect(levelHeading(page, 2)).toContainText("/ 200");
       await expect(levelHeading(page, 2)).toContainText("100%");
       // Words that are in several levels count in each of them.
       await expect(levelHeading(page, 3)).toContainText(
@@ -267,7 +312,7 @@ test.describe("Known words page", () => {
     test("you can start with nothing known", async ({ page }) => {
       await page.goto(`${BASE}/levels/1`);
       await apply(page);
-      await expect(levelHeading(page, 1)).toContainText(" 0 / 500");
+      await expect(levelHeading(page, 1)).toContainText(" 0 / 300");
     });
   });
 
@@ -282,7 +327,7 @@ test.describe("Known words page", () => {
     await level(page, "HSK 2");
     await page.getByRole("button", { name: "Merge" }).click();
     await apply(page);
-    await expect(levelHeading(page, 1)).toContainText("500 / 500");
+    await expect(levelHeading(page, 1)).toContainText("300 / 300");
     await expect(levelHeading(page, 2)).toContainText("100%");
   });
 
@@ -291,7 +336,7 @@ test.describe("Known words page", () => {
     await level(page, "none yet");
     await page.getByRole("button", { name: "Replace" }).click();
     await apply(page);
-    await expect(levelHeading(page, 1)).toContainText(" 0 / 500");
+    await expect(levelHeading(page, 1)).toContainText(" 0 / 300");
   });
 
   test("a backup file restores your words", async ({ page }, testInfo) => {
@@ -307,11 +352,11 @@ test.describe("Known words page", () => {
     await level(page, "none yet");
     await page.getByRole("button", { name: "Replace" }).click();
     await apply(page);
-    await expect(levelHeading(page, 1)).toContainText(" 0 / 500");
+    await expect(levelHeading(page, 1)).toContainText(" 0 / 300");
 
     await page.goto(`${BASE}/known`);
     await page.getByLabel("Backup file").setInputFiles(saved);
-    await expect(levelHeading(page, 1)).toContainText("500 / 500");
+    await expect(levelHeading(page, 1)).toContainText("300 / 300");
   });
 
   test("a file that is not a backup is refused", async ({ page }) => {
@@ -341,10 +386,13 @@ test.describe("Compare page", () => {
     await page.goto(`${BASE}/compare`);
     await expect(select(page, left)).toHaveValue("new_hsk");
     await expect(select(page, right)).toHaveValue("new_hsk");
-    // Level 1 has 500 rows but 497 distinct words; all 497 sit in Level 1 on
-    // both sides, so that is the first cell on the diagonal.
+    // Some Level 1 words are listed twice; every distinct one sits in Level 1
+    // on both sides, so their number is the first cell on the diagonal.
+    const level1 = new Set(
+      hskWords.filter((w) => w.level === 1).map((w) => w.chinese),
+    );
     await expect(
-      page.getByRole("cell", { name: "497", exact: true }),
+      page.getByRole("cell", { name: String(level1.size), exact: true }),
     ).toBeVisible();
     await shot(page, "compare");
   });

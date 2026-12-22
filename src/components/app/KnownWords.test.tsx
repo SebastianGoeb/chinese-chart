@@ -13,14 +13,15 @@ import { resetState } from "../../test/reset-state";
 import { renderAt } from "../../test/router";
 import KnownWords from "./KnownWords";
 
-const header = "Level\tNo\tChinese\tPinyin\tEnglish";
+const header = "Level\tNo\tChinese\tSense\tPinyin\tEnglish";
 const newHsk = `${header}
-1\t1\t爱\tài\tlove
-2\t1\t衣服\tyīfu\tclothes
-3\t1\t安排\tānpái\tarrange`;
+1\t1\t爱\t\tài\tlove
+2\t1\t衣服\t\tyīfu\tclothes
+3\t1\t安排\t\tānpái\tarrange
+7\t1\t哎呀\t\tāiyā\toh`;
 const oldHsk = `${header}
-1\t1\t旧\tjiù\told
-2\t1\t二\ter\ttwo`;
+1\t1\t旧\t\tjiù\told
+2\t1\t二\t\ter\ttwo`;
 
 const backup = (words: string[]) =>
   JSON.stringify({
@@ -63,6 +64,15 @@ describe("Known words page, first visit", () => {
 
     expect(await screen.findByText("levels page")).toBeInTheDocument();
     expect(knownWords()).toEqual(new Set(["爱", "衣服"]));
+  });
+
+  it("offers levels 7 to 9 as one choice, which marks every word", async () => {
+    renderPage();
+    await chooseLevel("HSK 7–9");
+    await userEvent.click(screen.getByRole("button", { name: "Apply" }));
+
+    await screen.findByText("levels page");
+    expect(knownWords()).toEqual(new Set(["爱", "衣服", "安排", "哎呀"]));
   });
 
   it("starting with no level known is a valid answer", async () => {

@@ -4,15 +4,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { stubFetch } from "../../test/fetch";
 import Compare from "./Compare";
 
-const header = "Level\tNo\tChinese\tPinyin\tEnglish";
+const header = "Level\tNo\tChinese\tSense\tPinyin\tEnglish";
 
 beforeEach(() => {
   stubFetch({
     "/chinese-chart/new_hsk.tsv": [
       header,
-      "1\t1\t的\tde\tof",
-      "1\t2\t我\twǒ\tI",
-      "2\t1\t爱\tài\tlove",
+      "1\t1\t的\t\tde\tof",
+      "1\t2\t我\t\twǒ\tI",
+      "2\t1\t爱\t\tài\tlove",
     ].join("\n"),
     // frequency rank: 的 #1, 我 #2, 你 #3
     "/chinese-chart/word-frequencies/subtlex.tsv": "的\t9\n我\t8\n你\t7",

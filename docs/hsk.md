@@ -1,6 +1,8 @@
 # HSK
 
-The first tab: six large tiles, one for each HSK level, from 1 to 6.
+The first tab: large tiles, one for each level of the HSK 3.0 word list, from 1
+to 6, and a wide one for levels **7–9**, which the HSK treats as a single
+advanced list.
 
 ![The HSK tab, computer](../e2e/__screenshots__/desktop/words.png)
 

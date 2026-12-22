@@ -5,6 +5,8 @@ import {
   HskLevel,
   Revision,
   getWordsTsv,
+  levelName,
+  revisionNames,
   groupWordsByLevel,
 } from "../../services/hsk";
 import {
@@ -21,7 +23,7 @@ interface WordGroup {
 
 function hskLevelToWordGroup(hskLevel: HskLevel): WordGroup {
   return {
-    name: String(hskLevel.level),
+    name: levelName(hskLevel.level),
     words: hskLevel.words.map((w) => w.chinese),
   };
 }
@@ -42,7 +44,7 @@ interface DatasetDescriptor {
 }
 
 const datasetDescriptors: DatasetDescriptor[] = [
-  { name: "new_hsk", displayName: "New HSK", type: "hsk" },
+  { name: "new_hsk", displayName: revisionNames[Revision.NEW], type: "hsk" },
   { name: "活着", displayName: "活着", type: "frequency" },
   { name: "subtlex", displayName: "Subtlex", type: "frequency" },
 ];

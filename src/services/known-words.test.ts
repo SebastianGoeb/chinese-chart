@@ -8,10 +8,12 @@ import {
   wordsUpToLevel,
 } from "./known-words";
 
-const word = (level: number, chinese: string): HskWord => ({
+const word = (level: number, chinese: string, sense = ""): HskWord => ({
   level,
   no: 1,
   chinese,
+  sense,
+  key: sense === "" ? chinese : `${chinese}-${sense}`,
   pinyin: "",
   english: "",
 });
@@ -31,6 +33,22 @@ describe("wordsUpToLevel", () => {
     [6, ["爱", "衣服", "安排", "爱好"]],
   ])("level %s knows %j", (level, expected) => {
     expect(wordsUpToLevel(words, level)).toEqual(new Set(expected));
+  });
+});
+
+describe("wordsUpToLevel with senses", () => {
+  it("knows each sense of a headword by its own key", () => {
+    const senses = [
+      word(1, "点", "measure word"),
+      word(2, "点", "verb"),
+      word(1, "爱"),
+    ];
+    expect(wordsUpToLevel(senses, 1)).toEqual(
+      new Set(["点-measure word", "爱"]),
+    );
+    expect(wordsUpToLevel(senses, 2)).toEqual(
+      new Set(["点-measure word", "点-verb", "爱"]),
+    );
   });
 });
 

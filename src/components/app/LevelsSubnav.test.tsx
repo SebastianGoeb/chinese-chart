@@ -52,9 +52,9 @@ describe("LevelsSubnav", () => {
   it("the settings switch between the old and the new HSK list", async () => {
     const { getByRole } = render(() => <LevelsSubnav />);
     await userEvent.click(getByRole("button", { name: "Settings" }));
-    await userEvent.click(getByRole("button", { name: "Old" }));
+    await userEvent.click(getByRole("button", { name: "HSK 2.0" }));
     expect(revision()).toBe(Revision.OLD);
-    await userEvent.click(getByRole("button", { name: "New" }));
+    await userEvent.click(getByRole("button", { name: "HSK 3.0" }));
     expect(revision()).toBe(Revision.NEW);
   });
 

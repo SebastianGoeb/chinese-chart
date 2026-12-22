@@ -38,7 +38,7 @@ export function parseKnownWords(text: string): KnownWords | undefined {
 /** Every word of HSK levels 1 to `level`. Level 0 is no words at all. */
 export function wordsUpToLevel(words: HskWord[], level: number): KnownWords {
   return new Set(
-    words.filter((word) => word.level <= level).map((word) => word.chinese),
+    words.filter((word) => word.level <= level).map((word) => word.key),
   );
 }
 

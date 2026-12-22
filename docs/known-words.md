@@ -14,7 +14,8 @@ The first time you open the app it asks what you already know:
 | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
 | ![The first visit, asking for your level, tablet](../e2e/__screenshots__/tablet/known-words-first-visit.png) | ![The first visit, asking for your level, phone](../e2e/__screenshots__/mobile/known-words-first-visit.png) |
 
-Pick the highest level you know completely ("none yet" is fine) and tap
+Pick the highest level you know completely ("none yet" is fine; **HSK 7–9** means
+all of them) and tap
 **Apply**. Every word up to that level counts as known, and the
 [Levels tab](levels.md) opens.
 

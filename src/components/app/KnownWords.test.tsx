@@ -2,7 +2,7 @@ import { fireEvent, screen } from "@solidjs/testing-library";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Revision } from "../../services/hsk";
-import { setRevision } from "../../state/config";
+import { revision, setRevision } from "../../state/config";
 import {
   knownWords,
   setKnownWords,
@@ -45,8 +45,13 @@ const renderPage = () =>
     { path: "/chinese-chart/levels/1", component: () => <p>levels page</p> },
   ]);
 
+const levelSelect = () =>
+  screen.getByRole("combobox", { name: /every word up to/ });
+const listSelect = () => screen.getByRole("combobox", { name: /Start from/ });
 const chooseLevel = (name: string) =>
-  userEvent.selectOptions(screen.getByRole("combobox"), name);
+  userEvent.selectOptions(levelSelect(), name);
+const chooseList = (name: string) =>
+  userEvent.selectOptions(listSelect(), name);
 
 describe("Known words page, first visit", () => {
   beforeEach(() => setKnownWordsSignal(undefined));
@@ -59,7 +64,7 @@ describe("Known words page, first visit", () => {
 
   it("marks every word up to the chosen level as known and opens the levels", async () => {
     renderPage();
-    await chooseLevel("HSK 2");
+    await chooseLevel("Level 2");
     await userEvent.click(screen.getByRole("button", { name: "Apply" }));
 
     expect(await screen.findByText("levels page")).toBeInTheDocument();
@@ -68,7 +73,7 @@ describe("Known words page, first visit", () => {
 
   it("offers levels 7 to 9 as one choice, which marks every word", async () => {
     renderPage();
-    await chooseLevel("HSK 7–9");
+    await chooseLevel("Level 7–9");
     await userEvent.click(screen.getByRole("button", { name: "Apply" }));
 
     await screen.findByText("levels page");
@@ -83,15 +88,50 @@ describe("Known words page, first visit", () => {
     expect(knownWords()).toEqual(new Set());
   });
 
-  it("uses the HSK list chosen in the settings", async () => {
+  it("starts on the HSK list chosen in the settings", async () => {
     setRevision(Revision.OLD);
     renderPage();
-    await chooseLevel("HSK 1");
+    expect(listSelect()).toHaveDisplayValue("HSK 2.0");
+    await chooseLevel("Level 1");
     await userEvent.click(screen.getByRole("button", { name: "Apply" }));
 
     await screen.findByText("levels page");
     expect(knownWords()).toEqual(new Set(["旧"]));
     setRevision(Revision.NEW);
+  });
+
+  it("lets you choose the list the level is in, without changing the settings", async () => {
+    renderPage();
+    expect(listSelect()).toHaveDisplayValue("HSK 3.0");
+    await chooseList("HSK 2.0");
+    await chooseLevel("Level 2");
+    await userEvent.click(screen.getByRole("button", { name: "Apply" }));
+
+    await screen.findByText("levels page");
+    expect(knownWords()).toEqual(new Set(["旧", "二"]));
+    expect(revision()).toBe(Revision.NEW);
+  });
+
+  it("offers levels 7 to 9 only in HSK 3.0", async () => {
+    renderPage();
+    const option = () => screen.queryByRole("option", { name: "Level 7–9" });
+    expect(option()).toBeInTheDocument();
+
+    await chooseLevel("Level 7–9");
+    await chooseList("HSK 2.0");
+    expect(option()).toBeNull();
+    // The level is still a level of the list: 7–9 becomes the last one, 6.
+    expect(levelSelect()).toHaveValue("6");
+
+    await chooseList("HSK 3.0");
+    expect(option()).toBeInTheDocument();
+  });
+
+  it("keeps a level that both lists have when the list changes", async () => {
+    renderPage();
+    await chooseLevel("Level 2");
+    await chooseList("HSK 2.0");
+    expect(levelSelect()).toHaveValue("2");
   });
 });
 
@@ -105,7 +145,7 @@ describe("Known words page, with words already known", () => {
 
   it("merges the level into the words you know", async () => {
     renderPage();
-    await chooseLevel("HSK 1");
+    await chooseLevel("Level 1");
     await userEvent.click(screen.getByRole("button", { name: "Merge" }));
     await userEvent.click(screen.getByRole("button", { name: "Apply" }));
 
@@ -115,7 +155,7 @@ describe("Known words page, with words already known", () => {
 
   it("replaces the words you know with the level", async () => {
     renderPage();
-    await chooseLevel("HSK 1");
+    await chooseLevel("Level 1");
     await userEvent.click(screen.getByRole("button", { name: "Replace" }));
     await userEvent.click(screen.getByRole("button", { name: "Apply" }));
 
@@ -125,7 +165,7 @@ describe("Known words page, with words already known", () => {
 
   it("merges by default", async () => {
     renderPage();
-    await chooseLevel("HSK 1");
+    await chooseLevel("Level 1");
     await userEvent.click(screen.getByRole("button", { name: "Apply" }));
 
     await screen.findByText("levels page");

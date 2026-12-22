@@ -14,10 +14,16 @@ The first time you open the app it asks what you already know:
 | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
 | ![The first visit, asking for your level, tablet](../e2e/__screenshots__/tablet/known-words-first-visit.png) | ![The first visit, asking for your level, phone](../e2e/__screenshots__/mobile/known-words-first-visit.png) |
 
-Pick the highest level you know completely ("none yet" is fine; **HSK 7–9** means
-all of them) and tap
-**Apply**. Every word up to that level counts as known, and the
-[Levels tab](levels.md) opens.
+Choose the list you studied from under **Start from**, then the highest level
+you know completely ("none yet" is fine) and tap **Apply**. Every word up to
+that level counts as known, and the [Levels tab](levels.md) opens.
+
+The list matters, because the levels are not the same words: HSK 2.0 level 4 is
+not HSK 3.0 level 4. **HSK 3.0** is the current list, and the only one with
+**Level 7–9**. **HSK 2.0** is the previous list, which many textbooks still
+follow. The page starts on the list the Levels tab is showing, and choosing a
+list here does not change that one. Words that are the same in both lists carry
+over; see [Settings](levels.md#settings-hsk-20-or-hsk-30).
 
 ## Change your level later
 
@@ -30,15 +36,14 @@ Open the page again from **Settings** (the gear on the Levels tab), then
 | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
 | ![The Known words page for someone who already knows words, tablet](../e2e/__screenshots__/tablet/known-words.png) | ![The Known words page for someone who already knows words, phone](../e2e/__screenshots__/mobile/known-words.png) |
 
-Choose a level and what to do with the words you know now:
+Choose a list and a level, and what to do with the words you know now:
 
 - **Merge** (the default) adds the level's words to the ones you know. Nothing
   you know is lost.
 - **Replace** forgets what you know now and starts again from the level. Use it
   to correct yourself, or to start over with "none yet".
 
-The choice only appears once you know at least one word. The level means the
-words of the HSK list chosen in [Settings](levels.md#settings-old-or-new-hsk).
+The choice only appears once you know at least one word.
 
 To mark single words, tap them on the Levels tab: see
 [Look up a word](levels.md#look-up-a-word).

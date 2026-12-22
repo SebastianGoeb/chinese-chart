@@ -1,5 +1,6 @@
 import { Revision } from "../services/hsk";
 import { setRevision, setZoom } from "../state/config";
+import { setKnownWordsSignal } from "../state/known";
 import { setOpenWord } from "../state/levels";
 import { setQuery } from "../state/search";
 
@@ -9,4 +10,6 @@ export function resetState() {
   setZoom(100);
   setOpenWord(undefined);
   setQuery("");
+  setKnownWordsSignal(new Set<string>());
+  localStorage.clear();
 }

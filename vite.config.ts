@@ -34,11 +34,7 @@ export default defineConfig({
         // The app shell and the HSK lists are saved on install, so the app
         // works offline right away. The big or on-demand files (Subtlex, the
         // font subsets) are saved the first time they are used instead.
-        globPatterns: [
-          "**/*.{js,css,html,svg,png,ico}",
-          "new_hsk*.tsv",
-          "old_hsk.tsv",
-        ],
+        globPatterns: ["**/*.{js,css,html,svg,png,ico}", "*_hsk.tsv"],
         runtimeCaching: [
           {
             urlPattern: ({ url }) =>

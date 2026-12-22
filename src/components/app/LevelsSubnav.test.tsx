@@ -57,4 +57,13 @@ describe("LevelsSubnav", () => {
     await userEvent.click(getByRole("button", { name: "New" }));
     expect(revision()).toBe(Revision.NEW);
   });
+
+  it("the settings link to the known words page", async () => {
+    const { getByRole } = render(() => <LevelsSubnav />);
+    await userEvent.click(getByRole("button", { name: "Settings" }));
+    expect(getByRole("link", { name: /Known words/ })).toHaveAttribute(
+      "href",
+      "/chinese-chart/known",
+    );
+  });
 });

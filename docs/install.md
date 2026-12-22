@@ -18,7 +18,9 @@ The app opens in its own window, without the browser's address bar.
 ## Offline
 
 Once installed, the app opens without a connection. The word lists of both HSK
-versions and your Anki progress are saved on your device right away.
+versions are saved on your device right away. Your known words are stored on
+your device too, whether the app is installed or not (see
+[Known words](known-words.md#backup)).
 
 Two things are saved the first time you use them, so open them once while
 you're online:

@@ -8,8 +8,12 @@ it("redirects the app's root URL to the HSK page", async () => {
   stubFetch({
     "/chinese-chart/new_hsk.tsv": header,
     "/chinese-chart/old_hsk.tsv": header,
-    "/chinese-chart/new_hsk_anki_notes.tsv": "",
   });
+  // A returning visitor: the first visit would go to the setup page.
+  localStorage.setItem(
+    "chinese-chart:known-words",
+    '{"format":"chinese-chart-known-words","version":1,"words":[]}',
+  );
   document.body.innerHTML = '<div id="root"></div>';
   window.history.pushState({}, "", "/chinese-chart");
 

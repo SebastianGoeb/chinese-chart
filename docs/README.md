@@ -11,7 +11,7 @@ app, which makes it work offline.
 
 ## Getting started
 
-Open the app at <https://sebastiangoeb.github.io/chinese-chart/>. The first
+Open the app at <https://chinese-chart.goeb.info/>. The first
 time, it asks which HSK level you already know, see
 [Known words](known-words.md). After that you land on **HSK**: large tiles, one for each level. Tap a tile to see that level's
 words.

@@ -86,14 +86,12 @@ describe("works offline", () => {
   const precached = (file: string) =>
     new RegExp(`"?url"?:\\s*"${file}"`).test(serviceWorker);
 
-  it.each([
-    "index.html",
-    "new_hsk.tsv",
-    "old_hsk.tsv",
-    "new_hsk_anki_notes.tsv",
-  ])("saves %s when the app is installed", (file) => {
-    expect(precached(file)).toBe(true);
-  });
+  it.each(["index.html", "new_hsk.tsv", "old_hsk.tsv"])(
+    "saves %s when the app is installed",
+    (file) => {
+      expect(precached(file)).toBe(true);
+    },
+  );
 
   it("saves the big Subtlex list and the fonts on first use, not on install", () => {
     expect(serviceWorker).not.toMatch(

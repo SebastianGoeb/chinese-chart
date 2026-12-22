@@ -1,13 +1,13 @@
 import { Show, createMemo } from "solid-js";
 import { HskWord } from "../../services/hsk";
+import { knownWords, setWordKnown } from "../../state/known";
 import { openWord, setOpenWord } from "../../state/levels";
 
-function Word(props: { word: HskWord; intervals: Map<string, number> }) {
+function Word(props: { word: HskWord }) {
   const chars = createMemo(() => props.word.chinese.length);
-  const seen = createMemo(() => {
-    const ivl = props.intervals.get(props.word.chinese);
-    return ivl !== undefined && ivl > 0;
-  });
+  const known = createMemo(
+    () => knownWords()?.has(props.word.chinese) ?? false,
+  );
 
   function isOpen() {
     const { level, no } = props.word;
@@ -43,10 +43,10 @@ function Word(props: { word: HskWord; intervals: Map<string, number> }) {
         }}
         class={[
           "flex h-16 w-full shrink-0 cursor-pointer items-center justify-center truncate rounded-sm border p-2 font-kaiti 2xl:py-4",
-          seen()
+          known()
             ? "border-slate-500 bg-slate-200"
             : "border-slate-200 bg-slate-100",
-          !isOpen() && (seen() ? "hover:bg-slate-300" : "hover:bg-slate-200"),
+          !isOpen() && (known() ? "hover:bg-slate-300" : "hover:bg-slate-200"),
           isOpen() && "z-20",
         ]}
         onClick={togglePopup}
@@ -56,7 +56,8 @@ function Word(props: { word: HskWord; intervals: Map<string, number> }) {
 
       {/* popup */}
       <Show when={isOpen()}>
-        <div class="fixed right-0 bottom-0 left-0 z-20 mt-2 h-48 items-stretch border border-stone-300 bg-white shadow-lg shadow-stone-500 lg:absolute lg:inset-auto lg:top-full">
+        {/* z-30: on small screens the panel is a sheet above the bottom bar */}
+        <div class="fixed right-0 bottom-0 left-0 z-30 mt-2 h-56 items-stretch border border-stone-300 bg-white shadow-lg shadow-stone-500 lg:absolute lg:inset-auto lg:top-full lg:z-20 lg:min-w-64">
           <svg
             viewBox="-40 0 40 10"
             xmlns="http://www.w3.org/2000/svg"
@@ -65,10 +66,23 @@ function Word(props: { word: HskWord; intervals: Map<string, number> }) {
             <path d="M -40 10 C -10 10 -4 4 0 0 C 4 4 10 10 40 10" />
           </svg>
 
-          <div class="w-full border-b border-stone-300 p-2 font-semibold lg:w-[20ch]">
+          <div class="w-full border-b border-stone-300 p-2 font-semibold">
             {props.word.pinyin}
           </div>
           <div class="p-2">{props.word.english}</div>
+
+          {/* The whole row is the tap target, so it is easy to hit on a phone. */}
+          <label class="absolute right-0 bottom-0 left-0 flex cursor-pointer items-center gap-4 border-t border-stone-300 p-4">
+            <input
+              type="checkbox"
+              class="h-8 w-8 cursor-pointer rounded-sm text-rose-500"
+              checked={known()}
+              onChange={(e) =>
+                setWordKnown(props.word.chinese, e.currentTarget.checked)
+              }
+            />
+            I know this word
+          </label>
         </div>
       </Show>
     </div>

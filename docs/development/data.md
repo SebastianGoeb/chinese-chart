@@ -12,44 +12,32 @@ The app is a PWA, configured in `vite.config.ts`:
 
 - The icons (192, 512, maskable, Apple touch, favicon) are generated at build
   time from `public/icon.svg` (see `pwa-assets.config.ts`); don't commit PNGs.
-- The service worker saves the app shell and the HSK/Anki files on install. The
+- The service worker saves the app shell and the HSK lists on install. The
   Subtlex list and the font subsets are large, so they are saved on first use
   (the `on-demand` cache). A new data file in `public/` is saved on install
   only if `globPatterns` lists it.
 - `scripts/pwa.test.ts` builds the app and checks the manifest, icons and what
   is saved; it backs [Install the app](../install.md).
 
+## Files
+
 | File                           | Used by         | Content                                                      |
 | ------------------------------ | --------------- | ------------------------------------------------------------ |
 | `new_hsk.tsv`                  | Levels, Compare | New HSK list: `Level`, `No`, `Chinese`, `Pinyin`, `English`. |
 | `old_hsk.tsv`                  | Levels          | Old HSK list, same columns.                                  |
-| `new_hsk_anki_notes.tsv`       | Levels          | Your Anki study data for the new list (see below).           |
 | `word-frequencies/subtlex.tsv` | Compare         | Subtlex word frequencies, most frequent first.               |
 | `word-frequencies/活着.tsv`    | Compare         | Word frequencies of the text 活着, most frequent first.      |
 
-## Which words count as seen
+## Known words
 
-A word is shown as **seen** (dark tile, counted in the level heading) when it
-has a positive study interval in either of two sources:
+The words the user knows live in the browser's `localStorage`, under
+`chinese-chart:known-words` (`src/state/known.ts`). The value is the same JSON
+the Export button writes (`src/services/known-words.ts`):
 
-1. **Anki.** `new_hsk_anki_notes.tsv` has one line per Anki card of your "New
-   HSK" deck: the note's fields (the Chinese word comes first), the card's
-   interval in days, and its lapses. Suspended cards are left out.
-2. **Pleco (placeholder).** Until a real Pleco import exists, every word in
-   levels 1–4 of the _old_ HSK list counts as seen.
-
-If both sources know a word, the larger interval wins. This is why the Old list
-looks 100% done up to level 4: that progress comes mostly from the
-placeholder.
-
-### Refreshing your Anki data
-
-On a Mac with Anki installed and `sqlite3` available:
-
-```bash
-./scripts/extract_anki_collection.sh
+```json
+{ "format": "chinese-chart-known-words", "version": 1, "words": ["爱", "衣服"] }
 ```
 
-This reads your Anki collection read-only (`scripts/hsk_notes.sql` selects the
-cards) and overwrites `public/new_hsk_anki_notes.tsv`. Commit the result to
-publish it.
+Words are the Chinese strings, so one entry covers a word in the old and the new
+list and in every level it appears in. A missing or unreadable value means the
+user hasn't set up yet, which sends them to the Known words page first.

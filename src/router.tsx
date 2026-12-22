@@ -1,6 +1,7 @@
 import { createRouter, defineRoutes, useNavigate } from "@solidjs/router";
 import App from "./components/app/App";
 import Compare from "./components/app/Compare";
+import KnownWords from "./components/app/KnownWords";
 import Levels from "./components/app/Levels";
 import Words from "./components/app/Words";
 
@@ -18,6 +19,7 @@ export const routes = defineRoutes([
       { path: "/words", component: Words },
       { path: "/levels/:level", component: Levels },
       { path: "/compare", component: Compare },
+      { path: "/known", component: KnownWords },
     ],
   },
 ]);

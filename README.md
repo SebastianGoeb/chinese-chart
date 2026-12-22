@@ -42,8 +42,8 @@ Details in [Maintaining the app and the handbook](docs/development/maintaining.m
 
 ## Developer docs
 
-- [Data](docs/development/data.md): where the word lists and progress come from,
-  and how to refresh the Anki export.
+- [Data](docs/development/data.md): where the word lists come from, and how
+  known words are stored.
 - [Maintaining the app and the handbook](docs/development/maintaining.md): how
   the screenshots are made and how to keep the docs current.
 

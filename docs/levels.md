@@ -20,9 +20,10 @@ level.
 **The words.** A dark, outlined tile is a word you know. A light tile is one
 you haven't learned yet.
 
-**What counts as known.** Words you have studied in Anki (your flashcards) count
-as known. For now, every word in levels 1–4 of the old HSK list also counts as
-known, as a stand-in for progress in Pleco, which can't be imported yet.
+**What counts as known.** The words you told the app about: your level when you
+first opened it, and the words you tick yourself. See
+[Known words](known-words.md). A word that appears in several levels counts as
+known in each of them.
 
 **The order.** Words appear in a fixed, shuffled order, not in the order of the
 official list, so a word's position says nothing about how hard it is. The order
@@ -33,7 +34,8 @@ opens this tab at that level.
 
 ## Look up a word
 
-Tap a word to see its pinyin and its English meaning.
+Tap a word to see its pinyin and its English meaning, and to say whether you
+know it.
 
 ![The pinyin and meaning of 衣服 (clothes), computer](../e2e/__screenshots__/desktop/word-popup.png)
 
@@ -43,8 +45,19 @@ Tap a word to see its pinyin and its English meaning.
 
 - On a computer the details appear just below the word. On a tablet or phone
   they appear in a panel at the bottom.
+- Tick **I know this word** (or untick it) to change the word. The tile turns
+  dark when you know it, and the level's count updates. The whole row is the
+  tap target, so it's easy to hit on a phone.
 - The rest of the page is dimmed. Tap the dimmed area, or the word again, to
   close the details.
+
+![Ticking "I know this word" for 爱情, computer](../e2e/__screenshots__/desktop/word-checked.png)
+
+| Tablet                                                                                         | Phone                                                                                         |
+| ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| ![Ticking "I know this word" for 爱情, tablet](../e2e/__screenshots__/tablet/word-checked.png) | ![Ticking "I know this word" for 爱情, phone](../e2e/__screenshots__/mobile/word-checked.png) |
+
+Your choice is remembered the next time you open the app.
 
 ## Filter
 
@@ -102,6 +115,9 @@ words in the new list and 150 in the old one.
 | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
 | ![The old list selected, tablet](../e2e/__screenshots__/tablet/settings-old-hsk.png) | ![The old list selected, phone](../e2e/__screenshots__/mobile/settings-old-hsk.png) |
 
-Progress is only a rough guide for the old list: all words of levels 1–4 show as
-known (see [What counts as known](#reading-a-level)). The choice is not
-remembered: when you reload the page it is back on **New**.
+The choice is not remembered: when you reload the page it is back on **New**.
+Your known words are the same for both lists, because a word is the same word in
+either.
+
+Settings also links to [Known words](known-words.md), where you set your level
+and back up your words.

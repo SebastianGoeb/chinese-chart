@@ -11,8 +11,9 @@ app, which makes it work offline.
 
 ## Getting started
 
-Open the app at <https://sebastiangoeb.github.io/chinese-chart/>. You land on
-**HSK**: six large tiles, one for each level. Tap a tile to see that level's
+Open the app at <https://sebastiangoeb.github.io/chinese-chart/>. The first
+time, it asks which HSK level you already know, see
+[Known words](known-words.md). After that you land on **HSK**: six large tiles, one for each level. Tap a tile to see that level's
 words.
 
 ![The HSK tab, computer](../e2e/__screenshots__/desktop/words.png)
@@ -28,3 +29,6 @@ The bar at the top has three tabs:
 | [HSK](hsk.md)         | Pick a level.                                                                                                  |
 | [Levels](levels.md)   | Browse every word, see how many you know, look words up, filter, and switch between the old and new HSK lists. |
 | [Compare](compare.md) | See how two word lists overlap, for example HSK levels against the most common words in film subtitles.        |
+
+Your known words are set on the [Known words](known-words.md) page, which you
+reach from the Levels tab's settings.

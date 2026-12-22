@@ -1,11 +1,15 @@
 import { render } from "@solidjs/testing-library";
 import { beforeEach, describe, expect, it } from "vitest";
 import { HskLevel } from "../../services/hsk";
+import { setKnownWords } from "../../state/known";
 import { setQuery } from "../../state/search";
 import { resetState } from "../../test/reset-state";
 import Level from "./Level";
 
-beforeEach(resetState);
+beforeEach(() => {
+  resetState();
+  setKnownWords(new Set(["爱好"]));
+});
 
 const level: HskLevel = {
   level: 3,
@@ -16,16 +20,10 @@ const level: HskLevel = {
     { level: 3, no: 4, chinese: "爱", pinyin: "ài", english: "love" },
   ],
 };
-const intervals = new Map([
-  ["爱好", 10],
-  ["衣服", 0],
-]);
 
 describe("Level", () => {
-  it("shows how many words are seen, with a percentage", () => {
-    const { getByRole } = render(() => (
-      <Level level={level} intervals={intervals} />
-    ));
+  it("shows how many words are known, with a percentage", () => {
+    const { getByRole } = render(() => <Level level={level} />);
     expect(getByRole("heading", { level: 2 })).toHaveTextContent(
       "Level 3 - 1 / 4 -25%",
     );
@@ -33,9 +31,7 @@ describe("Level", () => {
 
   it("shows every word when the filter is blank", () => {
     setQuery("  ");
-    const { getAllByText } = render(() => (
-      <Level level={level} intervals={intervals} />
-    ));
+    const { getAllByText } = render(() => <Level level={level} />);
     expect(
       getAllByText(/./, { selector: ".font-kaiti" }).map((e) => e.textContent),
     ).toHaveLength(4);
@@ -50,9 +46,7 @@ describe("Level", () => {
     ["nothing", "zzz", []],
   ])("filters by %s (%s)", (_name, query, expected) => {
     setQuery(query);
-    const { queryByText } = render(() => (
-      <Level level={level} intervals={intervals} />
-    ));
+    const { queryByText } = render(() => <Level level={level} />);
     const shown = level.words
       .map((w) => w.chinese)
       .filter((chinese) => queryByText(chinese, { exact: true }));

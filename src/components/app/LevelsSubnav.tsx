@@ -60,6 +60,9 @@ function LevelsSubnav() {
                 ></Multibutton>
               </div>
             </div>
+            <a href="/chinese-chart/known" class="underline">
+              Known words: set my level, back up
+            </a>
           </div>
         </div>
       </Show>

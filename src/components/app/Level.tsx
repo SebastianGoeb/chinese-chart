@@ -3,6 +3,7 @@ import murmur from "murmurhash3js";
 import { For, createMemo } from "solid-js";
 import { fuzzyContainsWithScoring as fuzzyContainsScored } from "../../services/fuzzy";
 import { HskLevel } from "../../services/hsk";
+import { knownWords } from "../../state/known";
 import { query } from "../../state/search";
 import Word from "./Word";
 
@@ -10,12 +11,11 @@ function removeAccents(str: string) {
   return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
-function Level(props: { level: HskLevel; intervals: Map<string, number> }) {
-  const numWordsSeen = createMemo(
+function Level(props: { level: HskLevel }) {
+  const numWordsKnown = createMemo(
     () =>
-      props.level.words.filter(
-        (word) => (props.intervals.get(word.chinese) ?? 0) > 0,
-      ).length,
+      props.level.words.filter((word) => knownWords()?.has(word.chinese))
+        .length,
   );
   const totalWords = createMemo(() => props.level.words.length);
   const wordsShuffled = createMemo(() =>
@@ -42,14 +42,12 @@ function Level(props: { level: HskLevel; intervals: Map<string, number> }) {
   return (
     <div class="relative mt-4 mb-8 border border-stone-500">
       <h2 class="sticky top-11 z-10 border-b border-stone-500 bg-white p-4 font-nunito text-2xl font-light">
-        Level {props.level.level} - {numWordsSeen()} / {totalWords()} -
-        {((numWordsSeen() / totalWords()) * 100).toFixed(0)}%
+        Level {props.level.level} - {numWordsKnown()} / {totalWords()} -
+        {((numWordsKnown() / totalWords()) * 100).toFixed(0)}%
       </h2>
 
       <div class="grid grid-cols-4 p-2 md:grid-cols-6 lg:grid-cols-8">
-        <For each={wordsFiltered()}>
-          {(word) => <Word word={word} intervals={props.intervals}></Word>}
-        </For>
+        <For each={wordsFiltered()}>{(word) => <Word word={word}></Word>}</For>
       </div>
     </div>
   );

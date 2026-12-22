@@ -7,9 +7,55 @@
 // screenshot. The assertions are what gate behaviour; the screenshot
 // documents it.
 
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test as base, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
 
 const BASE = "/chinese-chart";
+
+const storageKey = "chinese-chart:known-words";
+
+const hskWords = readFileSync("public/new_hsk.tsv", "utf8")
+  .split("\n")
+  .slice(1)
+  .map((line) => line.split("\t"))
+  .map(([level, , chinese]) => ({ level: Number(level), chinese }));
+
+/** How many rows of `level` are words someone who knows up to `known` has met. */
+const knownRows = (level: number, known: number) => {
+  const words = new Set(
+    hskWords.filter((w) => w.level <= known).map((w) => w.chinese),
+  );
+  return hskWords.filter((w) => w.level === level && words.has(w.chinese))
+    .length;
+};
+
+/** The saved words of someone who knows HSK levels 1 up to `level`. */
+const knownUpTo = (level: number) =>
+  JSON.stringify({
+    format: "chinese-chart-known-words",
+    version: 1,
+    words: hskWords.filter((w) => w.level <= level).map((w) => w.chinese),
+  });
+
+// Everyone but a first-time visitor has said what they know, so most tests
+// start as someone who knows HSK 1 (Level 1 shows 100%, the rest 0%).
+const test = base.extend<{ visitor: "returning" | "first-time" }>({
+  visitor: ["returning", { option: true }],
+  page: async ({ page, visitor }, use) => {
+    if (visitor === "returning") {
+      await page.addInitScript(
+        ([key, saved]) => {
+          // Only the first page load: a reload must keep what the test saved.
+          if (localStorage.getItem(key) === null) {
+            localStorage.setItem(key, saved);
+          }
+        },
+        [storageKey, knownUpTo(1)],
+      );
+    }
+    await use(page);
+  },
+});
 
 // Block third-party requests (e.g. a font CDN) so the
 // screenshots never depend on an external host being reachable.
@@ -99,11 +145,39 @@ test.describe("Levels page", () => {
     await page.getByText("衣服", { exact: true }).click();
     await expect(page.getByText("yīfu")).toBeVisible();
     await expect(page.getByText("clothes")).toBeVisible();
+    await expect(
+      page.getByRole("checkbox", { name: "I know this word" }),
+    ).toBeChecked();
     await shot(page, "word-popup");
 
     // Anywhere outside the popup (the dimmed overlay) closes it again.
     await page.mouse.click(5, 300);
     await expect(page.getByText("clothes")).toBeHidden();
+  });
+
+  test("the checkbox in the panel marks a word as known", async ({ page }) => {
+    // A Level 2 word that appears once in the lists, so it is easy to find.
+    const word = hskWords.find(
+      (w) =>
+        w.level === 2 &&
+        hskWords.filter((x) => x.chinese === w.chinese).length === 1,
+    )!.chinese;
+    await page.goto(`${BASE}/levels/2`);
+    // A few Level 2 words also appear in Level 1, so they are known already.
+    const before = knownRows(2, 1);
+    await expect(levelHeading(page, 2)).toContainText(` ${before} / `);
+
+    await page.getByText(word, { exact: true }).click();
+    await page.getByRole("checkbox", { name: "I know this word" }).check();
+    await expect(levelHeading(page, 2)).toContainText(` ${before + 1} / `);
+    await shot(page, "word-checked");
+
+    // It is remembered after reloading the page.
+    await page.reload();
+    await expect(levelHeading(page, 2)).toContainText(` ${before + 1} / `);
+    await page.getByText(word, { exact: true }).click();
+    await page.getByRole("checkbox", { name: "I know this word" }).uncheck();
+    await expect(levelHeading(page, 2)).toContainText(` ${before} / `);
   });
 
   test("the filter narrows the words by Chinese, pinyin or English", async ({
@@ -153,6 +227,104 @@ test.describe("Levels page", () => {
 
     await page.getByRole("button", { name: "New", exact: true }).click();
     await expect(levelHeading(page, 1)).toContainText("/ 500");
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Known words page (/known)
+// ---------------------------------------------------------------------------
+
+test.describe("Known words page", () => {
+  const apply = (page: Page) =>
+    page.getByRole("button", { name: "Apply" }).click();
+  const level = (page: Page, name: string) =>
+    page.getByRole("combobox").selectOption(name);
+
+  test.describe("on the first visit", () => {
+    test.use({ visitor: "first-time" });
+
+    test("every page starts by asking what you know, and the answer sets your words", async ({
+      page,
+    }) => {
+      await page.goto(`${BASE}/words`);
+      await expect(page).toHaveURL(`${BASE}/known`);
+      await expect(page.getByText("Welcome!")).toBeVisible();
+      await expect(page.getByRole("button", { name: "Merge" })).toBeHidden();
+      await level(page, "HSK 2");
+      await shot(page, "known-words-first-visit");
+
+      await apply(page);
+      await expect(page).toHaveURL(`${BASE}/levels/1`);
+      await expect(levelHeading(page, 1)).toContainText("500 / 500");
+      await expect(levelHeading(page, 2)).toContainText("/ 772");
+      await expect(levelHeading(page, 2)).toContainText("100%");
+      // Words that are in several levels count in each of them.
+      await expect(levelHeading(page, 3)).toContainText(
+        ` ${knownRows(3, 2)} / `,
+      );
+    });
+
+    test("you can start with nothing known", async ({ page }) => {
+      await page.goto(`${BASE}/levels/1`);
+      await apply(page);
+      await expect(levelHeading(page, 1)).toContainText(" 0 / 500");
+    });
+  });
+
+  test("merging adds a level to the words you know", async ({ page }) => {
+    await page.goto(`${BASE}/levels/1`);
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page.getByRole("link", { name: /Known words/ }).click();
+    await expect(page).toHaveURL(`${BASE}/known`);
+    await expect(page.getByText(/You know/)).toBeVisible();
+    await shot(page, "known-words");
+
+    await level(page, "HSK 2");
+    await page.getByRole("button", { name: "Merge" }).click();
+    await apply(page);
+    await expect(levelHeading(page, 1)).toContainText("500 / 500");
+    await expect(levelHeading(page, 2)).toContainText("100%");
+  });
+
+  test("replacing swaps the words you know for the level", async ({ page }) => {
+    await page.goto(`${BASE}/known`);
+    await level(page, "none yet");
+    await page.getByRole("button", { name: "Replace" }).click();
+    await apply(page);
+    await expect(levelHeading(page, 1)).toContainText(" 0 / 500");
+  });
+
+  test("a backup file restores your words", async ({ page }, testInfo) => {
+    await page.goto(`${BASE}/known`);
+    const download = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Export" }).click();
+    const file = await download;
+    expect(file.suggestedFilename()).toBe("hsk-chart-known-words.json");
+    const saved = testInfo.outputPath("backup.json");
+    await file.saveAs(saved);
+
+    // Forget everything, then restore it.
+    await level(page, "none yet");
+    await page.getByRole("button", { name: "Replace" }).click();
+    await apply(page);
+    await expect(levelHeading(page, 1)).toContainText(" 0 / 500");
+
+    await page.goto(`${BASE}/known`);
+    await page.getByLabel("Backup file").setInputFiles(saved);
+    await expect(levelHeading(page, 1)).toContainText("500 / 500");
+  });
+
+  test("a file that is not a backup is refused", async ({ page }) => {
+    await page.goto(`${BASE}/known`);
+    await page.getByLabel("Backup file").setInputFiles({
+      name: "notes.json",
+      mimeType: "application/json",
+      buffer: Buffer.from("not a backup"),
+    });
+    await expect(page.getByRole("alert")).toHaveText(
+      "That file is not an HSK Chart backup.",
+    );
+    await shot(page, "known-words-bad-backup");
   });
 });
 

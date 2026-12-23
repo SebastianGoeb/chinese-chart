@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import { Revision } from "../../services/hsk";
 import { revision } from "../../state/config";
+import { marking, openWord, setOpenWord } from "../../state/levels";
 import { query } from "../../state/search";
 import { resetState } from "../../test/reset-state";
 import LevelsSubnav from "./LevelsSubnav";
@@ -56,6 +57,32 @@ describe("LevelsSubnav", () => {
     expect(revision()).toBe(Revision.OLD);
     await userEvent.click(getByRole("button", { name: "HSK 3.0" }));
     expect(revision()).toBe(Revision.NEW);
+  });
+
+  it("the mark words button turns marking on and off, with a hint while it is on", async () => {
+    const { getByRole, getByText, queryByText } = render(() => (
+      <LevelsSubnav />
+    ));
+    const button = getByRole("button", { name: "Mark words" });
+    expect(button).toHaveAttribute("aria-pressed", "false");
+    expect(queryByText(/Tap words to mark/)).toBeNull();
+
+    await userEvent.click(button);
+    expect(marking()).toBe(true);
+    expect(button).toHaveAttribute("aria-pressed", "true");
+    expect(getByText(/Tap words to mark/)).toBeInTheDocument();
+
+    await userEvent.click(button);
+    expect(marking()).toBe(false);
+    expect(button).toHaveAttribute("aria-pressed", "false");
+    expect(queryByText(/Tap words to mark/)).toBeNull();
+  });
+
+  it("the mark words button closes an open word", async () => {
+    setOpenWord({ level: 1, no: 1 });
+    const { getByRole } = render(() => <LevelsSubnav />);
+    await userEvent.click(getByRole("button", { name: "Mark words" }));
+    expect(openWord()).toBeUndefined();
   });
 
   it("the settings link to the known words page", async () => {

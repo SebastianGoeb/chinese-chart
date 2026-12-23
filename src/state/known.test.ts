@@ -61,6 +61,27 @@ describe("known words state", () => {
     vi.unstubAllGlobals();
   });
 
+  it("changing one word does not re-run what shows another word", async () => {
+    const { setWordKnown, isWordKnown } = await loadState();
+    // Same module instance as the freshly loaded state.
+    const { createMemo, createRoot, flush } = await import("solid-js");
+    const runs = { 爱: 0, 衣服: 0 };
+    const shown = createRoot(() => ({
+      爱: createMemo(() => (runs.爱++, isWordKnown("爱"))),
+      衣服: createMemo(() => (runs.衣服++, isWordKnown("衣服"))),
+    }));
+    flush();
+    expect([shown.爱(), shown.衣服()]).toEqual([false, false]);
+    const before = { ...runs };
+
+    setWordKnown("爱", true);
+    expect([shown.爱(), shown.衣服()]).toEqual([true, false]);
+    setWordKnown("爱", false);
+    expect([shown.爱(), shown.衣服()]).toEqual([false, false]);
+
+    expect(runs).toEqual({ 爱: before.爱 + 2, 衣服: before.衣服 });
+  });
+
   it("adds and removes single words", async () => {
     const { setWordKnown, knownWords } = await loadState();
 

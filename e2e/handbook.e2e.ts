@@ -196,6 +196,39 @@ test.describe("Levels page", () => {
     await expect(levelHeading(page, 2)).toContainText(` ${before} / `);
   });
 
+  test("marking mode toggles words with a single tap each", async ({
+    page,
+  }) => {
+    await page.goto("/levels/1");
+    await expect(levelHeading(page, 1)).toContainText("300 / 300");
+    const tiles = levelHeading(page, 1)
+      .locator("xpath=..")
+      .locator(".font-kaiti");
+    const button = page.getByRole("button", { name: "Mark words" });
+    const hint = page.getByText("Tap words to mark them known or unknown");
+
+    await button.click();
+    await expect(hint).toBeVisible();
+    for (const i of [0, 1, 2, 5]) {
+      await tiles.nth(i).click();
+    }
+    await expect(levelHeading(page, 1)).toContainText("296 / 300");
+    await tiles.nth(5).click();
+    await expect(levelHeading(page, 1)).toContainText("297 / 300");
+    await expect(page.getByRole("checkbox")).toHaveCount(0);
+    await shot(page, "mark-words");
+
+    // Switched off, a tap looks the word up again. The marks are kept.
+    await button.click();
+    await expect(hint).toBeHidden();
+    await tiles.nth(0).click();
+    await expect(
+      page.getByRole("checkbox", { name: "I know this word" }),
+    ).not.toBeChecked();
+    await page.reload();
+    await expect(levelHeading(page, 1)).toContainText("297 / 300");
+  });
+
   test("words that share a headword are known one by one", async ({ page }) => {
     // 点 is a measure word in Level 1 and a verb in Level 2: two words.
     const second = hskWords.find(

@@ -58,7 +58,8 @@ pinyin.
 | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | ![Ticking "I know this word" for 爱情, tablet](../e2e/__screenshots__/tablet/word-checked.png) | ![Ticking "I know this word" for 爱情, phone](../e2e/__screenshots__/mobile/word-checked.png) |
 
-Your choice is remembered the next time you open the app.
+Your choice is remembered the next time you open the app. To change many words
+in a row, see [Mark many words quickly](#mark-many-words-quickly).
 
 ### Words that share a headword
 
@@ -79,10 +80,28 @@ of speech, else both, else a number, so it is short and says what the word is.
 > give a part of speech, so two words with the same headword and pinyin show the
 > same meaning.
 
+## Mark many words quickly
+
+To go through a level and tick off words one after another, tap **Mark words**
+(the check mark in the bar at the bottom). While it is on, one tap on a word
+marks it as known, and another tap marks it as unknown again.
+
+![Marking words, with three words switched to unknown, computer](../e2e/__screenshots__/desktop/mark-words.png)
+
+| Tablet                                                                                                       | Phone                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| ![Marking words, with three words switched to unknown, tablet](../e2e/__screenshots__/tablet/mark-words.png) | ![Marking words, with three words switched to unknown, phone](../e2e/__screenshots__/mobile/mark-words.png) |
+
+- The button and a line above the bar are red while it is on. Tap **Mark words**
+  again to turn it off, so a tap looks a word up again.
+- Every tap is saved right away.
+- It works together with the [filter](#filter), so you can mark just the matches.
+- It turns itself off when you go to another tab.
+
 ## Filter
 
-The bar at the bottom has two buttons: **Filter** (magnifying glass) and
-**Settings** (gear). Tap Filter to open a box above the bar. Tap the button
+The bar at the bottom has three buttons: **Filter** (magnifying glass),
+[**Mark words**](#mark-many-words-quickly) (check mark) and **Settings** (gear). Tap Filter to open a box above the bar. Tap the button
 again to close it.
 
 ![The filter box, still empty, computer](../e2e/__screenshots__/desktop/filter-open.png)

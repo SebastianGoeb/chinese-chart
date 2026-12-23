@@ -1,4 +1,4 @@
-import { createSignal, flush } from "solid-js";
+import { createProjection, createSignal, flush } from "solid-js";
 import {
   KnownWords,
   parseKnownWords,
@@ -25,6 +25,33 @@ function load(): KnownWords | undefined {
 export const [knownWords, setKnownWordsSignal] = createSignal<
   KnownWords | undefined
 >(load());
+
+/** The words `knownByKey` currently holds. */
+let projected: KnownWords = new Set();
+
+/**
+ * The same words, one key each. The Levels page shows 11,000 tiles: a tile that
+ * reads its own key here re-runs only when that word changes, while reading
+ * `knownWords` would re-run every tile on every change.
+ */
+const knownByKey = createProjection<Record<string, boolean>>((draft) => {
+  const words = knownWords() ?? new Set<string>();
+  // Compare plain sets and touch the draft only for the words that changed:
+  // going through thousands of keys on the draft itself is slow.
+  for (const key of projected) {
+    if (!words.has(key)) {
+      delete draft[key];
+    }
+  }
+  for (const key of words) {
+    if (!projected.has(key)) {
+      draft[key] = true;
+    }
+  }
+  projected = words;
+}, {});
+
+export const isWordKnown = (key: string) => knownByKey[key] ?? false;
 
 export function setKnownWords(words: KnownWords) {
   setKnownWordsSignal(words);

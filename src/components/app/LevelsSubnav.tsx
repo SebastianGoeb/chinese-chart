@@ -2,6 +2,7 @@ import magnifyingGlass from "heroicons/24/outline/magnifying-glass.svg";
 import { Show, createSignal } from "solid-js";
 import { Revision, revisionNames } from "../../services/hsk";
 import { revision, setRevision } from "../../state/config";
+import { marking, setMarking, setOpenWord } from "../../state/levels";
 import { setQuery } from "../../state/search";
 import Multibutton, { MultibuttonOption } from "../library/Multibutton";
 
@@ -23,6 +24,13 @@ enum Menu {
 
 function LevelsSubnav() {
   const [openMenu, setOpenMenu] = createSignal<Menu | undefined>(undefined);
+
+  function toggleMarking() {
+    // An open word dims the page and would swallow the first tap.
+    setOpenWord(undefined);
+    setMarking(!marking());
+  }
+
   return (
     <div class="fixed right-0 bottom-0 left-0 z-20">
       <Show when={openMenu() === Menu.FILTER}>
@@ -67,6 +75,12 @@ function LevelsSubnav() {
         </div>
       </Show>
 
+      <Show when={marking()}>
+        <p class="border-t border-stone-500 bg-rose-500 px-4 py-2 text-center text-white">
+          Tap words to mark them known or unknown
+        </p>
+      </Show>
+
       <nav class="flex border-t border-stone-500 bg-lime-100 px-4 pb-8 md:px-16 lg:px-32 xl:px-64 2xl:px-64">
         {/* filter */}
 
@@ -90,6 +104,28 @@ function LevelsSubnav() {
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+              />
+            </svg>
+          </button>
+
+          <button
+            class={["px-8 py-2", marking() && "bg-rose-500 text-white"]}
+            aria-label="Mark words"
+            aria-pressed={marking() ? "true" : "false"}
+            onClick={toggleMarking}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              class="h-6 w-6"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
               />
             </svg>
           </button>

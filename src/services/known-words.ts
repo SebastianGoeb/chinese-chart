@@ -13,7 +13,7 @@ const format = "chinese-chart-known-words";
 
 /** The text saved in the browser and in exported backups: the same file. */
 export function serializeKnownWords(words: KnownWords): string {
-  return JSON.stringify({ format, version: 1, words: [...words].sort() });
+  return JSON.stringify({ format, version: 1, words: [...words] });
 }
 
 /** The words in a saved or exported file, or undefined if it isn't one. */

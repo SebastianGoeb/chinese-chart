@@ -1,16 +1,13 @@
 import { Show, createMemo } from "solid-js";
 import { HskWord } from "../../services/hsk";
-import { knownWords, setWordKnown } from "../../state/known";
-import { openWord, setOpenWord } from "../../state/levels";
+import { isWordKnown, setWordKnown } from "../../state/known";
+import { isWordOpen, marking, setOpenWord } from "../../state/levels";
 
 function Word(props: { word: HskWord }) {
   const chars = createMemo(() => props.word.chinese.length);
-  const known = createMemo(() => knownWords()?.has(props.word.key) ?? false);
+  const known = createMemo(() => isWordKnown(props.word.key));
 
-  function isOpen() {
-    const { level, no } = props.word;
-    return level === openWord()?.level && no === openWord()?.no;
-  }
+  const isOpen = () => isWordOpen(props.word.level, props.word.no);
 
   function togglePopup() {
     if (isOpen()) {
@@ -18,6 +15,14 @@ function Word(props: { word: HskWord }) {
     } else {
       const { level, no } = props.word;
       setOpenWord({ level, no });
+    }
+  }
+
+  function handleTap() {
+    if (marking()) {
+      setWordKnown(props.word.key, !known());
+    } else {
+      togglePopup();
     }
   }
 
@@ -33,21 +38,25 @@ function Word(props: { word: HskWord }) {
 
   return (
     // container
-    <div class="relative h-full w-full p-2">
+    // The browser searches every positioned or clipped element on each tap. With
+    // 11,000 tiles that is slow, so a tile is only either when it has to be:
+    // positioned to hold its open panel, clipped when the word may not fit.
+    <div class={["h-full w-full p-2", isOpen() && "relative"]}>
       {/* pill */}
       <div
         style={{
           "font-size": fontSize(),
         }}
         class={[
-          "flex h-16 w-full shrink-0 cursor-pointer items-center justify-center truncate rounded-sm border p-2 font-kaiti 2xl:py-4",
+          "flex h-16 w-full shrink-0 cursor-pointer items-center justify-center rounded-sm border p-2 font-kaiti whitespace-nowrap 2xl:py-4",
+          chars() >= 4 && "overflow-hidden",
           known()
             ? "border-slate-500 bg-slate-200"
             : "border-slate-200 bg-slate-100",
           !isOpen() && (known() ? "hover:bg-slate-300" : "hover:bg-slate-200"),
           isOpen() && "z-20",
         ]}
-        onClick={togglePopup}
+        onClick={handleTap}
       >
         {props.word.chinese}
       </div>

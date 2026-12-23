@@ -7,7 +7,7 @@ import {
   setKnownWords,
   setKnownWordsSignal,
 } from "../../state/known";
-import { openWord } from "../../state/levels";
+import { openWord, setMarking } from "../../state/levels";
 import { resetState } from "../../test/reset-state";
 import Word from "./Word";
 
@@ -44,6 +44,23 @@ describe("Word", () => {
   ])("sizes %s at %s", (chinese, size) => {
     const { getByText } = render(() => <Word word={word(chinese)} />);
     expect(getByText(chinese).style.fontSize).toBe(size);
+  });
+
+  // Positioned or clipped tiles make every tap slow; there are 11,000 of them.
+  it("is positioned only while open, and clipped only when it may not fit", async () => {
+    const { getByText } = render(() => (
+      <div>
+        <Word word={word("一二三", 1)} />
+        <Word word={word("一二三四", 2)} />
+      </div>
+    ));
+    const short = getByText("一二三");
+    expect(short).not.toHaveClass("overflow-hidden");
+    expect(getByText("一二三四")).toHaveClass("overflow-hidden");
+
+    expect(short.parentElement).not.toHaveClass("relative");
+    await userEvent.click(short);
+    expect(short.parentElement).toHaveClass("relative");
   });
 
   it("opens pinyin and meaning on click and closes them on a second click", async () => {
@@ -133,6 +150,26 @@ describe("Word", () => {
 
     await userEvent.click(getByText("还"));
     expect(queryByText(/·/)).not.toBeInTheDocument();
+  });
+
+  it("toggles known with a single tap while marking, without opening the panel", async () => {
+    setMarking(true);
+    const { getByText, queryByRole } = render(() => (
+      <div>
+        <Word word={word("衣服", 1)} />
+        <Word word={word("爱", 2)} />
+      </div>
+    ));
+
+    await userEvent.click(getByText("衣服"));
+    await userEvent.click(getByText("爱"));
+    expect(knownWords()).toEqual(new Set(["衣服", "爱"]));
+    expect(getByText("衣服")).toHaveClass("bg-slate-200");
+
+    await userEvent.click(getByText("衣服"));
+    expect(knownWords()).toEqual(new Set(["爱"]));
+    expect(getByText("衣服")).toHaveClass("bg-slate-100");
+    expect(queryByRole("checkbox")).toBeNull();
   });
 
   it("treats every word as unknown before the first setup", () => {

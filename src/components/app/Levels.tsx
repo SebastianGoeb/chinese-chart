@@ -1,8 +1,8 @@
 import { useParams } from "@solidjs/router";
-import { For, Loading, Show, createMemo, onSettled } from "solid-js";
+import { For, Loading, Show, createMemo, onCleanup, onSettled } from "solid-js";
 import { getWordsTsv, groupWordsByLevel } from "../../services/hsk";
 import { revision } from "../../state/config";
-import { openWord, setOpenWord } from "../../state/levels";
+import { marking, openWord, setMarking, setOpenWord } from "../../state/levels";
 import Level from "./Level";
 import LevelsSubnav from "./LevelsSubnav";
 
@@ -21,9 +21,24 @@ function Levels() {
   const words = createMemo(() => getWordsTsv(revision()));
   const levels = createMemo(() => groupWordsByLevel(words()));
 
+  // Coming back to the page later, a tap should look a word up again.
+  onCleanup(() => setMarking(false));
+
+  // Tapping fast must not select the text. This and touch-manipulation (no
+  // double-tap zoom) sit on the container: switching a style on 11,000 tiles
+  // takes long enough to notice.
+  function preventSelection(e: MouseEvent) {
+    if (marking() && e.detail > 1) {
+      e.preventDefault();
+    }
+  }
+
   return (
     <>
-      <div class="mb-32 px-4 md:px-16 lg:px-32 xl:px-64 2xl:px-64">
+      <div
+        onMouseDown={preventSelection}
+        class="mb-32 touch-manipulation px-4 md:px-16 lg:px-32 xl:px-64 2xl:px-64"
+      >
         <Loading>
           <For each={levels()}>
             {(level) => (

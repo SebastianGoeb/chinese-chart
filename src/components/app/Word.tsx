@@ -1,7 +1,7 @@
 import { Show, createMemo } from "solid-js";
 import { HskWord } from "../../services/hsk";
 import { knownWords, setWordKnown } from "../../state/known";
-import { openWord, setOpenWord } from "../../state/levels";
+import { marking, openWord, setOpenWord } from "../../state/levels";
 
 function Word(props: { word: HskWord }) {
   const chars = createMemo(() => props.word.chinese.length);
@@ -18,6 +18,14 @@ function Word(props: { word: HskWord }) {
     } else {
       const { level, no } = props.word;
       setOpenWord({ level, no });
+    }
+  }
+
+  function handleTap() {
+    if (marking()) {
+      setWordKnown(props.word.key, !known());
+    } else {
+      togglePopup();
     }
   }
 
@@ -46,8 +54,10 @@ function Word(props: { word: HskWord }) {
             : "border-slate-200 bg-slate-100",
           !isOpen() && (known() ? "hover:bg-slate-300" : "hover:bg-slate-200"),
           isOpen() && "z-20",
+          // Tapping fast must not zoom the page or select the text.
+          marking() && "touch-manipulation select-none",
         ]}
-        onClick={togglePopup}
+        onClick={handleTap}
       >
         {props.word.chinese}
       </div>

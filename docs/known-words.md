@@ -46,7 +46,8 @@ Choose a list and a level, and what to do with the words you know now:
 The choice only appears once you know at least one word.
 
 To mark single words, tap them on the Levels tab: see
-[Look up a word](levels.md#look-up-a-word).
+[Look up a word](levels.md#look-up-a-word). To mark many in a row with one tap
+each, see [Mark many words quickly](levels.md#mark-many-words-quickly).
 
 ## Backup
 

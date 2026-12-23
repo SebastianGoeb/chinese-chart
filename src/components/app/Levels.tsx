@@ -1,8 +1,8 @@
 import { useParams } from "@solidjs/router";
-import { For, Loading, Show, createMemo, onSettled } from "solid-js";
+import { For, Loading, Show, createMemo, onCleanup, onSettled } from "solid-js";
 import { getWordsTsv, groupWordsByLevel } from "../../services/hsk";
 import { revision } from "../../state/config";
-import { openWord, setOpenWord } from "../../state/levels";
+import { openWord, setMarking, setOpenWord } from "../../state/levels";
 import Level from "./Level";
 import LevelsSubnav from "./LevelsSubnav";
 
@@ -20,6 +20,9 @@ function Levels() {
   // async memo: the page keeps showing the current list while a changed one loads
   const words = createMemo(() => getWordsTsv(revision()));
   const levels = createMemo(() => groupWordsByLevel(words()));
+
+  // Coming back to the page later, a tap should look a word up again.
+  onCleanup(() => setMarking(false));
 
   return (
     <>

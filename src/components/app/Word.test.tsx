@@ -7,7 +7,7 @@ import {
   setKnownWords,
   setKnownWordsSignal,
 } from "../../state/known";
-import { openWord } from "../../state/levels";
+import { openWord, setMarking } from "../../state/levels";
 import { resetState } from "../../test/reset-state";
 import Word from "./Word";
 
@@ -133,6 +133,26 @@ describe("Word", () => {
 
     await userEvent.click(getByText("还"));
     expect(queryByText(/·/)).not.toBeInTheDocument();
+  });
+
+  it("toggles known with a single tap while marking, without opening the panel", async () => {
+    setMarking(true);
+    const { getByText, queryByRole } = render(() => (
+      <div>
+        <Word word={word("衣服", 1)} />
+        <Word word={word("爱", 2)} />
+      </div>
+    ));
+
+    await userEvent.click(getByText("衣服"));
+    await userEvent.click(getByText("爱"));
+    expect(knownWords()).toEqual(new Set(["衣服", "爱"]));
+    expect(getByText("衣服")).toHaveClass("bg-slate-200");
+
+    await userEvent.click(getByText("衣服"));
+    expect(knownWords()).toEqual(new Set(["爱"]));
+    expect(getByText("衣服")).toHaveClass("bg-slate-100");
+    expect(queryByRole("checkbox")).toBeNull();
   });
 
   it("treats every word as unknown before the first setup", () => {

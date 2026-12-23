@@ -1,9 +1,11 @@
 import { screen } from "@solidjs/testing-library";
 import userEvent from "@testing-library/user-event";
+import { flush } from "solid-js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Revision } from "../../services/hsk";
 import { setRevision } from "../../state/config";
 import { setKnownWords } from "../../state/known";
+import { marking } from "../../state/levels";
 import { stubFetch } from "../../test/fetch";
 import { resetState } from "../../test/reset-state";
 import { renderAt } from "../../test/router";
@@ -68,6 +70,16 @@ describe("Levels", () => {
     renderLevels(9);
     await screen.findByText("衣服");
     expect(scrollIntoView).not.toHaveBeenCalled();
+  });
+
+  it("stops marking when you leave the page", async () => {
+    const { unmount } = renderLevels();
+    await screen.findByText("衣服");
+    await userEvent.click(screen.getByRole("button", { name: "Mark words" }));
+    expect(marking()).toBe(true);
+    unmount();
+    flush();
+    expect(marking()).toBe(false);
   });
 
   it("dims the page behind an open word, and tapping the dimmed area closes it", async () => {

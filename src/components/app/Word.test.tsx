@@ -46,6 +46,23 @@ describe("Word", () => {
     expect(getByText(chinese).style.fontSize).toBe(size);
   });
 
+  // Positioned or clipped tiles make every tap slow; there are 11,000 of them.
+  it("is positioned only while open, and clipped only when it may not fit", async () => {
+    const { getByText } = render(() => (
+      <div>
+        <Word word={word("一二三", 1)} />
+        <Word word={word("一二三四", 2)} />
+      </div>
+    ));
+    const short = getByText("一二三");
+    expect(short).not.toHaveClass("overflow-hidden");
+    expect(getByText("一二三四")).toHaveClass("overflow-hidden");
+
+    expect(short.parentElement).not.toHaveClass("relative");
+    await userEvent.click(short);
+    expect(short.parentElement).toHaveClass("relative");
+  });
+
   it("opens pinyin and meaning on click and closes them on a second click", async () => {
     const { getByText, queryByText } = render(() => (
       <Word word={word("衣服")} />

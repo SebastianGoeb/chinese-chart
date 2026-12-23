@@ -73,7 +73,7 @@ describe("saved words", () => {
     expect(JSON.parse(text)).toEqual({
       format: "chinese-chart-known-words",
       version: 1,
-      words: ["爱", "衣服"],
+      words: ["衣服", "爱"],
     });
     expect(parseKnownWords(text)).toEqual(new Set(["衣服", "爱"]));
   });

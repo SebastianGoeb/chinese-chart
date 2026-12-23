@@ -203,7 +203,7 @@ test.describe("Levels page", () => {
     await expect(levelHeading(page, 1)).toContainText("300 / 300");
     const tiles = levelHeading(page, 1)
       .locator("xpath=..")
-      .locator(".truncate");
+      .locator(".font-kaiti");
     const button = page.getByRole("button", { name: "Mark words" });
     const hint = page.getByText("Tap words to mark them known or unknown");
 

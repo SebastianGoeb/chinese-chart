@@ -66,9 +66,13 @@ function KnownWords() {
   function exportWords() {
     const link = document.createElement("a");
     link.href = URL.createObjectURL(
-      new Blob([serializeKnownWords(knownWords() ?? new Set())], {
-        type: "application/json",
-      }),
+      // Sorted, so two backups are easy to compare.
+      new Blob(
+        [serializeKnownWords(new Set([...(knownWords() ?? [])].sort()))],
+        {
+          type: "application/json",
+        },
+      ),
     );
     link.download = "hsk-chart-known-words.json";
     link.click();

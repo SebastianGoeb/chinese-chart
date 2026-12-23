@@ -1,4 +1,4 @@
-import { screen } from "@solidjs/testing-library";
+import { fireEvent, screen } from "@solidjs/testing-library";
 import userEvent from "@testing-library/user-event";
 import { flush } from "solid-js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -80,6 +80,18 @@ describe("Levels", () => {
     unmount();
     flush();
     expect(marking()).toBe(false);
+  });
+
+  it("double-clicking a word selects its text, except while marking", async () => {
+    renderLevels();
+    const tile = await screen.findByText("衣服");
+    // fireEvent returns false when the default (selecting) was prevented.
+    const secondPress = () => fireEvent.mouseDown(tile, { detail: 2 });
+
+    expect(secondPress()).toBe(true);
+    await userEvent.click(screen.getByRole("button", { name: "Mark words" }));
+    expect(secondPress()).toBe(false);
+    expect(fireEvent.mouseDown(tile, { detail: 1 })).toBe(true);
   });
 
   it("dims the page behind an open word, and tapping the dimmed area closes it", async () => {

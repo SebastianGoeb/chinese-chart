@@ -2,7 +2,7 @@ import { render } from "@solidjs/testing-library";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import { Revision } from "../../services/hsk";
-import { revision } from "../../state/config";
+import { revision, zoom } from "../../state/config";
 import { marking, openWord, setOpenWord } from "../../state/levels";
 import { query } from "../../state/search";
 import { resetState } from "../../test/reset-state";
@@ -57,6 +57,13 @@ describe("LevelsSubnav", () => {
     expect(revision()).toBe(Revision.OLD);
     await userEvent.click(getByRole("button", { name: "HSK 3.0" }));
     expect(revision()).toBe(Revision.NEW);
+  });
+
+  it("the settings have the zoom", async () => {
+    const { getByRole } = render(() => <LevelsSubnav />);
+    await userEvent.click(getByRole("button", { name: "Settings" }));
+    await userEvent.click(getByRole("button", { name: "25%" }));
+    expect(zoom()).toBe(25);
   });
 
   it("the mark words button turns marking on and off, with a hint while it is on", async () => {

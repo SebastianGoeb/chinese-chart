@@ -1,45 +1,58 @@
-import { render } from "@solidjs/testing-library";
+import { render, screen } from "@solidjs/testing-library";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it } from "vitest";
-import { setZoom, zoom } from "../../state/config";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { zoom } from "../../state/config";
 import { resetState } from "../../test/reset-state";
 import Zoomer from "./Zoomer";
 
 beforeEach(resetState);
+afterEach(() => {
+  vi.restoreAllMocks();
+  document.querySelectorAll("[id^='level-']").forEach((e) => e.remove());
+});
+
+const press = (name: string) =>
+  userEvent.click(screen.getByRole("button", { name }));
+
+/** A level box that is a quarter as tall when zoomed out from 100% to 25%. */
+function addLevel(id: string, top: number, height: number, topAfter: number) {
+  const box = document.createElement("div");
+  box.id = id;
+  box.getBoundingClientRect = () =>
+    zoom() === 100
+      ? new DOMRect(0, top, 100, height)
+      : new DOMRect(0, topAfter, 100, height / 4);
+  document.body.append(box);
+}
 
 describe("Zoomer", () => {
-  it("renders the buttons", () => {
-    const { getByText } = render(() => <Zoomer />);
-    expect(getByText("50%")).toBeInTheDocument();
-    expect(getByText("100%")).toBeInTheDocument();
-    expect(getByText("200%")).toBeInTheDocument();
+  it("starts at 100%, and each button sets its zoom", async () => {
+    render(() => <Zoomer />);
+    expect(zoom()).toBe(100);
+    await press("25%");
+    expect(zoom()).toBe(25);
+    await press("50%");
+    expect(zoom()).toBe(50);
+    await press("100%");
+    expect(zoom()).toBe(100);
   });
 
-  it("a preset button sets the zoom", async () => {
-    const { getByRole } = render(() => <Zoomer />);
-    await userEvent.click(getByRole("button", { name: "200%" }));
-    expect(zoom()).toBe(200);
+  it("keeps the same part of the same level on top", async () => {
+    const scrollBy = vi.spyOn(window, "scrollBy").mockReturnValue();
+    addLevel("level-1", -5000, 4000, -5000);
+    // Scrolled halfway through level 2.
+    addLevel("level-2", -1000, 2000, -4000);
+    render(() => <Zoomer />);
+    await press("25%");
+    // Level 2 is now 500 tall, so halfway is a top of -250, up from -4000.
+    expect(scrollBy.mock.calls).toEqual([[0, -3750]]);
   });
 
-  it("the number box follows the preset buttons", async () => {
-    const { getByRole } = render(() => <Zoomer />);
-    expect(getByRole("spinbutton")).toHaveValue(100);
-    await userEvent.click(getByRole("button", { name: "50%" }));
-    expect(getByRole("spinbutton")).toHaveValue(50);
-  });
-
-  it("leaves the number box empty while no zoom is set", () => {
-    setZoom(undefined as unknown as number);
-    const { getByRole } = render(() => <Zoomer />);
-    expect(getByRole("spinbutton")).toHaveValue(null);
-  });
-
-  it("the number box sets an exact zoom", async () => {
-    const { getByRole } = render(() => <Zoomer />);
-    const box = getByRole("spinbutton");
-    await userEvent.clear(box);
-    await userEvent.type(box, "75");
-    await userEvent.tab();
-    expect(zoom()).toBe(75);
+  it("does not scroll while the top of the page is in view", async () => {
+    const scrollBy = vi.spyOn(window, "scrollBy").mockReturnValue();
+    addLevel("level-1", 60, 4000, 60);
+    render(() => <Zoomer />);
+    await press("25%");
+    expect(scrollBy).not.toHaveBeenCalled();
   });
 });

@@ -310,6 +310,72 @@ test.describe("Levels page", () => {
   });
 });
 
+test.describe("Levels page zoom", () => {
+  const settings = (page: Page) =>
+    page.getByRole("button", { name: "Settings" }).click();
+  const zoomTo = (page: Page, zoom: string) =>
+    page.getByRole("button", { name: zoom, exact: true }).click();
+
+  /** How many words are next to each other, and on the screen in total. */
+  const countWords = (page: Page) =>
+    page.locator(".grid > div > .font-kaiti").evaluateAll((tiles) => {
+      const boxes = tiles.map((tile) => tile.getBoundingClientRect());
+      return {
+        perRow: boxes.filter((box) => box.top === boxes[0].top).length,
+        onScreen: boxes.filter((b) => b.top >= 0 && b.bottom <= innerHeight)
+          .length,
+      };
+    });
+
+  test("zooming out shows hundreds of words at once", async ({
+    page,
+  }, testInfo) => {
+    const perRow = { desktop: 8, tablet: 6, mobile: 4 }[testInfo.project.name]!;
+    await page.goto("/levels/1");
+    await expect(levelHeading(page, 1)).toBeVisible();
+    expect((await countWords(page)).perRow).toBe(perRow);
+
+    await settings(page);
+    await zoomTo(page, "50%");
+    expect((await countWords(page)).perRow).toBe(perRow * 2);
+    await settings(page);
+    await shot(page, "zoom-50");
+
+    await settings(page);
+    await zoomTo(page, "25%");
+    await settings(page);
+    const words = await countWords(page);
+    expect(words.perRow).toBe(perRow * 4);
+    expect(words.onScreen).toBeGreaterThan(300);
+    await shot(page, "zoom-25");
+
+    // Words still open with a tap.
+    await page.getByText("衣服", { exact: true }).click();
+    await expect(page.getByText("clothes")).toBeInViewport();
+    await shot(page, "zoom-word-popup");
+  });
+
+  test("zooming keeps your place", async ({ page }) => {
+    await page.goto("/levels/4");
+    await expect(levelHeading(page, 4)).toBeInViewport();
+    /** How far through Level 4 the top of the screen is, from 0 to 1. */
+    const place = () =>
+      page.locator("#level-4").evaluate((level) => {
+        const box = level.getBoundingClientRect();
+        return -box.top / box.height;
+      });
+    await page.locator("#level-4").evaluate((level) => {
+      const box = level.getBoundingClientRect();
+      window.scrollBy(0, box.top + box.height / 2);
+    });
+    await settings(page);
+    for (const zoom of ["25%", "50%", "100%"]) {
+      await zoomTo(page, zoom);
+      await expect.poll(place).toBeCloseTo(0.5, 1);
+    }
+  });
+});
+
 // ---------------------------------------------------------------------------
 // Known words page (/known)
 // ---------------------------------------------------------------------------

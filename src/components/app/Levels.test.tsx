@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { flush } from "solid-js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Revision } from "../../services/hsk";
-import { setRevision } from "../../state/config";
+import { setRevision, setZoom } from "../../state/config";
 import { setKnownWords } from "../../state/known";
 import { marking } from "../../state/levels";
 import { stubFetch } from "../../test/fetch";
@@ -70,6 +70,20 @@ describe("Levels", () => {
     renderLevels(9);
     await screen.findByText("衣服");
     expect(scrollIntoView).not.toHaveBeenCalled();
+  });
+
+  it("fits twice as many words next to each other at half the zoom", async () => {
+    renderLevels();
+    const tile = await screen.findByText("衣服");
+    const grid = tile.closest(".grid");
+    expect(grid).toHaveClass("grid-cols-4");
+    setZoom(50);
+    flush();
+    expect(grid).toHaveClass("grid-cols-8");
+    setZoom(25);
+    flush();
+    expect(grid).toHaveClass("grid-cols-16");
+    expect(tile.closest("[data-zoom]")).toHaveAttribute("data-zoom", "25");
   });
 
   it("stops marking when you leave the page", async () => {

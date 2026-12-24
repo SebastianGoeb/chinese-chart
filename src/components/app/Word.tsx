@@ -28,12 +28,12 @@ function Word(props: { word: HskWord }) {
 
   const fontSize = () => {
     if (chars() <= 2) {
-      return "1.5rem";
+      return "var(--tile-font-short)";
     }
     if (chars() <= 4) {
-      return "1rem";
+      return "var(--tile-font-medium)";
     }
-    return "0.75rem";
+    return "var(--tile-font-long)";
   };
 
   return (
@@ -41,14 +41,14 @@ function Word(props: { word: HskWord }) {
     // The browser searches every positioned or clipped element on each tap. With
     // 11,000 tiles that is slow, so a tile is only either when it has to be:
     // positioned to hold its open panel, clipped when the word may not fit.
-    <div class={["h-full w-full p-2", isOpen() && "relative"]}>
+    <div class={["h-full w-full p-(--tile-gap)", isOpen() && "relative"]}>
       {/* pill */}
       <div
         style={{
           "font-size": fontSize(),
         }}
         class={[
-          "flex h-16 w-full shrink-0 cursor-pointer items-center justify-center rounded-sm border p-2 font-kaiti whitespace-nowrap 2xl:py-4",
+          "flex h-(--tile-height) w-full shrink-0 cursor-pointer items-center justify-center rounded-sm border p-(--tile-padding) font-kaiti whitespace-nowrap",
           chars() >= 4 && "overflow-hidden",
           known()
             ? "border-slate-500 bg-slate-200"
@@ -64,7 +64,7 @@ function Word(props: { word: HskWord }) {
       {/* popup */}
       <Show when={isOpen()}>
         {/* z-30: on small screens the panel is a sheet above the bottom bar */}
-        <div class="fixed right-0 bottom-0 left-0 z-30 mt-2 h-56 items-stretch border border-stone-300 bg-white shadow-lg shadow-stone-500 lg:absolute lg:inset-auto lg:top-full lg:z-20 lg:min-w-64">
+        <div class="fixed right-0 bottom-0 left-0 z-30 mt-2 h-56 items-stretch border border-stone-300 bg-white shadow-lg shadow-stone-500 lg:absolute lg:inset-auto lg:top-full lg:left-(--panel-left) lg:z-20 lg:min-w-64">
           <svg
             viewBox="-40 0 40 10"
             xmlns="http://www.w3.org/2000/svg"

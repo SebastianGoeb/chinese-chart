@@ -37,13 +37,13 @@ describe("Word", () => {
   });
 
   it.each([
-    ["衣服", "1.5rem"],
-    ["一二三", "1rem"],
-    ["一二三四", "1rem"],
-    ["一二三四五", "0.75rem"],
-  ])("sizes %s at %s", (chinese, size) => {
+    ["衣服", "short"],
+    ["一二三", "medium"],
+    ["一二三四", "medium"],
+    ["一二三四五", "long"],
+  ])("gives %s the font size for %s words", (chinese, size) => {
     const { getByText } = render(() => <Word word={word(chinese)} />);
-    expect(getByText(chinese).style.fontSize).toBe(size);
+    expect(getByText(chinese).style.fontSize).toBe(`var(--tile-font-${size})`);
   });
 
   // Positioned or clipped tiles make every tap slow; there are 11,000 of them.

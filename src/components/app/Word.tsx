@@ -57,6 +57,7 @@ function Word(props: { word: HskWord }) {
             (known() ? "hover:bg-(--tile-known-hover)" : "hover:bg-bar"),
           isOpen() && "z-20",
         ]}
+        data-tile
         onClick={handleTap}
       >
         {props.word.chinese}

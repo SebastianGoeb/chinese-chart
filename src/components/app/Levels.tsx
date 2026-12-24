@@ -1,6 +1,14 @@
 import { useParams } from "@solidjs/router";
-import { For, Loading, Show, createMemo, onCleanup, onSettled } from "solid-js";
-import { getWordsTsv, groupWordsByLevel } from "../../services/hsk";
+import {
+  For,
+  Loading,
+  Show,
+  createEffect,
+  createMemo,
+  onCleanup,
+  onSettled,
+} from "solid-js";
+import { HskWord, getWordsTsv, groupWordsByLevel } from "../../services/hsk";
 import { revision, zoom } from "../../state/config";
 import { marking, openWord, setMarking, setOpenWord } from "../../state/levels";
 import Level from "./Level";
@@ -13,6 +21,26 @@ function ScrollToLevel() {
   onSettled(() => {
     document.querySelector(`#level-${params.level}`)?.scrollIntoView();
   });
+  return null;
+}
+
+/**
+ * The browser fetches the pieces of the font as their characters first show up.
+ * Fetch those for all words up front, after the ones on the screen: pieces that
+ * arrive while scrolling make it stutter, and offline they can't arrive at all.
+ */
+function LoadFont(props: { words: HskWord[] }) {
+  createEffect(
+    () => props.words,
+    (words) => {
+      void document.fonts.ready.then(() =>
+        document.fonts.load(
+          "1em 'LXGW WenKai'",
+          words.map((word) => word.chinese).join(""),
+        ),
+      );
+    },
+  );
   return null;
 }
 
@@ -33,9 +61,27 @@ function Levels() {
     }
   }
 
+  // Shows which tile is pressed. CSS has :active for this, but browsers don't
+  // reliably apply it to touches. When a touch turns into scrolling, the browser
+  // cancels the pointer.
+  let pressed: Element | null = null;
+  function press(e: PointerEvent) {
+    release();
+    pressed = (e.target as Element).closest("[data-tile]");
+    pressed?.setAttribute("data-pressed", "");
+  }
+  function release() {
+    pressed?.removeAttribute("data-pressed");
+    pressed = null;
+  }
+
   return (
     <>
       <div
+        onPointerDown={press}
+        onPointerUp={release}
+        onPointerOut={release}
+        onPointerCancel={release}
         onMouseDown={preventSelection}
         data-zoom={zoom()}
         class={[
@@ -54,6 +100,7 @@ function Levels() {
             )}
           </For>
           <ScrollToLevel />
+          <LoadFont words={words()} />
         </Loading>
       </div>
 

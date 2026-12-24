@@ -161,9 +161,10 @@ test.describe("Levels page", () => {
     await page.getByText("衣服", { exact: true }).click();
     await expect(page.getByText("yīfu")).toBeVisible();
     await expect(page.getByText("clothes")).toBeVisible();
-    await expect(
-      page.getByRole("checkbox", { name: "I know this word" }),
-    ).toBeChecked();
+    const checkbox = page.getByRole("checkbox", { name: "I know this word" });
+    await expect(checkbox).toBeChecked();
+    // Filled with the colour of known words, so the white tick is visible.
+    await expect(checkbox).toHaveCSS("background-color", "rgb(63, 125, 96)");
     await shot(page, "word-popup");
 
     // Anywhere outside the popup (the dimmed overlay) closes it again.

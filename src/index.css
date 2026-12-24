@@ -55,12 +55,19 @@
 @layer components {
   :is(input, select) {
     border-color: var(--color-line-strong);
-    background-color: var(--color-surface);
   }
 
   :is(input, select):focus {
-    border-color: var(--color-accent);
     --tw-ring-color: var(--color-accent);
+  }
+
+  /* A ticked checkbox is filled with its own text colour: leave that alone. */
+  :is(input:not([type="checkbox"]), select) {
+    background-color: var(--color-surface);
+  }
+
+  :is(input:not([type="checkbox"]), select):focus {
+    border-color: var(--color-accent);
   }
 }
 

@@ -71,7 +71,7 @@ describe("installable app", () => {
     expect(html).toContain(
       `<link rel="manifest" href="${base}manifest.webmanifest">`,
     );
-    expect(html).toContain('<meta name="theme-color" content="#f7fee7"');
+    expect(html).toContain('<meta name="theme-color" content="#f0e8d6"');
     expect(html).toContain(`<link rel="icon" href="${base}icon.svg"`);
     expect(html).toContain(
       `<link rel="apple-touch-icon" href="${base}apple-touch-icon-180x180.png">`,

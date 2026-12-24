@@ -355,6 +355,53 @@ test.describe("Levels page zoom", () => {
     await shot(page, "zoom-word-popup");
   });
 
+  test("at 5% every level is on one screen, filled as far as you know it", async ({
+    page,
+  }) => {
+    // Knows levels 1 and 2, 60% of level 3 and 25% of level 4.
+    const share: Record<number, number> = { 1: 1, 2: 1, 3: 0.6, 4: 0.25 };
+    const words = hskWords
+      .filter((w) => {
+        const level = hskWords.filter((x) => x.level === w.level);
+        return level.indexOf(w) < level.length * (share[w.level] ?? 0);
+      })
+      .map((w) => w.key);
+    await page.goto("/levels/1");
+    await page.evaluate(
+      ([key, words]) =>
+        localStorage.setItem(
+          key as string,
+          JSON.stringify({
+            format: "chinese-chart-known-words",
+            version: 1,
+            words,
+          }),
+        ),
+      [storageKey, words],
+    );
+    await page.reload();
+    await expect(levelHeading(page, 1)).toBeVisible();
+    await settings(page);
+    await zoomTo(page, "5%");
+    await settings(page);
+
+    await expect(
+      page.getByRole("img", { name: "300 of 300 words known" }),
+    ).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("img", { name: /of 5600/ })).toBeInViewport({
+      ratio: 0.99,
+    });
+    // The first title is not hidden behind the top bar.
+    const bar = (await page.getByRole("navigation").first().boundingBox())!;
+    const title = (await levelHeading(page, 1).boundingBox())!;
+    expect(title.y).toBeGreaterThanOrEqual(bar.y + bar.height - 1);
+    await expect(page.getByText("衣服", { exact: true })).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: "Mark words" }),
+    ).toBeDisabled();
+    await shot(page, "zoom-5");
+  });
+
   test("zooming keeps your place", async ({ page }) => {
     await page.goto("/levels/4");
     await expect(levelHeading(page, 4)).toBeInViewport();

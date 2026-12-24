@@ -2,6 +2,7 @@ import { render, screen } from "@solidjs/testing-library";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { zoom } from "../../state/config";
+import { marking, openWord, setMarking, setOpenWord } from "../../state/levels";
 import { resetState } from "../../test/reset-state";
 import Zoomer from "./Zoomer";
 
@@ -31,10 +32,24 @@ describe("Zoomer", () => {
     expect(zoom()).toBe(100);
     await press("25%");
     expect(zoom()).toBe(25);
+    await press("5%");
+    expect(zoom()).toBe(5);
     await press("50%");
     expect(zoom()).toBe(50);
     await press("100%");
     expect(zoom()).toBe(100);
+  });
+
+  it("stops marking and closes the open word at 5% only", async () => {
+    setMarking(true);
+    setOpenWord({ level: 1, no: 1 });
+    render(() => <Zoomer />);
+    await press("25%");
+    expect(marking()).toBe(true);
+    expect(openWord()).toEqual({ level: 1, no: 1 });
+    await press("5%");
+    expect(marking()).toBe(false);
+    expect(openWord()).toBeUndefined();
   });
 
   it("keeps the same part of the same level on top", async () => {

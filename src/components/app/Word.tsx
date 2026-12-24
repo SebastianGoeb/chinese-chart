@@ -51,9 +51,10 @@ function Word(props: { word: HskWord }) {
           "flex h-(--tile-height) w-full shrink-0 cursor-pointer items-center justify-center rounded-sm border p-(--tile-padding) font-kaiti whitespace-nowrap",
           chars() >= 4 && "overflow-hidden",
           known()
-            ? "border-slate-500 bg-slate-200"
-            : "border-slate-200 bg-slate-100",
-          !isOpen() && (known() ? "hover:bg-slate-300" : "hover:bg-slate-200"),
+            ? "border-emerald-600 bg-emerald-300"
+            : "border-slate-300 bg-slate-100",
+          !isOpen() &&
+            (known() ? "hover:bg-emerald-400" : "hover:bg-slate-200"),
           isOpen() && "z-20",
         ]}
         onClick={handleTap}

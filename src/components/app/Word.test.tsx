@@ -24,7 +24,7 @@ const word = (chinese: string, no = 1, sense = ""): HskWord => ({
 });
 
 describe("Word", () => {
-  it("is a dark tile when the word is known and a light one when it isn't", () => {
+  it("is a green tile when the word is known and a grey one when it isn't", () => {
     setKnownWords(new Set(["已学"]));
     const { getByText } = render(() => (
       <div>
@@ -32,7 +32,10 @@ describe("Word", () => {
         <Word word={word("没")} />
       </div>
     ));
-    expect(getByText("已学")).toHaveClass("bg-slate-200", "border-slate-500");
+    expect(getByText("已学")).toHaveClass(
+      "bg-emerald-300",
+      "border-emerald-600",
+    );
     expect(getByText("没")).toHaveClass("bg-slate-100");
   });
 
@@ -115,7 +118,7 @@ describe("Word", () => {
 
     await userEvent.click(getByRole("checkbox"));
     expect(knownWords()).toEqual(new Set(["衣服"]));
-    expect(getByText("衣服")).toHaveClass("bg-slate-200");
+    expect(getByText("衣服")).toHaveClass("bg-emerald-300");
 
     await userEvent.click(getByRole("checkbox"));
     expect(knownWords()).toEqual(new Set());
@@ -134,7 +137,7 @@ describe("Word", () => {
     await userEvent.click(first);
     await userEvent.click(getByRole("checkbox"));
     expect(knownWords()).toEqual(new Set(["点-measure word"]));
-    expect(first).toHaveClass("bg-slate-200");
+    expect(first).toHaveClass("bg-emerald-300");
     expect(second).toHaveClass("bg-slate-100");
   });
 
@@ -164,7 +167,7 @@ describe("Word", () => {
     await userEvent.click(getByText("衣服"));
     await userEvent.click(getByText("爱"));
     expect(knownWords()).toEqual(new Set(["衣服", "爱"]));
-    expect(getByText("衣服")).toHaveClass("bg-slate-200");
+    expect(getByText("衣服")).toHaveClass("bg-emerald-300");
 
     await userEvent.click(getByText("衣服"));
     expect(knownWords()).toEqual(new Set(["爱"]));

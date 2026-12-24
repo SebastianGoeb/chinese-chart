@@ -85,6 +85,15 @@ describe("LevelsSubnav", () => {
     expect(queryByText(/Tap words to mark/)).toBeNull();
   });
 
+  it("words can't be marked at 5%, where they are too small to tap", async () => {
+    const { getByRole } = render(() => <LevelsSubnav />);
+    const mark = getByRole("button", { name: "Mark words" });
+    expect(mark).toBeEnabled();
+    await userEvent.click(getByRole("button", { name: "Settings" }));
+    await userEvent.click(getByRole("button", { name: "5%" }));
+    expect(mark).toBeDisabled();
+  });
+
   it("the mark words button closes an open word", async () => {
     setOpenWord({ level: 1, no: 1 });
     const { getByRole } = render(() => <LevelsSubnav />);

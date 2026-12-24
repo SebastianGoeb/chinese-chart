@@ -1,8 +1,10 @@
 import { flush } from "solid-js";
 import { Zoom, setZoom, zoom } from "../../state/config";
+import { setMarking, setOpenWord } from "../../state/levels";
 import Multibutton, { MultibuttonOption } from "../library/Multibutton";
 
 const options: MultibuttonOption<Zoom>[] = [
+  { displayName: "5%", value: 5 },
   { displayName: "25%", value: 25 },
   { displayName: "50%", value: 50 },
   { displayName: "100%", value: 100 },
@@ -18,6 +20,11 @@ function zoomInPlace(value: Zoom) {
   );
   const before = level?.getBoundingClientRect();
   setZoom(value);
+  if (value === 5) {
+    // The squares can't be tapped, so there is nothing to mark or to look up.
+    setMarking(false);
+    setOpenWord(undefined);
+  }
   // Signal writes are batched; apply it now so the new height can be measured.
   flush();
   if (level && before && before.top < 0) {

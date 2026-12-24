@@ -86,6 +86,17 @@ describe("Levels", () => {
     expect(tile.closest("[data-zoom]")).toHaveAttribute("data-zoom", "25");
   });
 
+  it("shows a picture of each level instead of its words at 5%", async () => {
+    renderLevels();
+    await screen.findByText("衣服");
+    setZoom(5);
+    flush();
+    expect(screen.queryByText("衣服")).toBeNull();
+    expect(
+      screen.getAllByRole("img").map((e) => e.getAttribute("aria-label")),
+    ).toEqual(["1 of 1 words known", "0 of 1 words known"]);
+  });
+
   it("stops marking when you leave the page", async () => {
     const { unmount } = renderLevels();
     await screen.findByText("衣服");

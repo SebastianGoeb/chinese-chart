@@ -38,7 +38,11 @@ function Levels() {
       <div
         onMouseDown={preventSelection}
         data-zoom={zoom()}
-        class="mb-32 touch-manipulation px-4 md:px-16 lg:px-32 xl:px-64 2xl:px-64"
+        class={[
+          "mb-32 touch-manipulation px-4 md:px-16 lg:px-32 xl:px-64 2xl:px-64",
+          // the levels' own margin is too small here to clear the top bar
+          zoom() === 5 && "md:pt-3",
+        ]}
       >
         <Loading>
           <For each={levels()}>

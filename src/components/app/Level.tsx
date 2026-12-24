@@ -1,11 +1,12 @@
 import { sortBy } from "lodash";
 import murmur from "murmurhash3js";
-import { For, createMemo } from "solid-js";
+import { For, Show, createMemo } from "solid-js";
 import { fuzzyContainsWithScoring as fuzzyContainsScored } from "../../services/fuzzy";
 import { HskLevel, levelName } from "../../services/hsk";
 import { Zoom, zoom } from "../../state/config";
 import { knownWords } from "../../state/known";
 import { query } from "../../state/search";
+import Overview from "./Overview";
 import Word from "./Word";
 
 function removeAccents(str: string) {
@@ -13,7 +14,7 @@ function removeAccents(str: string) {
 }
 
 // Half the zoom fits twice as many words next to each other.
-const columns: Record<Zoom, string> = {
+const columns: Record<Exclude<Zoom, 5>, string> = {
   100: "grid-cols-4 md:grid-cols-6 lg:grid-cols-8",
   50: "grid-cols-8 md:grid-cols-12 lg:grid-cols-16",
   25: "grid-cols-16 md:grid-cols-24 lg:grid-cols-32",
@@ -46,16 +47,38 @@ function Level(props: { level: HskLevel }) {
         ) > 0.5,
     );
   };
+  const columnsAtZoom = () => {
+    const percent = zoom();
+    return percent === 5 ? undefined : columns[percent];
+  };
+
   return (
-    <div class="relative mt-4 mb-8 border border-stone-500">
-      <h2 class="sticky top-11 z-10 border-b border-stone-500 bg-white p-4 font-nunito text-2xl font-light">
+    <div
+      class={[
+        "relative border border-stone-500",
+        columnsAtZoom() ? "mt-4 mb-8" : "my-1",
+      ]}
+    >
+      <h2
+        class={[
+          "sticky top-11 z-10 border-b border-stone-500 bg-white font-nunito font-light",
+          columnsAtZoom() ? "p-4 text-2xl" : "px-1 text-sm",
+        ]}
+      >
         Level {levelName(props.level.level)} - {numWordsKnown()} /{" "}
         {totalWords()} -{((numWordsKnown() / totalWords()) * 100).toFixed(0)}%
       </h2>
 
-      <div class={["grid p-2", columns[zoom()]]}>
-        <For each={wordsFiltered()}>{(word) => <Word word={word}></Word>}</For>
-      </div>
+      <Show
+        when={columnsAtZoom()}
+        fallback={<Overview words={wordsFiltered()} />}
+      >
+        <div class={["grid p-2", columnsAtZoom()]}>
+          <For each={wordsFiltered()}>
+            {(word) => <Word word={word}></Word>}
+          </For>
+        </div>
+      </Show>
     </div>
   );
 }

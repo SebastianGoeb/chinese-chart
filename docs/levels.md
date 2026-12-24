@@ -141,6 +141,20 @@ Tap **Settings** and choose a **Zoom** to see more words at once, or bigger ones
 | **50%**                | 8                                   | 12     | 16       |
 | **25%**                | 16                                  | 24     | 32       |
 
+At **5%** the words turn into small squares, so you can see your progress in
+all levels at once:
+
+![Zoomed out to 5%: every level at once, computer](../e2e/__screenshots__/desktop/zoom-5.png)
+
+| Tablet                                                                                     | Phone                                                                                     |
+| ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| ![Zoomed out to 5%: every level at once, tablet](../e2e/__screenshots__/tablet/zoom-5.png) | ![Zoomed out to 5%: every level at once, phone](../e2e/__screenshots__/mobile/zoom-5.png) |
+
+- Every square is a word: green if you know it, grey if you don't. The words you
+  know come first, so a level that is one third green is one third learned.
+- The squares are too small to tap. **Mark words** is off until you zoom in.
+- The [filter](#filter) works here too: only the matching words are left.
+
 At 25% there are hundreds of words on the screen. They are tiny, but you can
 see at a glance how much of a level you know:
 
@@ -158,8 +172,9 @@ At 50% most words are still easy to read:
 | ----------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | ![Zoomed out to 50%, tablet](../e2e/__screenshots__/tablet/zoom-50.png) | ![Zoomed out to 50%, phone](../e2e/__screenshots__/mobile/zoom-50.png) |
 
-You stay at the same place in the list when you zoom, and tapping a word works
-the same at every zoom:
+You stay at the same place in the list when you zoom between 25%, 50% and 100%,
+and tapping a word works the same at each of them. At 5% the levels fit on
+most screens, so zooming in from there starts at the top.
 
 ![A word opened at 25%, computer](../e2e/__screenshots__/desktop/zoom-word-popup.png)
 

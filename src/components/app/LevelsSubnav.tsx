@@ -1,7 +1,7 @@
 import magnifyingGlass from "heroicons/24/outline/magnifying-glass.svg";
 import { Show, createSignal } from "solid-js";
 import { Revision, revisionNames } from "../../services/hsk";
-import { revision, setRevision } from "../../state/config";
+import { revision, setRevision, zoom } from "../../state/config";
 import { marking, setMarking, setOpenWord } from "../../state/levels";
 import { setQuery } from "../../state/search";
 import Multibutton, { MultibuttonOption } from "../library/Multibutton";
@@ -59,13 +59,13 @@ function LevelsSubnav() {
         <div class="border-t border-stone-500 bg-white">
           <div class="flex flex-col items-start gap-2 px-4 py-4 md:px-16 lg:px-32 xl:px-64 2xl:px-64">
             <h2 class="text-lg font-semibold">Settings</h2>
-            <div class="grid grid-cols-3 justify-items-start gap-4">
+            <div class="grid grid-cols-[auto_1fr] items-center justify-items-start gap-4">
               Zoom
-              <div class="col-span-2">
+              <div>
                 <Zoomer></Zoomer>
               </div>
               HSK
-              <div class="col-span-2">
+              <div>
                 <Multibutton
                   options={revisionOptions}
                   value={revision()}
@@ -114,7 +114,11 @@ function LevelsSubnav() {
           </button>
 
           <button
-            class={["px-8 py-2", marking() && "bg-rose-500 text-white"]}
+            class={[
+              "px-8 py-2 disabled:opacity-30",
+              marking() && "bg-rose-500 text-white",
+            ]}
+            disabled={zoom() === 5}
             aria-label="Mark words"
             aria-pressed={marking() ? "true" : "false"}
             onClick={toggleMarking}

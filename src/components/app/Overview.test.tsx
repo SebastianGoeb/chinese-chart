@@ -21,7 +21,7 @@ const words = ["一", "二", "三", "四"].map((chinese, i): HskWord => ({
 /** Each square in order: # is known, . is not. */
 const picture = (box: HTMLElement) =>
   [...box.children]
-    .map((e) => (e.classList.contains("bg-emerald-600") ? "#" : "."))
+    .map((e) => (e.classList.contains("bg-known") ? "#" : "."))
     .join("");
 
 describe("Overview", () => {

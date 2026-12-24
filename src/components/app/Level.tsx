@@ -55,13 +55,13 @@ function Level(props: { level: HskLevel }) {
   return (
     <div
       class={[
-        "relative border border-stone-500",
+        "relative border border-line-strong",
         columnsAtZoom() ? "mt-4 mb-8" : "my-1",
       ]}
     >
       <h2
         class={[
-          "sticky top-11 z-10 border-b border-stone-500 bg-white font-nunito font-light",
+          "sticky top-11 z-10 border-b border-line-strong bg-surface font-nunito font-light",
           columnsAtZoom() ? "p-4 text-2xl" : "px-1 text-sm",
         ]}
       >

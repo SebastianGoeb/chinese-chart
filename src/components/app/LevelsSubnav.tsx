@@ -35,7 +35,7 @@ function LevelsSubnav() {
   return (
     <div class="fixed right-0 bottom-0 left-0 z-20">
       <Show when={openMenu() === Menu.FILTER}>
-        <div class="border-t border-stone-500 bg-white">
+        <div class="border-t border-line-strong bg-surface">
           <div class="flex flex-col items-stretch gap-4 px-4 py-4 md:px-16 lg:px-32 xl:px-64 2xl:px-64">
             <h2 class="text-lg font-semibold">Filter</h2>
             <div class="relative grow">
@@ -56,7 +56,7 @@ function LevelsSubnav() {
       </Show>
 
       <Show when={openMenu() === Menu.SETTINGS}>
-        <div class="border-t border-stone-500 bg-white">
+        <div class="border-t border-line-strong bg-surface">
           <div class="flex flex-col items-start gap-2 px-4 py-4 md:px-16 lg:px-32 xl:px-64 2xl:px-64">
             <h2 class="text-lg font-semibold">Settings</h2>
             <div class="grid grid-cols-[auto_1fr] items-center justify-items-start gap-4">
@@ -81,12 +81,12 @@ function LevelsSubnav() {
       </Show>
 
       <Show when={marking()}>
-        <p class="border-t border-stone-500 bg-rose-500 px-4 py-2 text-center text-white">
+        <p class="border-t border-line-strong bg-accent px-4 py-2 text-center text-surface">
           Tap words to mark them known or unknown
         </p>
       </Show>
 
-      <nav class="flex border-t border-stone-500 bg-lime-100 px-4 pb-8 md:px-16 lg:px-32 xl:px-64 2xl:px-64">
+      <nav class="flex border-t border-line-strong bg-bar px-4 pb-8 md:px-16 lg:px-32 xl:px-64 2xl:px-64">
         {/* filter */}
 
         <div class="flex w-full items-center justify-around">
@@ -116,7 +116,7 @@ function LevelsSubnav() {
           <button
             class={[
               "px-8 py-2 disabled:opacity-30",
-              marking() && "bg-rose-500 text-white",
+              marking() && "bg-accent text-surface",
             ]}
             disabled={zoom() === 5}
             aria-label="Mark words"

@@ -23,7 +23,7 @@ function Overview(props: { words: HskWord[] }) {
           <div
             class={[
               "mr-px mb-px h-[3px] md:h-[5px] lg:h-1",
-              isWordKnown(word.key) ? "bg-emerald-600" : "bg-slate-300",
+              isWordKnown(word.key) ? "bg-known" : "bg-line",
             ]}
           ></div>
         )}

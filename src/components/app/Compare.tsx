@@ -142,7 +142,7 @@ function Compare() {
         <button
           aria-label="Swap datasets"
           onClick={() => swapDatasets()}
-          class="rounded-full bg-lime-300 p-3 shadow-md hover:bg-lime-200 active:shadow-xl"
+          class="rounded-full border border-line-strong bg-bar p-3 shadow-md hover:bg-line active:shadow-xl"
         >
           <img src={ArrowPath} class="h-5 w-5"></img>
         </button>
@@ -162,7 +162,7 @@ function Compare() {
 
       {/* table */}
       <Loading>
-        <table class="mt-4 w-full border border-stone-500 text-right">
+        <table class="mt-4 w-full border border-line-strong bg-surface text-right">
           <thead>
             <tr>
               <th></th>
@@ -180,7 +180,7 @@ function Compare() {
                   <th class="p-2 lg:p-4 2xl:p-8">{aGroup?.name ?? "n/a"}</th>
                   <For each={[...datasetB(), undefined]}>
                     {(bGroup) => (
-                      <td class="border border-stone-500 p-2 lg:p-4 2xl:p-8">
+                      <td class="border border-line-strong p-2 lg:p-4 2xl:p-8">
                         {
                           crossProduct().get(aGroup?.name + "-" + bGroup?.name)
                             ?.length

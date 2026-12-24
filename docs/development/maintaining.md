@@ -70,6 +70,9 @@ in step.
    | ![Description, tablet](../e2e/__screenshots__/tablet/my-screenshot.png) | ![Description, mobile](../e2e/__screenshots__/mobile/my-screenshot.png) |
    ```
 
+   On the Levels tab only the words near the screen are on the page. Use
+   `scrollToWord` in a test to get to another one.
+
 4. Run `npm test`. It tells you if a link or screenshot is missing.
 
 ## Run the checks

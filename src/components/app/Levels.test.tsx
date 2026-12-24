@@ -72,17 +72,21 @@ describe("Levels", () => {
     expect(scrollIntoView).not.toHaveBeenCalled();
   });
 
-  it("fits twice as many words next to each other at half the zoom", async () => {
+  it("loads the font for every word, so none is missing offline", async () => {
+    const load = vi.spyOn(document.fonts, "load");
+    renderLevels();
+    await screen.findByText("衣服");
+    expect(load).toHaveBeenCalledExactlyOnceWith(
+      "1em 'LXGW WenKai'",
+      "爱好衣服",
+    );
+  });
+
+  it("sizes the tiles by the zoom", async () => {
     renderLevels();
     const tile = await screen.findByText("衣服");
-    const grid = tile.closest(".grid");
-    expect(grid).toHaveClass("grid-cols-4");
-    setZoom(50);
-    flush();
-    expect(grid).toHaveClass("grid-cols-8");
     setZoom(25);
     flush();
-    expect(grid).toHaveClass("grid-cols-16");
     expect(tile.closest("[data-zoom]")).toHaveAttribute("data-zoom", "25");
   });
 

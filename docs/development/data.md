@@ -14,8 +14,9 @@ The app is a PWA, configured in `vite.config.ts`:
   time from `public/icon.svg` (see `pwa-assets.config.ts`); don't commit PNGs.
 - The service worker saves the app shell and the HSK lists on install. The
   Subtlex list and the font subsets are large, so they are saved on first use
-  (the `on-demand` cache). A new data file in `public/` is saved on install
-  only if `globPatterns` lists it.
+  (the `on-demand` cache). The Levels tab asks for the font of all its words
+  right away, not only of those on the screen. A new data file in `public/` is
+  saved on install only if `globPatterns` lists it.
 - `scripts/pwa.test.ts` builds the app and checks the manifest, icons and what
   is saved; it backs [Install the app](../install.md).
 

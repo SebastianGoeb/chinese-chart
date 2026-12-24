@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { HskLevel, HskWord } from "../../services/hsk";
 import { setKnownWords } from "../../state/known";
 import { setQuery } from "../../state/search";
+import { firstLayout } from "../../test/layout";
 import { resetState } from "../../test/reset-state";
 import Level from "./Level";
 
@@ -46,9 +47,10 @@ describe("Level", () => {
     );
   });
 
-  it("shows every word when the filter is blank", () => {
+  it("shows every word when the filter is blank", async () => {
     setQuery("  ");
     const { getAllByText } = render(() => <Level level={level} />);
+    await firstLayout();
     expect(
       getAllByText(/./, { selector: ".font-kaiti" }).map((e) => e.textContent),
     ).toHaveLength(4);
@@ -61,9 +63,10 @@ describe("Level", () => {
     ["pinyin with accents", "ǎn", ["安排"]],
     ["upper case", "CLOTHES", ["衣服"]],
     ["nothing", "zzz", []],
-  ])("filters by %s (%s)", (_name, query, expected) => {
+  ])("filters by %s (%s)", async (_name, query, expected) => {
     setQuery(query);
     const { queryByText } = render(() => <Level level={level} />);
+    await firstLayout();
     const shown = level.words
       .map((w) => w.chinese)
       .filter((chinese) => queryByText(chinese, { exact: true }));

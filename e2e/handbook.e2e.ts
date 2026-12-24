@@ -80,6 +80,21 @@ const shot = (page: Page, name: string) =>
 const levelHeading = (page: Page, level: number | string) =>
   page.getByRole("heading", { level: 2, name: new RegExp(`^Level ${level} `) });
 
+/** The tile of a word. Only words near the screen are on the page. */
+const wordTile = (page: Page, level: number | string, word: string) =>
+  levelHeading(page, level)
+    .locator("xpath=..")
+    .getByText(word, { exact: true });
+
+/** Scrolls down, half a screen at a time, until the word is on the page. */
+const scrollToWord = (page: Page, level: number | string, word: string) =>
+  expect(async () => {
+    if ((await wordTile(page, level, word).count()) === 0) {
+      await page.evaluate(() => window.scrollBy(0, innerHeight / 2));
+    }
+    await expect(wordTile(page, level, word)).toBeAttached({ timeout: 100 });
+  }).toPass({ intervals: [0], timeout: 20_000 });
+
 // ---------------------------------------------------------------------------
 // Navigation
 // ---------------------------------------------------------------------------
@@ -149,8 +164,67 @@ test.describe("Levels page", () => {
   }) => {
     await page.goto("/levels/1");
     await expect(levelHeading(page, 1)).toContainText("/ 300");
-    await expect(page.getByText("爱好", { exact: true })).toBeAttached();
     await shot(page, "level-1");
+
+    // Every one of them passes by when scrolling through the level.
+    const seen = new Set<string>();
+    const words = hskWords.filter((w) => w.level === 1).map((w) => w.chinese);
+    await expect(async () => {
+      const tiles = levelHeading(page, 1).locator("xpath=..");
+      for (const word of await tiles.locator(".font-kaiti").allTextContents()) {
+        seen.add(word);
+      }
+      await page.evaluate(() => window.scrollBy(0, innerHeight / 2));
+      expect(words.filter((word) => !seen.has(word))).toEqual([]);
+    }).toPass({ intervals: [50], timeout: 20_000 });
+  });
+
+  test("scrolling far and fast fills the screen, with few tiles on the page", async ({
+    page,
+  }) => {
+    await page.goto("/levels/1");
+    await expect(levelHeading(page, 1)).toBeVisible();
+    const tiles = page.locator(".font-kaiti");
+    /** How many of 9 points across the screen have a word under them. */
+    const filled = () =>
+      page.evaluate(() => {
+        const box = document.querySelector("#level-7 .grid")!.parentElement!;
+        const { left, width } = box.getBoundingClientRect();
+        return [0.3, 0.5, 0.7].flatMap((y) =>
+          [0.2, 0.5, 0.8].filter((x) =>
+            // a point can be in the gap between tiles: look a bit around it
+            [0, 10, 20, 30].some((d) =>
+              document
+                .elementsFromPoint(left + width * x + d, innerHeight * y + d)
+                .some((element) => element.classList.contains("font-kaiti")),
+            ),
+          ),
+        ).length;
+      });
+
+    // 10 screens per frame for a second, then stop in the middle of 7–9.
+    await page.evaluate(async () => {
+      for (let i = 0; i < 60; i++) {
+        window.scrollBy(0, innerHeight * 10 * (i % 20 < 10 ? 1 : -1));
+        await new Promise(requestAnimationFrame);
+      }
+      const level = document.querySelector("#level-7")!;
+      window.scrollTo(0, level.getBoundingClientRect().top + scrollY + 20_000);
+    });
+    await expect.poll(filled).toBe(9);
+    expect(await tiles.count()).toBeLessThan(500);
+  });
+
+  test("an open word stays open when you scroll away and back", async ({
+    page,
+  }) => {
+    await page.goto("/levels/1");
+    await page.getByText("衣服", { exact: true }).click();
+    await page.evaluate(() => window.scrollBy(0, 20_000));
+    await expect(levelHeading(page, 1)).not.toBeInViewport();
+    await expect(page.getByText("clothes")).toBeAttached();
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(page.getByText("clothes")).toBeInViewport();
   });
 
   test("tapping a word opens its pinyin and meaning, tapping away closes it", async ({
@@ -184,7 +258,8 @@ test.describe("Levels page", () => {
     const before = knownRows(2, 1);
     await expect(levelHeading(page, 2)).toContainText(` ${before} / `);
 
-    await page.getByText(word, { exact: true }).click();
+    await scrollToWord(page, 2, word);
+    await wordTile(page, 2, word).click();
     await page.getByRole("checkbox", { name: "I know this word" }).check();
     await expect(levelHeading(page, 2)).toContainText(` ${before + 1} / `);
     await shot(page, "word-checked");
@@ -192,7 +267,8 @@ test.describe("Levels page", () => {
     // It is remembered after reloading the page.
     await page.reload();
     await expect(levelHeading(page, 2)).toContainText(` ${before + 1} / `);
-    await page.getByText(word, { exact: true }).click();
+    await scrollToWord(page, 2, word);
+    await wordTile(page, 2, word).click();
     await page.getByRole("checkbox", { name: "I know this word" }).uncheck();
     await expect(levelHeading(page, 2)).toContainText(` ${before} / `);
   });
@@ -246,10 +322,8 @@ test.describe("Levels page", () => {
     await expect(levelHeading(page, 2)).toContainText(` ${before} / `);
 
     // Level 1 is all known, and that includes its 点, but this one is not.
-    const tile = levelHeading(page, 2)
-      .locator("xpath=..")
-      .getByText(second.chinese, { exact: true });
-    await tile.click();
+    await scrollToWord(page, 2, second.chinese);
+    await wordTile(page, 2, second.chinese).click();
     await expect(page.getByText(`· ${second.sense}`)).toBeVisible();
     await expect(
       page.getByRole("checkbox", { name: "I know this word" }),

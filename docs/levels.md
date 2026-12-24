@@ -29,6 +29,12 @@ known in each of them.
 official list, so a word's position says nothing about how hard it is. The order
 is the same every time.
 
+**Scrolling.** You can scroll as fast as you like. If the words can't keep up,
+you see empty tiles for a moment, and they fill in as you slow down.
+
+> **Known limitation:** your browser's own "find in page" only finds words near
+> the part you are looking at. Use the [filter](#filter) to search all of them.
+
 **Jumping to a level.** Tapping a level on the [HSK tab](hsk.md#open-a-level)
 opens this tab at that level.
 

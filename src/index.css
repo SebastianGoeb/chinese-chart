@@ -90,6 +90,11 @@
     --tile-known-hover: var(--color-known-50);
   }
 
+  /* on the element with the sizes, since a variable inherits as a fixed value */
+  [data-zoom] {
+    --row-height: calc(var(--tile-height) + 2 * var(--tile-gap));
+  }
+
   [data-zoom="50"] {
     --tile-height: 2rem;
     --tile-gap: 0.125rem;
@@ -113,5 +118,22 @@
     --tile-known: var(--color-known-25);
     --tile-known-hover: var(--color-known-line);
     --panel-left: calc(50% - 65px);
+  }
+}
+
+/*
+  Empty tiles, drawn as one repeating background. They show for a moment when
+  you scroll faster than the words can follow. Each is a bit smaller than the
+  real tile, which hides it.
+*/
+@layer components {
+  .tile-placeholders {
+    --inset: calc(var(--tile-gap) + 2px);
+    background-image: conic-gradient(
+      from 90deg at calc(2 * var(--inset)) calc(2 * var(--inset)),
+      var(--color-bar) 25%,
+      transparent 0
+    );
+    background-position: calc(-1 * var(--inset)) calc(-1 * var(--inset));
   }
 }

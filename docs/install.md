@@ -26,8 +26,8 @@ Two things are saved the first time you use them, so open them once while
 you're online:
 
 - **The Subtlex list on the [Compare](compare.md) tab.**
-- **The Chinese fonts.** Until they're saved, words show in your device's own
-  font.
+- **The Chinese font**, when you open the [Levels](levels.md) tab. Until it's
+  saved, words show in your device's own font.
 
 ## Updates
 

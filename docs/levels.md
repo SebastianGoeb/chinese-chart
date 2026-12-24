@@ -131,9 +131,47 @@ level, not just the matches. The filter stays on when you close the box.
 > **Known limitation:** when you reopen the box it is empty even though the
 > filter is still on. To clear the filter, type any character and delete it.
 
+## Settings: zoom
+
+Tap **Settings** and choose a **Zoom** to see more words at once, or bigger ones:
+
+| Zoom                   | Words next to each other on a phone | Tablet | Computer |
+| ---------------------- | ----------------------------------- | ------ | -------- |
+| **100%** (the default) | 4                                   | 6      | 8        |
+| **50%**                | 8                                   | 12     | 16       |
+| **25%**                | 16                                  | 24     | 32       |
+
+At 25% there are hundreds of words on the screen. They are tiny, but you can
+see at a glance how much of a level you know:
+
+![Zoomed out to 25%, computer](../e2e/__screenshots__/desktop/zoom-25.png)
+
+| Tablet                                                                  | Phone                                                                  |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| ![Zoomed out to 25%, tablet](../e2e/__screenshots__/tablet/zoom-25.png) | ![Zoomed out to 25%, phone](../e2e/__screenshots__/mobile/zoom-25.png) |
+
+At 50% most words are still easy to read:
+
+![Zoomed out to 50%, computer](../e2e/__screenshots__/desktop/zoom-50.png)
+
+| Tablet                                                                  | Phone                                                                  |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| ![Zoomed out to 50%, tablet](../e2e/__screenshots__/tablet/zoom-50.png) | ![Zoomed out to 50%, phone](../e2e/__screenshots__/mobile/zoom-50.png) |
+
+You stay at the same place in the list when you zoom, and tapping a word works
+the same at every zoom:
+
+![A word opened at 25%, computer](../e2e/__screenshots__/desktop/zoom-word-popup.png)
+
+| Tablet                                                                             | Phone                                                                             |
+| ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| ![A word opened at 25%, tablet](../e2e/__screenshots__/tablet/zoom-word-popup.png) | ![A word opened at 25%, phone](../e2e/__screenshots__/mobile/zoom-word-popup.png) |
+
+The choice is not remembered: when you reload the page it is back on **100%**.
+
 ## Settings: HSK 2.0 or HSK 3.0
 
-Tap Settings to open the settings panel. **HSK** chooses which word list you
+In the same panel, **HSK** chooses which word list you
 see:
 
 - **HSK 3.0** (the default): the current list, from the 2025 syllabus that the

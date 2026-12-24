@@ -1,7 +1,7 @@
 import { useParams } from "@solidjs/router";
 import { For, Loading, Show, createMemo, onCleanup, onSettled } from "solid-js";
 import { getWordsTsv, groupWordsByLevel } from "../../services/hsk";
-import { revision } from "../../state/config";
+import { revision, zoom } from "../../state/config";
 import { marking, openWord, setMarking, setOpenWord } from "../../state/levels";
 import Level from "./Level";
 import LevelsSubnav from "./LevelsSubnav";
@@ -37,6 +37,7 @@ function Levels() {
     <>
       <div
         onMouseDown={preventSelection}
+        data-zoom={zoom()}
         class="mb-32 touch-manipulation px-4 md:px-16 lg:px-32 xl:px-64 2xl:px-64"
       >
         <Loading>

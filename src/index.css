@@ -38,3 +38,42 @@
     border-color: var(--color-gray-200, currentcolor);
   }
 }
+
+/*
+  The sizes of the word tiles at each zoom. They are set once around all levels
+  and inherited, so zooming does not have to update 11,000 tiles one by one.
+  Fonts shrink less than the tiles do, to stay readable: small tiles give up
+  their gaps and padding instead.
+*/
+@layer base {
+  :root {
+    --tile-height: 4rem;
+    --tile-gap: 0.5rem;
+    --tile-padding: 0.5rem;
+    --tile-font-short: 1.5rem; /* 1-2 characters */
+    --tile-font-medium: 1rem; /* 3-4 characters */
+    --tile-font-long: 0.75rem; /* 5 or more */
+    --panel-left: 0.5rem;
+  }
+
+  [data-zoom="50"] {
+    --tile-height: 2rem;
+    --tile-gap: 0.125rem;
+    --tile-padding: 0;
+    --tile-font-short: 1.0625rem;
+    --tile-font-medium: 0.5625rem;
+    --tile-font-long: 0.4375rem;
+    /* put the panel's arrow, 65px from its left edge, under the small tile */
+    --panel-left: calc(50% - 65px);
+  }
+
+  [data-zoom="25"] {
+    --tile-height: 1.125rem;
+    --tile-gap: 1px;
+    --tile-padding: 0;
+    --tile-font-short: 0.5rem;
+    --tile-font-medium: 0.28125rem;
+    --tile-font-long: 0.21875rem;
+    --panel-left: calc(50% - 65px);
+  }
+}

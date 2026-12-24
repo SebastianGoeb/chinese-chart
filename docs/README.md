@@ -24,11 +24,11 @@ words.
 
 The bar at the top has three tabs:
 
-| Tab                   | Use it to                                                                                                      |
-| --------------------- | -------------------------------------------------------------------------------------------------------------- |
-| [HSK](hsk.md)         | Pick a level.                                                                                                  |
-| [Levels](levels.md)   | Browse every word, see how many you know, look words up, filter, and switch between the old and new HSK lists. |
-| [Compare](compare.md) | See how two word lists overlap, for example HSK levels against the most common words in film subtitles.        |
+| Tab                   | Use it to                                                                                                            |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| [HSK](hsk.md)         | Pick a level.                                                                                                        |
+| [Levels](levels.md)   | Browse every word, see how many you know, look words up, filter, zoom, and switch between the old and new HSK lists. |
+| [Compare](compare.md) | See how two word lists overlap, for example HSK levels against the most common words in film subtitles.              |
 
 Where the word lists and their English meanings come from is on the
 [Credits](credits.md) page. Your known words are set on the [Known words](known-words.md) page, which you

@@ -137,3 +137,24 @@
     background-position: calc(-1 * var(--inset)) calc(-1 * var(--inset));
   }
 }
+
+/*
+  A pressed tile sinks in at once, even in a quick tap, and springs back on
+  release. Only the size is animated: colours also change when a tile is reused
+  for another word, which must not fade. This is a rule and not a set of classes
+  because every class makes reusing a tile slower.
+*/
+@layer components {
+  [data-tile] {
+    transition: scale 200ms ease-out;
+  }
+
+  [data-tile][data-pressed] {
+    transition-duration: 0s;
+    filter: brightness(0.93);
+
+    @media (prefers-reduced-motion: no-preference) {
+      scale: 0.85;
+    }
+  }
+}

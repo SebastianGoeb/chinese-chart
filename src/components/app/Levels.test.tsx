@@ -101,6 +101,26 @@ describe("Levels", () => {
     ).toEqual(["1 of 1 words known", "0 of 1 words known"]);
   });
 
+  it.each([
+    ["you let go", "pointerUp"],
+    ["you move off it", "pointerOut"],
+    ["it turns into scrolling", "pointerCancel"],
+  ] as const)("shows a tile as pressed until %s", async (_name, end) => {
+    renderLevels();
+    const tile = await screen.findByText("衣服");
+    fireEvent.pointerDown(tile);
+    expect(tile).toHaveAttribute("data-pressed");
+    fireEvent[end](tile);
+    expect(tile).not.toHaveAttribute("data-pressed");
+  });
+
+  it("shows nothing as pressed when you touch next to the tiles", async () => {
+    const { container } = renderLevels();
+    await screen.findByText("衣服");
+    fireEvent.pointerDown(screen.getAllByRole("heading")[0]);
+    expect(container.querySelector("[data-pressed]")).toBeNull();
+  });
+
   it("stops marking when you leave the page", async () => {
     const { unmount } = renderLevels();
     await screen.findByText("衣服");

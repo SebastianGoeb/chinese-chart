@@ -61,9 +61,27 @@ function Levels() {
     }
   }
 
+  // Shows which tile is pressed. CSS has :active for this, but browsers don't
+  // reliably apply it to touches. When a touch turns into scrolling, the browser
+  // cancels the pointer.
+  let pressed: Element | null = null;
+  function press(e: PointerEvent) {
+    release();
+    pressed = (e.target as Element).closest("[data-tile]");
+    pressed?.setAttribute("data-pressed", "");
+  }
+  function release() {
+    pressed?.removeAttribute("data-pressed");
+    pressed = null;
+  }
+
   return (
     <>
       <div
+        onPointerDown={press}
+        onPointerUp={release}
+        onPointerOut={release}
+        onPointerCancel={release}
         onMouseDown={preventSelection}
         data-zoom={zoom()}
         class={[

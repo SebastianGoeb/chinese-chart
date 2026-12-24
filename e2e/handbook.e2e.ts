@@ -306,6 +306,57 @@ test.describe("Levels page", () => {
     await expect(levelHeading(page, 1)).toContainText("297 / 300");
   });
 
+  test("a tile sinks in while pressed, and changes only on release", async ({
+    page,
+    hasTouch,
+  }) => {
+    await page.goto("/levels/1");
+    await page.getByRole("button", { name: "Mark words" }).click();
+    const tile = page.getByText("衣服", { exact: true });
+    const box = (await tile.boundingBox())!;
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+
+    // A finger on tablet and phone, the mouse on the computer.
+    const cdp = await page.context().newCDPSession(page);
+    const touch = (
+      type: "touchStart" | "touchMove" | "touchEnd",
+      touchPoints: { x: number; y: number }[],
+    ) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints });
+    const press = async () => {
+      if (hasTouch) {
+        await touch("touchStart", [{ x, y }]);
+      } else {
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+      }
+    };
+    const release = () => (hasTouch ? touch("touchEnd", []) : page.mouse.up());
+    const slideAway = async () => {
+      for (const moved of [20, 60, 100, 140]) {
+        if (hasTouch) {
+          await touch("touchMove", [{ x, y: y - moved }]);
+        } else {
+          await page.mouse.move(x, y - moved);
+        }
+      }
+    };
+
+    await press();
+    await expect(tile).toHaveCSS("scale", "0.85");
+    await expect(levelHeading(page, 1)).toContainText("300 / 300");
+    await release();
+    await expect(tile).toHaveCSS("scale", "none");
+    await expect(levelHeading(page, 1)).toContainText("299 / 300");
+
+    // Moving away, or scrolling, before letting go changes nothing.
+    await press();
+    await expect(tile).toHaveCSS("scale", "0.85");
+    await slideAway();
+    await expect(tile).toHaveCSS("scale", "none");
+    await release();
+    await expect(levelHeading(page, 1)).toContainText("299 / 300");
+  });
+
   test("words that share a headword are known one by one", async ({ page }) => {
     // 点 is a measure word in Level 1 and a verb in Level 2: two words.
     const second = hskWords.find(

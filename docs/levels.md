@@ -100,6 +100,8 @@ marks it as known, and another tap marks it as unknown again.
 
 - The button and a line above the bar are red while it is on. Tap **Mark words**
   again to turn it off, so a tap looks a word up again.
+- A tile sinks in when you touch it and changes when you let go. If you touched
+  the wrong one, slide your finger away before letting go.
 - Every tap is saved right away.
 - It works together with the [filter](#filter), so you can mark just the matches.
 - It turns itself off when you go to another tab.

@@ -35,8 +35,9 @@ function WordGrid(props: { words: HskWord[] }) {
       }
     >
       {(row) => (
+        // The background hides the empty tiles behind a pressed, smaller tile.
         <div
-          class="grid h-full"
+          class="grid h-full bg-paper"
           style={{
             "grid-template-columns": `repeat(${columns()}, minmax(0, 1fr))`,
           }}

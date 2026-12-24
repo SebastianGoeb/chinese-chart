@@ -9,7 +9,7 @@ const renderAt = async (location: string) => {
 };
 
 const active = (name: string) =>
-  screen.getByRole("link", { name }).classList.contains("border-b-rose-500");
+  screen.getByRole("link", { name }).classList.contains("border-b-accent");
 
 describe("Topnav", () => {
   it("links to the three screens", async () => {

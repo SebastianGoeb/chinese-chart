@@ -24,7 +24,7 @@ const word = (chinese: string, no = 1, sense = ""): HskWord => ({
 });
 
 describe("Word", () => {
-  it("is a dark tile when the word is known and a light one when it isn't", () => {
+  it("is a green tile when the word is known and a plain one when it isn't", () => {
     setKnownWords(new Set(["已学"]));
     const { getByText } = render(() => (
       <div>
@@ -32,8 +32,11 @@ describe("Word", () => {
         <Word word={word("没")} />
       </div>
     ));
-    expect(getByText("已学")).toHaveClass("bg-slate-200", "border-slate-500");
-    expect(getByText("没")).toHaveClass("bg-slate-100");
+    expect(getByText("已学")).toHaveClass(
+      "bg-(--tile-known)",
+      "border-known-line",
+    );
+    expect(getByText("没")).toHaveClass("bg-surface");
   });
 
   it.each([
@@ -115,11 +118,11 @@ describe("Word", () => {
 
     await userEvent.click(getByRole("checkbox"));
     expect(knownWords()).toEqual(new Set(["衣服"]));
-    expect(getByText("衣服")).toHaveClass("bg-slate-200");
+    expect(getByText("衣服")).toHaveClass("bg-(--tile-known)");
 
     await userEvent.click(getByRole("checkbox"));
     expect(knownWords()).toEqual(new Set());
-    expect(getByText("衣服")).toHaveClass("bg-slate-100");
+    expect(getByText("衣服")).toHaveClass("bg-surface");
   });
 
   it("keeps the senses of one headword apart", async () => {
@@ -134,8 +137,8 @@ describe("Word", () => {
     await userEvent.click(first);
     await userEvent.click(getByRole("checkbox"));
     expect(knownWords()).toEqual(new Set(["点-measure word"]));
-    expect(first).toHaveClass("bg-slate-200");
-    expect(second).toHaveClass("bg-slate-100");
+    expect(first).toHaveClass("bg-(--tile-known)");
+    expect(second).toHaveClass("bg-surface");
   });
 
   it("shows the sense next to the pinyin, unless the sense is the pinyin", async () => {
@@ -164,17 +167,17 @@ describe("Word", () => {
     await userEvent.click(getByText("衣服"));
     await userEvent.click(getByText("爱"));
     expect(knownWords()).toEqual(new Set(["衣服", "爱"]));
-    expect(getByText("衣服")).toHaveClass("bg-slate-200");
+    expect(getByText("衣服")).toHaveClass("bg-(--tile-known)");
 
     await userEvent.click(getByText("衣服"));
     expect(knownWords()).toEqual(new Set(["爱"]));
-    expect(getByText("衣服")).toHaveClass("bg-slate-100");
+    expect(getByText("衣服")).toHaveClass("bg-surface");
     expect(queryByRole("checkbox")).toBeNull();
   });
 
   it("treats every word as unknown before the first setup", () => {
     setKnownWordsSignal(undefined);
     const { getByText } = render(() => <Word word={word("衣服")} />);
-    expect(getByText("衣服")).toHaveClass("bg-slate-100");
+    expect(getByText("衣服")).toHaveClass("bg-surface");
   });
 });

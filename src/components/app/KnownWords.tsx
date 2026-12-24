@@ -150,7 +150,7 @@ function KnownWords() {
         </Show>
 
         <button
-          class="rounded-sm bg-rose-500 px-6 py-3 text-white"
+          class="rounded-sm bg-accent px-6 py-3 text-surface"
           onClick={applyLevel}
         >
           Apply
@@ -165,13 +165,13 @@ function KnownWords() {
         </p>
         <div class="flex gap-4">
           <button
-            class="border border-stone-500 px-6 py-3"
+            class="border border-line-strong bg-surface px-6 py-3"
             onClick={exportWords}
           >
             Export
           </button>
           <button
-            class="border border-stone-500 px-6 py-3"
+            class="border border-line-strong bg-surface px-6 py-3"
             onClick={() => fileInput.click()}
           >
             Import
@@ -192,7 +192,7 @@ function KnownWords() {
           />
         </div>
         <Show when={backupError()}>
-          <p role="alert" class="text-rose-700">
+          <p role="alert" class="text-accent">
             That file is not an HSK Chart backup.
           </p>
         </Show>

@@ -17,7 +17,7 @@ function Words() {
           {(level) => (
             <a
               class={[
-                "flex h-48 w-full cursor-pointer items-center justify-center rounded-xl border border-slate-500 bg-slate-200 text-[8rem] font-extrabold text-slate-700 hover:bg-slate-300",
+                "flex h-48 w-full cursor-pointer items-center justify-center rounded-xl border border-line-strong bg-surface text-[8rem] font-extrabold text-ink hover:bg-bar",
                 // The advanced band is one big list: give it a whole row.
                 level === advancedLevel && "col-span-full",
               ]}

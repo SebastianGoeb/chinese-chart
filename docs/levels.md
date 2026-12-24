@@ -17,7 +17,7 @@ Each level is a box with a title and a grid of words.
 300 words, which is 100%. Levels 7 to 9 are one list, titled `Level 7–9`. The title stays at the top while you scroll through the
 level.
 
-**The words.** A dark, outlined tile is a word you know. A light tile is one
+**The words.** A green tile is a word you know. A plain tile is one
 you haven't learned yet.
 
 **What counts as known.** The words you told the app about: your level when you
@@ -47,7 +47,7 @@ pinyin.
 - On a computer the details appear just below the word. On a tablet or phone
   they appear in a panel at the bottom.
 - Tick **I know this word** (or untick it) to change the word. The tile turns
-  dark when you know it, and the level's count updates. The whole row is the
+  green when you know it, and the level's count updates. The whole row is the
   tap target, so it's easy to hit on a phone.
 - The rest of the page is dimmed. Tap the dimmed area, or the word again, to
   close the details.
@@ -150,7 +150,7 @@ all levels at once:
 | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
 | ![Zoomed out to 5%: every level at once, tablet](../e2e/__screenshots__/tablet/zoom-5.png) | ![Zoomed out to 5%: every level at once, phone](../e2e/__screenshots__/mobile/zoom-5.png) |
 
-- Every square is a word: green if you know it, grey if you don't. The words you
+- Every square is a word: green if you know it, pale if you don't. The words you
   know come first, so a level that is one third green is one third learned.
 - The squares are too small to tap. **Mark words** is off until you zoom in.
 - The [filter](#filter) works here too: only the matching words are left.

@@ -13,29 +13,61 @@
   --font-nunito: "Nunito Variable", sans-serif;
   --font-kaiti: "LXGW WenKai", serif;
 
-  --color-burgundy: #93032e;
-  --color-buff: #c69f89;
-  --color-moss-green-0: #fffded;
-  --color-moss-green-light: #a6a15e;
-  --color-moss-green: #84894a;
-  --color-brunswick-green: #034c3c;
+  /*
+    The only colours in the app. Each has one job:
+    neutrals for everything at rest, accent for what is active or can be
+    pressed, known for the words you know and nothing else.
+  */
+  --color-*: initial;
+  --color-paper: #faf6ec; /* page */
+  --color-surface: #fffefa; /* cards and panels on the page */
+  --color-bar: #f0e8d6; /* top and bottom bar */
+  --color-line: #d9cfbc;
+  --color-line-strong: #8c8170;
+  --color-ink: #2d2823;
+  --color-ink-muted: #6b6257;
+  --color-accent: #b5402f;
+  --color-known: #3f7d60;
+  --color-known-line: #7eaa90;
+  /* Small areas of colour look paler, so the tint deepens as tiles shrink. */
+  --color-known-100: #cfe2d4;
+  --color-known-50: #bcd8c5;
+  --color-known-25: #a3c8b1;
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: var(--color-line);
+  }
+
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    accent-color: var(--color-accent);
+  }
+}
+
+/* The forms plugin has its own greys and blues. */
+@layer components {
+  :is(input, select) {
+    border-color: var(--color-line-strong);
+  }
+
+  :is(input, select):focus {
+    --tw-ring-color: var(--color-accent);
+  }
+
+  /* A ticked checkbox is filled with its own text colour: leave that alone. */
+  :is(input:not([type="checkbox"]), select) {
+    background-color: var(--color-surface);
+  }
+
+  :is(input:not([type="checkbox"]), select):focus {
+    border-color: var(--color-accent);
   }
 }
 
@@ -54,6 +86,8 @@
     --tile-font-medium: 1rem; /* 3-4 characters */
     --tile-font-long: 0.75rem; /* 5 or more */
     --panel-left: 0.5rem;
+    --tile-known: var(--color-known-100);
+    --tile-known-hover: var(--color-known-50);
   }
 
   [data-zoom="50"] {
@@ -63,6 +97,8 @@
     --tile-font-short: 1.0625rem;
     --tile-font-medium: 0.5625rem;
     --tile-font-long: 0.4375rem;
+    --tile-known: var(--color-known-50);
+    --tile-known-hover: var(--color-known-25);
     /* put the panel's arrow, 65px from its left edge, under the small tile */
     --panel-left: calc(50% - 65px);
   }
@@ -74,6 +110,8 @@
     --tile-font-short: 0.5rem;
     --tile-font-medium: 0.28125rem;
     --tile-font-long: 0.21875rem;
+    --tile-known: var(--color-known-25);
+    --tile-known-hover: var(--color-known-line);
     --panel-left: calc(50% - 65px);
   }
 }

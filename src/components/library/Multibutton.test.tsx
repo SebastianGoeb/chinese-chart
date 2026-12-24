@@ -12,8 +12,8 @@ it("highlights the selected option only", () => {
   const { getByRole } = render(() => (
     <Multibutton options={options} value={2} onChange={() => {}} />
   ));
-  expect(getByRole("button", { name: "High" })).toHaveClass("bg-rose-500");
-  expect(getByRole("button", { name: "Low" })).toHaveClass("bg-white");
+  expect(getByRole("button", { name: "High" })).toHaveClass("bg-accent");
+  expect(getByRole("button", { name: "Low" })).toHaveClass("bg-surface");
 });
 
 it("reports the value of the clicked option", async () => {

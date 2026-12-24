@@ -24,8 +24,8 @@ export default defineConfig({
         description:
           "Study Mandarin vocabulary: browse every HSK word, see which ones you know, and compare the HSK lists with word frequencies.",
         // The colours of the top bar, so the window frame blends in.
-        theme_color: "#f7fee7",
-        background_color: "#f7fee7",
+        theme_color: "#f0e8d6",
+        background_color: "#faf6ec",
         display: "standalone",
         start_url: "/",
         scope: "/",

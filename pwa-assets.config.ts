@@ -5,7 +5,7 @@ import {
 
 // The brand colour of public/icon.svg. The padded icons (maskable, Apple) are
 // filled with it so they look like the plain one.
-const background = "#f43f5e";
+const background = "#b5402f";
 
 export default defineConfig({
   headLinkOptions: { preset: "2023" },

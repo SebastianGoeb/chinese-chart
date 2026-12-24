@@ -35,6 +35,25 @@ every run. If the app and the handbook disagree, a test fails.
 3. Review the changed images as diffs in the pull request on github.com.
 4. Update the prose next to them if the behaviour changed.
 
+## Colours
+
+All colours are defined once, in the `@theme` block of `src/index.css`, and each
+has one job. Tailwind's own colours are switched off, so a class such as
+`bg-red-500` does nothing.
+
+| Colour                    | Use it for                                              |
+| ------------------------- | ------------------------------------------------------- |
+| `paper`, `surface`, `bar` | The page, the cards and panels on it, the two bars      |
+| `line`, `line-strong`     | Outlines of quiet things, outlines of boxes and buttons |
+| `ink`, `ink-muted`        | Text                                                    |
+| `accent` (seal red)       | What is active or is the main action, and errors        |
+| `known`, `known-*` (jade) | Words the user knows, and nothing else                  |
+
+The `known-*` tints get deeper as the tiles get smaller, because small areas of
+colour look paler. `scripts/theme.test.ts` checks that text stays readable. The
+app icon and the browser bar repeat `accent` and `bar`; the same test keeps them
+in step.
+
 ## Add a screen or flow
 
 1. Add a test to `e2e/handbook.e2e.ts`: assert something readable

@@ -51,9 +51,10 @@ function Word(props: { word: HskWord }) {
           "flex h-(--tile-height) w-full shrink-0 cursor-pointer items-center justify-center rounded-sm border p-(--tile-padding) font-kaiti whitespace-nowrap",
           chars() >= 4 && "overflow-hidden",
           known()
-            ? "border-slate-500 bg-slate-200"
-            : "border-slate-200 bg-slate-100",
-          !isOpen() && (known() ? "hover:bg-slate-300" : "hover:bg-slate-200"),
+            ? "border-known-line bg-(--tile-known)"
+            : "border-line bg-surface",
+          !isOpen() &&
+            (known() ? "hover:bg-(--tile-known-hover)" : "hover:bg-bar"),
           isOpen() && "z-20",
         ]}
         onClick={handleTap}
@@ -64,21 +65,21 @@ function Word(props: { word: HskWord }) {
       {/* popup */}
       <Show when={isOpen()}>
         {/* z-30: on small screens the panel is a sheet above the bottom bar */}
-        <div class="fixed right-0 bottom-0 left-0 z-30 mt-2 h-56 items-stretch border border-stone-300 bg-white shadow-lg shadow-stone-500 lg:absolute lg:inset-auto lg:top-full lg:left-(--panel-left) lg:z-20 lg:min-w-64">
+        <div class="fixed right-0 bottom-0 left-0 z-30 mt-2 h-56 items-stretch border border-line-strong bg-surface shadow-lg shadow-ink/40 lg:absolute lg:inset-auto lg:top-full lg:left-(--panel-left) lg:z-20 lg:min-w-64">
           <svg
             viewBox="-40 0 40 10"
             xmlns="http://www.w3.org/2000/svg"
-            class="absolute bottom-full left-0 hidden h-[10px] w-[90px] fill-white stroke-stone-300 lg:block"
+            class="absolute bottom-full left-0 hidden h-[10px] w-[90px] fill-surface stroke-line-strong lg:block"
           >
             <path d="M -40 10 C -10 10 -4 4 0 0 C 4 4 10 10 40 10" />
           </svg>
 
-          <div class="w-full border-b border-stone-300 p-2 font-semibold">
+          <div class="w-full border-b border-line-strong p-2 font-semibold">
             {props.word.pinyin}
             <Show
               when={props.word.sense && props.word.sense !== props.word.pinyin}
             >
-              <span class="font-normal text-stone-500">
+              <span class="font-normal text-ink-muted">
                 {" "}
                 · {props.word.sense}
               </span>
@@ -87,10 +88,10 @@ function Word(props: { word: HskWord }) {
           <div class="p-2">{props.word.english}</div>
 
           {/* The whole row is the tap target, so it is easy to hit on a phone. */}
-          <label class="absolute right-0 bottom-0 left-0 flex cursor-pointer items-center gap-4 border-t border-stone-300 p-4">
+          <label class="absolute right-0 bottom-0 left-0 flex cursor-pointer items-center gap-4 border-t border-line-strong p-4">
             <input
               type="checkbox"
-              class="h-8 w-8 cursor-pointer rounded-sm text-rose-500"
+              class="h-8 w-8 cursor-pointer rounded-sm text-known"
               checked={known()}
               onChange={(e) =>
                 setWordKnown(props.word.key, e.currentTarget.checked)

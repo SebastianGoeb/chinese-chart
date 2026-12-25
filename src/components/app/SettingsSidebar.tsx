@@ -58,23 +58,26 @@ function SettingsSidebar(props: { ref: (dialog: HTMLDialogElement) => void }) {
           </button>
         </div>
 
+        <a href="/known" class="underline" onClick={() => dialog.close()}>
+          Known words: set my level, back up
+        </a>
+
+        {/* These two change nothing on the other tabs: say where to look. */}
+        <h3 class="border-t border-line pt-6 font-semibold">Levels tab</h3>
+
         <div class="flex flex-col items-start gap-2">
-          <h3>Zoom</h3>
+          <h4>Zoom</h4>
           <Zoomer></Zoomer>
         </div>
 
         <div class="flex flex-col items-start gap-2">
-          <h3>HSK</h3>
+          <h4>HSK</h4>
           <Multibutton
             options={revisionOptions}
             value={revision()}
             onChange={(value) => setRevision(value)}
           ></Multibutton>
         </div>
-
-        <a href="/known" class="underline">
-          Known words: set my level, back up
-        </a>
       </div>
     </dialog>
   );

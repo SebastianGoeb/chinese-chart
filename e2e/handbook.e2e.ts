@@ -119,6 +119,22 @@ test.describe("navigation", () => {
   });
 });
 
+test("the settings open from every tab", async ({ page }) => {
+  for (const url of ["/words", "/levels/1", "/compare", "/known"]) {
+    await page.goto(url);
+    await page.getByRole("button", { name: "Settings", exact: true }).click();
+    await expect(page.getByRole("dialog", { name: "Settings" })).toBeVisible();
+  }
+});
+
+test("the top bar fits on a small phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/words");
+  await expect(
+    page.getByRole("button", { name: "Settings", exact: true }),
+  ).toBeInViewport({ ratio: 1 });
+});
+
 // ---------------------------------------------------------------------------
 // HSK page (/words)
 // ---------------------------------------------------------------------------
@@ -656,6 +672,7 @@ test.describe("Known words page", () => {
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await page.getByRole("link", { name: /Known words/ }).click();
     await expect(page).toHaveURL("/known");
+    await expect(page.getByRole("dialog")).toBeHidden();
     await expect(page.getByText(/You know/)).toBeVisible();
     await shot(page, "known-words");
 

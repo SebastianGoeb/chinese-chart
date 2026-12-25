@@ -1,4 +1,5 @@
 import { screen } from "@solidjs/testing-library";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { renderAt as renderRoutesAt } from "../../test/router";
 import Topnav from "./Topnav";
@@ -38,4 +39,16 @@ describe("Topnav", () => {
     const underlined = ["HSK", "Levels", "Compare"].filter(active);
     expect(underlined).toEqual([current]);
   });
+
+  it.each(["/words", "/levels/1", "/compare", "/known"])(
+    "at %s the gear opens the settings",
+    async (location) => {
+      await renderAt(location);
+      expect(screen.queryByRole("dialog")).toBeNull();
+      await userEvent.click(screen.getByRole("button", { name: "Settings" }));
+      expect(
+        screen.getByRole("dialog", { name: "Settings" }),
+      ).toBeInTheDocument();
+    },
+  );
 });

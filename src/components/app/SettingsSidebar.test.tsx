@@ -55,11 +55,12 @@ describe("SettingsSidebar", () => {
     expect(dialog.open).toBe(true);
   });
 
-  it("links to the known words page", () => {
-    renderOpen();
-    expect(screen.getByRole("link", { name: /Known words/ })).toHaveAttribute(
-      "href",
-      "/known",
-    );
+  it("links to the known words page, and closes on the way there", async () => {
+    const dialog = renderOpen();
+    const link = screen.getByRole("link", { name: /Known words/ });
+    expect(link).toHaveAttribute("href", "/known");
+    link.addEventListener("click", (e) => e.preventDefault()); // jsdom can't
+    await userEvent.click(link);
+    expect(dialog.open).toBe(false);
   });
 });

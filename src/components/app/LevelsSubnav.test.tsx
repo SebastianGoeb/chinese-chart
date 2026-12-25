@@ -1,6 +1,8 @@
 import { render } from "@solidjs/testing-library";
 import userEvent from "@testing-library/user-event";
+import { flush } from "solid-js";
 import { beforeEach, describe, expect, it } from "vitest";
+import { setZoom } from "../../state/config";
 import { marking, openWord, setOpenWord } from "../../state/levels";
 import { query } from "../../state/search";
 import { resetState } from "../../test/reset-state";
@@ -11,10 +13,9 @@ beforeEach(resetState);
 const heading = (name: string) => ({ level: 2, name });
 
 describe("LevelsSubnav", () => {
-  it("starts with the filter and the settings closed", () => {
+  it("starts with the filter closed", () => {
     const { queryByRole } = render(() => <LevelsSubnav />);
     expect(queryByRole("heading", heading("Filter"))).toBeNull();
-    expect(queryByRole("dialog")).toBeNull();
   });
 
   it("the filter button opens and closes the filter panel", async () => {
@@ -23,19 +24,6 @@ describe("LevelsSubnav", () => {
     expect(getByRole("heading", heading("Filter"))).toBeInTheDocument();
     await userEvent.click(getByRole("button", { name: "Filter" }));
     expect(queryByRole("heading", heading("Filter"))).toBeNull();
-  });
-
-  it("the settings button opens the settings sidebar", async () => {
-    const { getByRole } = render(() => <LevelsSubnav />);
-    await userEvent.click(getByRole("button", { name: "Settings" }));
-    expect(getByRole("dialog", { name: "Settings" })).toBeInTheDocument();
-  });
-
-  it("the filter stays open behind the settings", async () => {
-    const { getByRole } = render(() => <LevelsSubnav />);
-    await userEvent.click(getByRole("button", { name: "Filter" }));
-    await userEvent.click(getByRole("button", { name: "Settings" }));
-    expect(getByRole("heading", heading("Filter"))).toBeInTheDocument();
   });
 
   it("typing in the filter sets the search query", async () => {
@@ -64,12 +52,12 @@ describe("LevelsSubnav", () => {
     expect(queryByText(/Tap words to mark/)).toBeNull();
   });
 
-  it("words can't be marked at 5%, where they are too small to tap", async () => {
+  it("words can't be marked at 5%, where they are too small to tap", () => {
     const { getByRole } = render(() => <LevelsSubnav />);
     const mark = getByRole("button", { name: "Mark words" });
     expect(mark).toBeEnabled();
-    await userEvent.click(getByRole("button", { name: "Settings" }));
-    await userEvent.click(getByRole("button", { name: "5%" }));
+    setZoom(5);
+    flush();
     expect(mark).toBeDisabled();
   });
 

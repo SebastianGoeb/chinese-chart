@@ -1,30 +1,13 @@
 import magnifyingGlass from "heroicons/24/outline/magnifying-glass.svg";
 import { Show, createSignal } from "solid-js";
-import { Revision, revisionNames } from "../../services/hsk";
-import { revision, setRevision, zoom } from "../../state/config";
+import { zoom } from "../../state/config";
 import { marking, setMarking, setOpenWord } from "../../state/levels";
 import { setQuery } from "../../state/search";
-import Multibutton, { MultibuttonOption } from "../library/Multibutton";
-import Zoomer from "./Zoomer";
-
-const revisionOptions: MultibuttonOption<Revision>[] = [
-  {
-    displayName: revisionNames[Revision.OLD],
-    value: Revision.OLD,
-  },
-  {
-    displayName: revisionNames[Revision.NEW],
-    value: Revision.NEW,
-  },
-];
-
-enum Menu {
-  FILTER,
-  SETTINGS,
-}
+import SettingsSidebar from "./SettingsSidebar";
 
 function LevelsSubnav() {
-  const [openMenu, setOpenMenu] = createSignal<Menu | undefined>(undefined);
+  const [filterOpen, setFilterOpen] = createSignal(false);
+  let settings!: HTMLDialogElement;
 
   function toggleMarking() {
     // An open word dims the page and would swallow the first tap.
@@ -34,7 +17,7 @@ function LevelsSubnav() {
 
   return (
     <div class="fixed right-0 bottom-0 left-0 z-20">
-      <Show when={openMenu() === Menu.FILTER}>
+      <Show when={filterOpen()}>
         <div class="border-t border-line-strong bg-surface">
           <div class="flex flex-col items-stretch gap-4 px-4 py-4 md:px-16 lg:px-32 xl:px-64 2xl:px-64">
             <h2 class="text-lg font-semibold">Filter</h2>
@@ -55,31 +38,6 @@ function LevelsSubnav() {
         </div>
       </Show>
 
-      <Show when={openMenu() === Menu.SETTINGS}>
-        <div class="border-t border-line-strong bg-surface">
-          <div class="flex flex-col items-start gap-2 px-4 py-4 md:px-16 lg:px-32 xl:px-64 2xl:px-64">
-            <h2 class="text-lg font-semibold">Settings</h2>
-            <div class="grid grid-cols-[auto_1fr] items-center justify-items-start gap-4">
-              Zoom
-              <div>
-                <Zoomer></Zoomer>
-              </div>
-              HSK
-              <div>
-                <Multibutton
-                  options={revisionOptions}
-                  value={revision()}
-                  onChange={(value) => setRevision(value)}
-                ></Multibutton>
-              </div>
-            </div>
-            <a href="/known" class="underline">
-              Known words: set my level, back up
-            </a>
-          </div>
-        </div>
-      </Show>
-
       <Show when={marking()}>
         <p class="border-t border-line-strong bg-accent px-4 py-2 text-center text-surface">
           Tap words to mark them known or unknown
@@ -93,9 +51,7 @@ function LevelsSubnav() {
           <button
             class="px-8 py-2"
             aria-label="Filter"
-            onClick={() =>
-              setOpenMenu(openMenu() !== Menu.FILTER ? Menu.FILTER : undefined)
-            }
+            onClick={() => setFilterOpen(!filterOpen())}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -142,11 +98,8 @@ function LevelsSubnav() {
           <button
             class="px-8 py-2"
             aria-label="Settings"
-            onClick={() =>
-              setOpenMenu(
-                openMenu() !== Menu.SETTINGS ? Menu.SETTINGS : undefined,
-              )
-            }
+            aria-haspopup="dialog"
+            onClick={() => settings.showModal()}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -170,6 +123,8 @@ function LevelsSubnav() {
           </button>
         </div>
       </nav>
+
+      <SettingsSidebar ref={(dialog) => (settings = dialog)} />
     </div>
   );
 }

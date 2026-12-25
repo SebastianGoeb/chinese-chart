@@ -423,8 +423,9 @@ test.describe("Levels page", () => {
     await page.goto("/levels/1");
     await expect(levelHeading(page, 1)).toContainText("/ 300");
 
-    await page.getByRole("button", { name: "Settings" }).click();
-    await expect(page.getByRole("heading", { name: "Settings" })).toBeVisible();
+    await page.getByRole("button", { name: "Settings", exact: true }).click();
+    const sidebar = page.getByRole("dialog", { name: "Settings" });
+    await expect(sidebar).toBeInViewport({ ratio: 1 });
     await shot(page, "settings-open");
 
     await page.getByRole("button", { name: "HSK 2.0", exact: true }).click();
@@ -433,12 +434,36 @@ test.describe("Levels page", () => {
 
     await page.getByRole("button", { name: "HSK 3.0", exact: true }).click();
     await expect(levelHeading(page, 1)).toContainText("/ 300");
+    await expect(sidebar).toBeVisible();
+  });
+
+  test("the settings close with the cross, Escape or a tap next to them", async ({
+    page,
+  }) => {
+    await page.goto("/levels/1");
+    const sidebar = page.getByRole("dialog", { name: "Settings" });
+    const closeWith = {
+      cross: () => page.getByRole("button", { name: "Close settings" }).click(),
+      escape: () => page.keyboard.press("Escape"),
+      // The left edge is never covered, and there is a word under this point.
+      tapNextToIt: () => page.mouse.click(30, 200),
+    };
+    for (const close of Object.values(closeWith)) {
+      await page.getByRole("button", { name: "Settings", exact: true }).click();
+      await expect(sidebar).toBeVisible();
+      await close();
+      await expect(sidebar).toBeHidden();
+    }
+    // The tap only closed the settings, it did not open the word.
+    await expect(page.getByRole("checkbox")).toHaveCount(0);
   });
 });
 
 test.describe("Levels page zoom", () => {
   const settings = (page: Page) =>
-    page.getByRole("button", { name: "Settings" }).click();
+    page.getByRole("button", { name: "Settings", exact: true }).click();
+  const closeSettings = (page: Page) =>
+    page.getByRole("button", { name: "Close settings" }).click();
   const zoomTo = (page: Page, zoom: string) =>
     page.getByRole("button", { name: zoom, exact: true }).click();
 
@@ -464,12 +489,12 @@ test.describe("Levels page zoom", () => {
     await settings(page);
     await zoomTo(page, "50%");
     expect((await countWords(page)).perRow).toBe(perRow * 2);
-    await settings(page);
+    await closeSettings(page);
     await shot(page, "zoom-50");
 
     await settings(page);
     await zoomTo(page, "25%");
-    await settings(page);
+    await closeSettings(page);
     const words = await countWords(page);
     expect(words.perRow).toBe(perRow * 4);
     expect(words.onScreen).toBeGreaterThan(300);
@@ -509,7 +534,7 @@ test.describe("Levels page zoom", () => {
     await expect(levelHeading(page, 1)).toBeVisible();
     await settings(page);
     await zoomTo(page, "5%");
-    await settings(page);
+    await closeSettings(page);
 
     await expect(
       page.getByRole("img", { name: "300 of 300 words known" }),
@@ -628,7 +653,7 @@ test.describe("Known words page", () => {
 
   test("merging adds a level to the words you know", async ({ page }) => {
     await page.goto("/levels/1");
-    await page.getByRole("button", { name: "Settings" }).click();
+    await page.getByRole("button", { name: "Settings", exact: true }).click();
     await page.getByRole("link", { name: /Known words/ }).click();
     await expect(page).toHaveURL("/known");
     await expect(page.getByText(/You know/)).toBeVisible();

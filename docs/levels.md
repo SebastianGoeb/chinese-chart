@@ -109,7 +109,7 @@ marks it as known, and another tap marks it as unknown again.
 ## Filter
 
 The bar at the bottom has three buttons: **Filter** (magnifying glass),
-[**Mark words**](#mark-many-words-quickly) (check mark) and **Settings** (gear). Tap Filter to open a box above the bar. Tap the button
+[**Mark words**](#mark-many-words-quickly) (check mark) and [**Settings**](#settings) (gear). Tap Filter to open a box above the bar. Tap the button
 again to close it.
 
 ![The filter box, still empty, computer](../e2e/__screenshots__/desktop/filter-open.png)
@@ -139,9 +139,25 @@ level, not just the matches. The filter stays on when you close the box.
 > **Known limitation:** when you reopen the box it is empty even though the
 > filter is still on. To clear the filter, type any character and delete it.
 
+## Settings
+
+Tap **Settings** (the gear in the bar at the bottom) to open a sidebar on the
+right. It has the [zoom](#settings-zoom), the
+[HSK list](#settings-hsk-20-or-hsk-30) and a link to
+[Known words](known-words.md), where you set your level and back up your words.
+
+![The settings sidebar, computer](../e2e/__screenshots__/desktop/settings-open.png)
+
+| Tablet                                                                           | Phone                                                                           |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| ![The settings sidebar, tablet](../e2e/__screenshots__/tablet/settings-open.png) | ![The settings sidebar, phone](../e2e/__screenshots__/mobile/settings-open.png) |
+
+The words change behind it as you choose. To close it, tap the cross or anywhere
+next to the sidebar, or press Escape.
+
 ## Settings: zoom
 
-Tap **Settings** and choose a **Zoom** to see more words at once, or bigger ones:
+Choose a **Zoom** to see more words at once, or bigger ones:
 
 | Zoom                   | Words next to each other on a phone | Tablet | Computer |
 | ---------------------- | ----------------------------------- | ------ | -------- |
@@ -194,18 +210,12 @@ The choice is not remembered: when you reload the page it is back on **100%**.
 
 ## Settings: HSK 2.0 or HSK 3.0
 
-In the same panel, **HSK** chooses which word list you
+**HSK** chooses which word list you
 see:
 
 - **HSK 3.0** (the default): the current list, from the 2025 syllabus that the
   exam follows. It has 11,000 words: levels 1–6 and one list for levels 7–9.
 - **HSK 2.0**: the previous list, 5,000 words in six levels.
-
-![The settings panel with HSK 3.0 selected, computer](../e2e/__screenshots__/desktop/settings-open.png)
-
-| Tablet                                                                                               | Phone                                                                                               |
-| ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| ![The settings panel with HSK 3.0 selected, tablet](../e2e/__screenshots__/tablet/settings-open.png) | ![The settings panel with HSK 3.0 selected, phone](../e2e/__screenshots__/mobile/settings-open.png) |
 
 The words change right away. The levels are different sizes too: Level 1 has 300
 words in HSK 3.0 and 150 in HSK 2.0.
@@ -222,6 +232,3 @@ when it is the same word, with the same Chinese and the same label. That is so
 for 4,850 of HSK 2.0's 5,000 words. 148 words are only in HSK 2.0 and are not
 in HSK 3.0, and two repeated words (过 and 对) are labelled differently, so
 those few stay unticked in the other list.
-
-Settings also links to [Known words](known-words.md), where you set your level
-and back up your words.

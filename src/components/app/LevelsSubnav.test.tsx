@@ -1,8 +1,6 @@
 import { render } from "@solidjs/testing-library";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
-import { Revision } from "../../services/hsk";
-import { revision, zoom } from "../../state/config";
 import { marking, openWord, setOpenWord } from "../../state/levels";
 import { query } from "../../state/search";
 import { resetState } from "../../test/reset-state";
@@ -13,10 +11,10 @@ beforeEach(resetState);
 const heading = (name: string) => ({ level: 2, name });
 
 describe("LevelsSubnav", () => {
-  it("starts with both panels closed", () => {
+  it("starts with the filter and the settings closed", () => {
     const { queryByRole } = render(() => <LevelsSubnav />);
     expect(queryByRole("heading", heading("Filter"))).toBeNull();
-    expect(queryByRole("heading", heading("Settings"))).toBeNull();
+    expect(queryByRole("dialog")).toBeNull();
   });
 
   it("the filter button opens and closes the filter panel", async () => {
@@ -27,20 +25,17 @@ describe("LevelsSubnav", () => {
     expect(queryByRole("heading", heading("Filter"))).toBeNull();
   });
 
-  it("the settings button opens and closes the settings panel", async () => {
-    const { getByRole, queryByRole } = render(() => <LevelsSubnav />);
+  it("the settings button opens the settings sidebar", async () => {
+    const { getByRole } = render(() => <LevelsSubnav />);
     await userEvent.click(getByRole("button", { name: "Settings" }));
-    expect(getByRole("heading", heading("Settings"))).toBeInTheDocument();
-    await userEvent.click(getByRole("button", { name: "Settings" }));
-    expect(queryByRole("heading", heading("Settings"))).toBeNull();
+    expect(getByRole("dialog", { name: "Settings" })).toBeInTheDocument();
   });
 
-  it("opening one panel replaces the other", async () => {
-    const { getByRole, queryByRole } = render(() => <LevelsSubnav />);
+  it("the filter stays open behind the settings", async () => {
+    const { getByRole } = render(() => <LevelsSubnav />);
     await userEvent.click(getByRole("button", { name: "Filter" }));
     await userEvent.click(getByRole("button", { name: "Settings" }));
-    expect(queryByRole("heading", heading("Filter"))).toBeNull();
-    expect(getByRole("heading", heading("Settings"))).toBeInTheDocument();
+    expect(getByRole("heading", heading("Filter"))).toBeInTheDocument();
   });
 
   it("typing in the filter sets the search query", async () => {
@@ -48,22 +43,6 @@ describe("LevelsSubnav", () => {
     await userEvent.click(getByRole("button", { name: "Filter" }));
     await userEvent.type(getByRole("textbox"), "hobby");
     expect(query()).toBe("hobby");
-  });
-
-  it("the settings switch between the old and the new HSK list", async () => {
-    const { getByRole } = render(() => <LevelsSubnav />);
-    await userEvent.click(getByRole("button", { name: "Settings" }));
-    await userEvent.click(getByRole("button", { name: "HSK 2.0" }));
-    expect(revision()).toBe(Revision.OLD);
-    await userEvent.click(getByRole("button", { name: "HSK 3.0" }));
-    expect(revision()).toBe(Revision.NEW);
-  });
-
-  it("the settings have the zoom", async () => {
-    const { getByRole } = render(() => <LevelsSubnav />);
-    await userEvent.click(getByRole("button", { name: "Settings" }));
-    await userEvent.click(getByRole("button", { name: "25%" }));
-    expect(zoom()).toBe(25);
   });
 
   it("the mark words button turns marking on and off, with a hint while it is on", async () => {
@@ -99,14 +78,5 @@ describe("LevelsSubnav", () => {
     const { getByRole } = render(() => <LevelsSubnav />);
     await userEvent.click(getByRole("button", { name: "Mark words" }));
     expect(openWord()).toBeUndefined();
-  });
-
-  it("the settings link to the known words page", async () => {
-    const { getByRole } = render(() => <LevelsSubnav />);
-    await userEvent.click(getByRole("button", { name: "Settings" }));
-    expect(getByRole("link", { name: /Known words/ })).toHaveAttribute(
-      "href",
-      "/known",
-    );
   });
 });

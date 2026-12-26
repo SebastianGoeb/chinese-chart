@@ -28,8 +28,7 @@ function SettingsSidebar(props: { ref: (dialog: HTMLDialogElement) => void }) {
       // The content covers the whole dialog, so a click on the dialog itself
       // is one on the dimmed page next to it.
       onClick={(e) => e.target === dialog && dialog.close()}
-      // The page is only dimmed a little: you watch it change as you choose.
-      class="fixed inset-y-0 right-0 left-auto h-dvh max-h-none w-80 max-w-[85vw] border-l border-line-strong bg-surface text-ink transition-transform duration-200 backdrop:bg-ink/25 motion-safe:starting:open:translate-x-full"
+      class="fixed inset-y-0 right-0 left-auto h-dvh max-h-none w-80 max-w-[85vw] border-l border-line-strong bg-surface text-ink transition-transform duration-200 backdrop:bg-dimmed motion-safe:starting:open:translate-x-full"
     >
       <div class="flex h-full flex-col gap-6 overflow-y-auto overscroll-contain p-4 pb-8">
         <div class="flex items-center justify-between">

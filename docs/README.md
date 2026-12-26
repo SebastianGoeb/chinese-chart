@@ -22,7 +22,8 @@ words.
 | --------------------------------------------------------------- | -------------------------------------------------------------- |
 | ![The HSK tab, tablet](../e2e/__screenshots__/tablet/words.png) | ![The HSK tab, phone](../e2e/__screenshots__/mobile/words.png) |
 
-The bar at the top has three tabs:
+The bar at the top has three tabs, and a gear that opens the
+[settings](settings.md):
 
 | Tab                   | Use it to                                                                                                            |
 | --------------------- | -------------------------------------------------------------------------------------------------------------------- |
@@ -32,4 +33,4 @@ The bar at the top has three tabs:
 
 Where the word lists and their English meanings come from is on the
 [Credits](credits.md) page. Your known words are set on the [Known words](known-words.md) page, which you
-reach from the Levels tab's settings.
+reach from the settings.

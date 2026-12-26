@@ -27,7 +27,7 @@ over; see [Settings](levels.md#settings-hsk-20-or-hsk-30).
 
 ## Change your level later
 
-Open the page again from **Settings** (the gear on the Levels tab), then
+Open the page again from the [settings](settings.md) (the gear at the top right), then
 **Known words**.
 
 ![The Known words page for someone who already knows words, computer](../e2e/__screenshots__/desktop/known-words.png)

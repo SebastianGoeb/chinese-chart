@@ -148,8 +148,8 @@ describe("Levels", () => {
     await userEvent.click(await screen.findByText("衣服"));
     expect(screen.getByText("clothes")).toBeInTheDocument();
 
-    await userEvent.click(container.querySelector(".opacity-50")!);
+    await userEvent.click(container.querySelector(".bg-dimmed")!);
     expect(screen.queryByText("clothes")).toBeNull();
-    expect(container.querySelector(".opacity-50")).toBeNull();
+    expect(container.querySelector(".bg-dimmed")).toBeNull();
   });
 });

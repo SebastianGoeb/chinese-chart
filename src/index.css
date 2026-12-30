@@ -27,6 +27,8 @@
   --color-ink: #2d2823;
   --color-ink-muted: #6b6257;
   --color-accent: #b5402f;
+  /* Over the page, behind an open word or the settings: you can still read it. */
+  --color-dimmed: color-mix(in srgb, var(--color-ink) 35%, transparent);
   --color-known: #3f7d60;
   --color-known-line: #7eaa90;
   /* Small areas of colour look paler, so the tint deepens as tiles shrink. */

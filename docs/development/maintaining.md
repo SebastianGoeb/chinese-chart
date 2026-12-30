@@ -47,6 +47,7 @@ has one job. Tailwind's own colours are switched off, so a class such as
 | `line`, `line-strong`     | Outlines of quiet things, outlines of boxes and buttons |
 | `ink`, `ink-muted`        | Text                                                    |
 | `accent` (seal red)       | What is active or is the main action, and errors        |
+| `dimmed`                  | The page behind an open word or the settings            |
 | `known`, `known-*` (jade) | Words the user knows, and nothing else                  |
 
 The `known-*` tints get deeper as the tiles get smaller, because small areas of
